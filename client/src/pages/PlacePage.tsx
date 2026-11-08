@@ -75,7 +75,8 @@ export function PlacePage() {
     () => (catalog?.vehicles ?? []).filter((v) => !v.retired || owned?.includes(v.id)).map((v) => v.id),
     [catalog, owned],
   );
-  const minigames = catalog?.minigames;
+  // Shop shifts are played at their shop's counter, not in the Arcade.
+  const minigames = useMemo(() => catalog?.minigames.filter((g) => g.kind !== 'kitchen'), [catalog]);
   const place = useMemo(() => placeById(placeId, rideIds.length, minigames), [placeId, rideIds.length, minigames]);
 
   if (!place) return <Navigate to="/town" replace />;

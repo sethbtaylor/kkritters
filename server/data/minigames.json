@@ -50,5 +50,244 @@
     "minSeconds": 115,
     "maxSeconds": 900,
     "maxGoalsPerMinute": 30
+  },
+  {
+    "id": "pizza_shift",
+    "kind": "kitchen",
+    "look": "pizza",
+    "name": "Pizza Shift",
+    "description": "Work the counter at Toasty Paws Pizza! Each customer wants a different pizza. Pick the sauce, cheese and toppings on their ticket, then bake it. Every pizza made just right pays.",
+    "art": "place-pizza-oven",
+    "serveLabel": "Bake & serve",
+    "steps": [
+      {
+        "id": "sauce",
+        "label": "Sauce",
+        "pick": "one",
+        "options": [
+          {
+            "id": "tomato_sauce",
+            "name": "Tomato",
+            "color": "#D9452B",
+            "art": "spread"
+          },
+          {
+            "id": "pesto_sauce",
+            "name": "Pesto",
+            "color": "#6BA342",
+            "art": "spread"
+          },
+          {
+            "id": "white_sauce",
+            "name": "Creamy white",
+            "color": "#F3E6C8",
+            "art": "spread"
+          }
+        ]
+      },
+      {
+        "id": "cheese",
+        "label": "Cheese",
+        "pick": "one",
+        "options": [
+          {
+            "id": "mozzarella",
+            "name": "Mozzarella",
+            "color": "#FFF6D6",
+            "art": "cheese"
+          },
+          {
+            "id": "cheddar",
+            "name": "Cheddar",
+            "color": "#F5B83D",
+            "art": "cheese"
+          }
+        ]
+      },
+      {
+        "id": "toppings",
+        "label": "Toppings",
+        "pick": "many",
+        "min": 1,
+        "max": 3,
+        "options": [
+          {
+            "id": "pepperoni",
+            "name": "Pepperoni",
+            "color": "#C2362B",
+            "art": "dots"
+          },
+          {
+            "id": "mushrooms",
+            "name": "Mushrooms",
+            "color": "#C9A27A",
+            "art": "caps"
+          },
+          {
+            "id": "olives",
+            "name": "Olives",
+            "color": "#2E2A33",
+            "art": "rings"
+          },
+          {
+            "id": "peppers",
+            "name": "Green peppers",
+            "color": "#3FA34D",
+            "art": "strips"
+          },
+          {
+            "id": "pineapple",
+            "name": "Pineapple",
+            "color": "#F7D84A",
+            "art": "chunks"
+          },
+          {
+            "id": "basil",
+            "name": "Basil",
+            "color": "#2F8F3E",
+            "art": "leaves"
+          }
+        ]
+      }
+    ],
+    "roundSeconds": 90,
+    "coinsPerOrder": 5,
+    "maxCoinsPerRound": 60,
+    "dailyCap": 200,
+    "minSeconds": 15,
+    "maxSeconds": 240,
+    "maxOrdersPerMinute": 20
+  },
+  {
+    "id": "soda_shift",
+    "kind": "kitchen",
+    "look": "soda",
+    "name": "Soda Shift",
+    "description": "Work the fountain at Fizz Burrow! Read each ticket and pour the right cup size, flavor and ice, then add the extras. Every drink made just right pays.",
+    "art": "place-soda-fountain",
+    "serveLabel": "Serve it",
+    "steps": [
+      {
+        "id": "cup",
+        "label": "Cup",
+        "pick": "one",
+        "options": [
+          {
+            "id": "cup_small",
+            "name": "Small",
+            "color": "#FFFFFF",
+            "art": "small"
+          },
+          {
+            "id": "cup_medium",
+            "name": "Medium",
+            "color": "#FFFFFF",
+            "art": "medium"
+          },
+          {
+            "id": "cup_large",
+            "name": "Large",
+            "color": "#FFFFFF",
+            "art": "large"
+          }
+        ]
+      },
+      {
+        "id": "flavor",
+        "label": "Flavor",
+        "pick": "one",
+        "options": [
+          {
+            "id": "berry_fizz",
+            "name": "Berry fizz",
+            "color": "#C23B7A",
+            "art": "fill"
+          },
+          {
+            "id": "lemon_lime",
+            "name": "Lemon-lime",
+            "color": "#B6E35A",
+            "art": "fill"
+          },
+          {
+            "id": "orange_pop",
+            "name": "Orange pop",
+            "color": "#FF9A2E",
+            "art": "fill"
+          },
+          {
+            "id": "grape_fizz",
+            "name": "Grape fizz",
+            "color": "#7A4BC2",
+            "art": "fill"
+          },
+          {
+            "id": "root_beer",
+            "name": "Root beer",
+            "color": "#6B3A22",
+            "art": "fill"
+          }
+        ]
+      },
+      {
+        "id": "ice",
+        "label": "Ice",
+        "pick": "one",
+        "options": [
+          {
+            "id": "ice",
+            "name": "Ice",
+            "color": "#DDF3FF",
+            "art": "ice"
+          },
+          {
+            "id": "no_ice",
+            "name": "No ice",
+            "color": "#FFFFFF",
+            "art": "noice"
+          }
+        ]
+      },
+      {
+        "id": "extras",
+        "label": "Extras",
+        "pick": "many",
+        "min": 0,
+        "max": 2,
+        "options": [
+          {
+            "id": "lemon_slice",
+            "name": "Lemon slice",
+            "color": "#FFE14D",
+            "art": "slice"
+          },
+          {
+            "id": "cherry",
+            "name": "Cherry",
+            "color": "#E0243A",
+            "art": "cherry"
+          },
+          {
+            "id": "mint",
+            "name": "Mint",
+            "color": "#3DBE6A",
+            "art": "leaves"
+          },
+          {
+            "id": "whipped_cream",
+            "name": "Whipped cream",
+            "color": "#FFFFFF",
+            "art": "cream"
+          }
+        ]
+      }
+    ],
+    "roundSeconds": 90,
+    "coinsPerOrder": 5,
+    "maxCoinsPerRound": 60,
+    "dailyCap": 200,
+    "minSeconds": 15,
+    "maxSeconds": 240,
+    "maxOrdersPerMinute": 20
   }
 ]

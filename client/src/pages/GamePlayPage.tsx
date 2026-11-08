@@ -6,6 +6,7 @@ import { gamesApi, useCatalogLookup, useFinishGame, usePets } from '../api/hooks
 import { BackIcon } from '../components/Icons.tsx';
 import { useToast } from '../components/Toast.tsx';
 import { Coins, Loading } from '../components/ui.tsx';
+import { KitchenGame } from '../games/kitchen/KitchenGame.tsx';
 import { MatchGame } from '../games/match3/MatchGame.tsx';
 import { RunnerGame } from '../games/runner/RunnerGame.tsx';
 import { SoccerGame } from '../games/soccer/SoccerGame.tsx';
@@ -71,10 +72,10 @@ function GameRunner({ game }: { game: Minigame }) {
     }
   };
 
-  const end = (round: StartGameResponse, score?: number, conceded?: number) => {
+  const end = (round: StartGameResponse, score?: number, conceded?: number, served?: string[][]) => {
     const match = score !== undefined && conceded !== undefined ? { scored: score, conceded } : undefined;
     finish.mutate(
-      { sessionId: round.sessionId, score, conceded },
+      { sessionId: round.sessionId, score, conceded, served },
       {
         onSuccess: (result) => setPhase({ kind: 'done', result, match }),
         onError: (err) => {
@@ -101,7 +102,7 @@ function GameRunner({ game }: { game: Minigame }) {
           <div className="card game-intro">
             <p>{game.description}</p>
             <button className="btn btn--sun btn--big" onClick={start} disabled={starting}>
-              {starting ? 'Getting ready...' : game.kind === 'soccer' ? 'Play the computer' : 'Start!'}
+              {starting ? 'Getting ready...' : game.kind === 'soccer' ? 'Play the computer' : game.kind === 'kitchen' ? 'Start my shift' : 'Start!'}
             </button>
             {game.kind === 'soccer' && <SoccerLobby />}
           </div>
@@ -122,6 +123,9 @@ function GameRunner({ game }: { game: Minigame }) {
           matchSeconds={game.matchSeconds}
           onEnd={(scored, conceded) => end(phase.round, scored, conceded)}
         />
+      )}
+      {phase.kind === 'playing' && game.kind === 'kitchen' && (
+        <KitchenGame key={phase.key} game={game} seed={phase.round.seed} onEnd={(served) => end(phase.round, undefined, undefined, served)} />
       )}
       {phase.kind === 'playing' && game.kind === 'trivia' && phase.round.questions && (
         <TriviaGame
@@ -148,7 +152,7 @@ function GameRunner({ game }: { game: Minigame }) {
                 </>
               ) : (
                 <>
-                  <p className="result__label">{game.kind === 'trivia' ? 'Correct answers' : 'Your score'}</p>
+                  <p className="result__label">{game.kind === 'trivia' ? 'Correct answers' : game.kind === 'kitchen' ? 'Happy customers' : 'Your score'}</p>
                   <p className="result__score">{phase.result.score.toLocaleString()}</p>
                 </>
               )}
@@ -181,7 +185,7 @@ function GameRunner({ game }: { game: Minigame }) {
           )}
           <div className="result__actions">
             <button className="btn btn--sun btn--big" onClick={start} disabled={starting}>
-              Play again
+              {game.kind === 'kitchen' ? 'Work another shift' : 'Play again'}
             </button>
             <Link to={back.to} className="btn btn--plain">
               {back.label}

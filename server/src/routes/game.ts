@@ -290,8 +290,8 @@ export function gameRoutes() {
   });
 
   router.post('/games/:gameId/finish', async (req, res) => {
-    const { sessionId, score, conceded } = parseBody(finishGameSchema, req.body);
-    res.json(await finishGame(currentUser(req).id, req.params.gameId, sessionId, score, conceded));
+    const { sessionId, score, conceded, served } = parseBody(finishGameSchema, req.body);
+    res.json(await finishGame(currentUser(req).id, req.params.gameId, sessionId, score, conceded, served));
   });
 
   return router;

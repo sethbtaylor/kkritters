@@ -170,6 +170,26 @@ const arcadeFields = {
   maxPointsPerSecond: z.number().positive(),
 };
 
+/** How a kitchen ingredient is drawn on the pizza or in the cup (client/src/games/kitchen/draw.tsx). */
+export const KITCHEN_ART = [
+  'spread', 'cheese', 'dots', 'rings', 'leaves', 'chunks', 'strips', 'caps',
+  'small', 'medium', 'large', 'fill', 'ice', 'noice', 'slice', 'cherry', 'cream',
+] as const;
+
+const kitchenStepSchema = z.strictObject({
+  id: idSchema,
+  /** What the customer's ticket and the buttons call this step, e.g. "Sauce". */
+  label: z.string().min(1),
+  /** 'one' = always exactly one option; 'many' = between min and max different options. */
+  pick: z.enum(['one', 'many']),
+  min: z.number().int().min(0).max(4).default(0),
+  max: z.number().int().min(1).max(4).default(1),
+  options: z
+    .array(z.strictObject({ id: idSchema, name: z.string().min(1), color: hexColor, art: z.enum(KITCHEN_ART) }))
+    .min(2)
+    .max(8),
+});
+
 export const minigameSchema = z.discriminatedUnion('kind', [
   z.strictObject({ ...minigameBase, kind: z.literal('match3'), ...arcadeFields }),
   z.strictObject({ ...minigameBase, kind: z.literal('runner'), ...arcadeFields }),
@@ -196,6 +216,26 @@ export const minigameSchema = z.discriminatedUnion('kind', [
     maxSeconds: z.number().positive(),
     /** Anti-cheat: more goals than this (both sides together, per minute played) are rejected. */
     maxGoalsPerMinute: z.number().positive(),
+  }),
+  z.strictObject({
+    ...minigameBase,
+    /** Work a shift at a town shop: make what each customer orders. */
+    kind: z.literal('kitchen'),
+    /** Which picture to build: a pizza or a soda cup. */
+    look: z.enum(['pizza', 'soda']),
+    /** A sprite manifest `ui` key for the game card. */
+    art: z.string().min(1),
+    /** The button that hands the order over, e.g. "Bake & serve". */
+    serveLabel: z.string().min(1),
+    steps: z.array(kitchenStepSchema).min(1).max(5),
+    roundSeconds: z.number().positive(),
+    /** Coins for each order made exactly right. Wrong orders pay nothing. */
+    coinsPerOrder: z.number().int().min(0),
+    maxCoinsPerRound: z.number().int().min(0),
+    /** Anti-cheat: shifts shorter than this, or more orders than this per minute, are rejected. */
+    minSeconds: z.number().min(0),
+    maxSeconds: z.number().positive(),
+    maxOrdersPerMinute: z.number().positive(),
   }),
 ]);
 
@@ -413,6 +453,9 @@ export type Minigame = z.infer<typeof minigameSchema>;
 export type ArcadeMinigame = Extract<Minigame, { kind: 'match3' | 'runner' }>;
 export type TriviaMinigame = Extract<Minigame, { kind: 'trivia' }>;
 export type SoccerMinigame = Extract<Minigame, { kind: 'soccer' }>;
+export type KitchenMinigame = Extract<Minigame, { kind: 'kitchen' }>;
+export type KitchenStep = KitchenMinigame['steps'][number];
+export type KitchenArt = (typeof KITCHEN_ART)[number];
 export type TriviaQuestion = z.infer<typeof triviaQuestionSchema>;
 export type Vehicle = z.infer<typeof vehicleSchema>;
 export type Home = z.infer<typeof homeSchema>;

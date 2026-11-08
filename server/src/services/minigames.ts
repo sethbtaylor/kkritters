@@ -3,15 +3,17 @@
 // grading trivia itself (answers never leave the server early), paying only once per
 // round, and capping how much each game can pay per day.
 import { randomInt } from 'node:crypto';
-import type {
-  ArcadeMinigame,
-  FinishGameResponse,
-  GamesDTO,
-  Minigame,
-  SoccerMinigame,
-  StartGameResponse,
-  TriviaAnswerResponse,
-  TriviaMinigame,
+import {
+  countRightOrders,
+  type ArcadeMinigame,
+  type FinishGameResponse,
+  type GamesDTO,
+  type KitchenMinigame,
+  type Minigame,
+  type SoccerMinigame,
+  type StartGameResponse,
+  type TriviaAnswerResponse,
+  type TriviaMinigame,
 } from '@kk/shared';
 import { prisma, type Tx } from '../db.ts';
 import { getGameData } from '../gameData.ts';
@@ -135,6 +137,7 @@ export async function finishGame(
   sessionId: string,
   score: number | undefined,
   conceded?: number,
+  served?: string[][],
 ): Promise<FinishGameResponse> {
   const game = findGame(gameId);
 
@@ -152,6 +155,8 @@ export async function finishGame(
       ({ finalScore, reward } = scoreTrivia(game, session.payload));
     } else if (game.kind === 'soccer') {
       ({ finalScore, reward } = scoreSoccer(game, score, conceded, elapsedSeconds));
+    } else if (game.kind === 'kitchen') {
+      ({ finalScore, reward } = scoreKitchen(game, session.seed, served, elapsedSeconds));
     } else {
       finalScore = checkArcadeScore(game, score, elapsedSeconds);
       reward = Math.min(Math.floor(finalScore * game.coinsPerPoint), game.maxCoinsPerRound);
@@ -249,6 +254,17 @@ function scoreSoccer(game: SoccerMinigame, scored: number | undefined, conceded:
 function soccerReward(game: SoccerMinigame, scored: number, conceded: number) {
   const bonus = scored > conceded ? game.winBonus : scored === conceded ? game.drawBonus : 0;
   return Math.min(scored * game.coinsPerGoal + bonus, game.maxCoinsPerRound);
+}
+
+/** Shop shifts: the server makes the orders again from the seed and pays for each one made right. */
+function scoreKitchen(game: KitchenMinigame, seed: number, served: string[][] | undefined, elapsedSeconds: number) {
+  if (!served) throw badRequest('Missing orders.', 'invalid_score');
+  if (elapsedSeconds < game.minSeconds) throw badRequest('That shift was too short to count.', 'too_fast');
+  if (served.length > Math.ceil((game.maxOrdersPerMinute * elapsedSeconds) / 60)) {
+    throw badRequest("That's more orders than anyone could make. Try another shift!", 'implausible_score');
+  }
+  const right = countRightOrders(game, seed, served);
+  return { finalScore: right, reward: Math.min(right * game.coinsPerOrder, game.maxCoinsPerRound) };
 }
 
 function scoreTrivia(game: TriviaMinigame, rawPayload: string | null) {

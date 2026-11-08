@@ -3802,3 +3802,157 @@ img {
 
 .town__walker--standing { transition: none; }
 .town__npc { transition: none; }
+
+/* ---------- shop shifts (Pizza Shift, Soda Shift) ---------- */
+.kitchen {
+  display: grid;
+  gap: 14px;
+  width: min(820px, 100%);
+}
+
+.kitchen__counter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.kitchen__customer {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  animation: modal-in 0.3s var(--bounce);
+}
+
+.kitchen__ticket {
+  flex: 1;
+  padding: 10px 12px;
+  border: var(--outline);
+  border-radius: var(--radius-sm);
+  background: #fffdf3;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.kitchen__ticket ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+
+.kitchen__ticket li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.kitchen__ticket-label {
+  min-width: 64px;
+  font-weight: 700;
+}
+
+.kitchen__ticket-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.kitchen__work {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  border: var(--outline);
+  border-radius: var(--radius-sm);
+  background: var(--card-tint);
+}
+
+.kitchen--pizza .kitchen__work { background: #f4e3c8; }
+.kitchen--soda .kitchen__work { background: #dff4ee; }
+.kitchen__work.is-right { background: var(--mint-light); }
+.kitchen__work.is-wrong { background: var(--danger-light); }
+
+.kitchen__picture {
+  width: min(240px, 100%);
+  height: auto;
+}
+
+.kitchen__work.is-right .kitchen__picture,
+.kitchen__work.is-wrong .kitchen__picture {
+  animation: kitchen-serve 0.9s ease-in forwards;
+}
+
+@keyframes kitchen-serve {
+  0%, 40% { transform: none; opacity: 1; }
+  100% { transform: translateX(-60%) scale(0.6); opacity: 0; }
+}
+
+.kitchen__note {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 4px 12px;
+  border: var(--outline);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+  animation: modal-in 0.25s var(--bounce);
+}
+
+.kitchen__steps {
+  display: grid;
+  gap: 10px;
+}
+
+.kitchen__step {
+  display: grid;
+  gap: 6px;
+}
+
+.kitchen__step-label {
+  font-weight: 700;
+}
+
+.kitchen__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kitchen__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 6px 12px 6px 8px;
+  border: var(--outline);
+  border-radius: var(--radius-sm);
+  background: #fffdf8;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--ink);
+  transition: transform 0.12s var(--bounce), background 0.15s;
+}
+
+.kitchen__option:hover { transform: translateY(-2px); background: var(--sun-light); }
+.kitchen__option.is-on { background: var(--sun); transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+
+.kitchen__swatch { flex: none; }
+
+.kitchen__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .kitchen__counter { grid-template-columns: 1fr; }
+  .kitchen__customer .pet-avatar { width: 80px !important; height: 80px !important; }
+}

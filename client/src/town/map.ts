@@ -174,7 +174,7 @@ export function buildTownMap({ homes, meId, hasGarage }: { homes: MapHome[]; meI
       [civic('adoption', 'town-adoption', 'Go into the Adoption Center'), civic('real_estate', 'town-real-estate', 'Go into the Real Estate Office'), scenery('town-deco-clocktower', 2)],
     ],
     [
-      [scenery('town-deco-rowhouses', 4), scenery('town-deco-fountain', 4), scenery('town-deco-rowhouses', 4)],
+      [civic('pizza', 'store-pizza', 'Go into Toasty Paws Pizza'), scenery('town-deco-fountain', 4), civic('soda', 'store-soda', 'Go into Fizz Burrow')],
       [scenery('town-deco-bandstand', 4), scenery('town-deco-windmill', 3), scenery('town-deco-rowhouses', 4)],
     ],
   ];
@@ -293,8 +293,9 @@ export function buildTownMap({ homes, meId, hasGarage }: { homes: MapHome[]; meI
 
   put('park-friend-board', 20.6, 27, 2.4, 1, 'friend-board');
   use('friend-board', 'friends', 'Look at the friend board', [{ x: 21, y: 27 }, { x: 22, y: 27 }]);
-  put('park-easel', 26, 27.6, 1.8, 1, 'easel');
-  use('easel', 'easel', 'Paint at the easel', [{ x: 26, y: 27 }, { x: 27, y: 27 }]);
+  // The easel stands below the path, in front of the Ferris wheel instead of behind it.
+  put('park-easel', 28.6, 35.8, 1.8, 1, 'easel');
+  use('easel', 'easel', 'Paint at the easel', [{ x: 28, y: 35 }, { x: 29, y: 35 }]);
   put('town-sports-gate', 20.4, 37, 3, 2, 'sports');
   use('sports', 'go', 'Play soccer', [{ x: 21, y: 37 }, { x: 22, y: 37 }], '/games/pet_soccer');
   put('place-fountain', 21.4, 31.2, 2);
@@ -306,7 +307,7 @@ export function buildTownMap({ homes, meId, hasGarage }: { homes: MapHome[]; meI
   put('park-tree', 34, 31.4, 2.4);
   put('park-tree', 25.4, 36.6, 2.4);
   const parkSpots: Cell[] = [
-    { x: 23, y: 29 }, { x: 25, y: 29 }, { x: 34, y: 29 }, { x: 35, y: 33 }, { x: 23, y: 35 }, { x: 28, y: 35 },
+    { x: 23, y: 29 }, { x: 25, y: 29 }, { x: 34, y: 29 }, { x: 35, y: 33 }, { x: 23, y: 35 }, { x: 26, y: 27 },
     { x: 31, y: 35 }, { x: 33, y: 37 }, { x: 21, y: 24 }, { x: 26, y: 34 }, { x: 30, y: 34 }, { x: 32, y: 32 },
   ];
 

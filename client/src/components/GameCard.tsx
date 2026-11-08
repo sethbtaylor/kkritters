@@ -33,7 +33,7 @@ export function GameCard({ gameId }: { gameId: string }) {
         </span>
       </div>
       <Link to={`/games/${game.id}`} className={`btn ${capped ? 'btn--plain' : 'btn--sun'} btn--big`}>
-        {capped ? 'Play for fun' : 'Play'}
+        {game.kind === 'kitchen' ? (capped ? 'Work for fun' : 'Start a shift') : capped ? 'Play for fun' : 'Play'}
       </Link>
     </article>
   );
@@ -67,7 +67,9 @@ function GameBadge({ game }: { game: Minigame }) {
         ? manifest?.games.runner?.coin
         : game.kind === 'soccer'
           ? manifest?.games.soccer?.ball
-          : undefined;
+          : game.kind === 'kitchen'
+            ? manifest?.ui[game.art]?.src
+            : undefined;
   return (
     <div className="game-card__badge" aria-hidden>
       {src ? <img src={assetUrl(src)} alt="" /> : <span>?</span>}

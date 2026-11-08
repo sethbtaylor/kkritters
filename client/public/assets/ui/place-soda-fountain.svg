@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Fizz Burrow's soda fountain: a mint cabinet with a chrome machine, five colored taps and a stack of cups. -->
+  <g stroke="#2a2350" stroke-width="3" stroke-linejoin="round">
+    <rect x="6" y="70" width="108" height="46" rx="6" fill="#86d3b6"/>
+    <rect x="2" y="62" width="116" height="11" rx="5" fill="#ff7eb0"/>
+    <path d="M24 82v26M60 82v26M96 82v26" fill="none" stroke-width="2" opacity=".5"/>
+    <rect x="14" y="16" width="80" height="46" rx="8" fill="#e3e8ef"/>
+    <rect x="20" y="22" width="68" height="14" rx="4" fill="#ffffff"/>
+    <rect x="22" y="40" width="10" height="9" rx="2" fill="#c23b7a"/>
+    <rect x="35" y="40" width="10" height="9" rx="2" fill="#b6e35a"/>
+    <rect x="48" y="40" width="10" height="9" rx="2" fill="#ff9a2e"/>
+    <rect x="61" y="40" width="10" height="9" rx="2" fill="#7a4bc2"/>
+    <rect x="74" y="40" width="10" height="9" rx="2" fill="#6b3a22"/>
+    <path d="M27 49v6M40 49v6M53 49v6M66 49v6M79 49v6" fill="none" stroke-width="2.5"/>
+    <path d="M98 62 l3 -26 h12 l3 26 Z" fill="#ffffff"/>
+    <path d="M99 52h16M100 44h14" fill="none" stroke="#ff6f91" stroke-width="3"/>
+  </g>
+  <path d="M28 29c4-4 8 4 12 0s8 4 12 0 8 4 12 0 8 4 12 0" fill="none" stroke="#ff6f91" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="24" cy="66" r="2" fill="#fff"/><circle cx="60" cy="66" r="2" fill="#fff"/><circle cx="96" cy="66" r="2" fill="#fff"/>
+</svg>

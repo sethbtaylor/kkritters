@@ -1,7 +1,8 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
-const api = 'http://localhost:3001';
+// KK_API points the dev proxy at another API (e.g. a throwaway one on a copy of the database).
+const api = process.env.KK_API ?? 'http://localhost:3001';
 
 export default defineConfig({
   plugins: [react()],

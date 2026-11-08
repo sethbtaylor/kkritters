@@ -1021,6 +1021,18 @@
     },
     "ferris-seat": {
       "src": "ui/ferris-seat.svg"
+    },
+    "store-pizza": {
+      "src": "ui/store-pizza.svg"
+    },
+    "store-soda": {
+      "src": "ui/store-soda.svg"
+    },
+    "place-pizza-oven": {
+      "src": "ui/place-pizza-oven.svg"
+    },
+    "place-soda-fountain": {
+      "src": "ui/place-soda-fountain.svg"
     }
   }
 }

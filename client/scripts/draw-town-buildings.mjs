@@ -414,6 +414,65 @@ shop('store-clothes', 'Thread & Thimble: a lavender stucco boutique with a strip
   },
 });
 
+// ---------- the food shops on Home Lane (same frame) ----------
+shop('store-pizza', 'Toasty Paws Pizza: a warm terracotta-brick pizzeria with a red-and-white awning, a pizza on a stand and a glowing oven in the window.', {
+  name: 'Toasty Paws Pizza',
+  wall: (a) => brick(a, '#C46A45', 'brickPizza'),
+  trim: '#FFF1DA',
+  signBg: '#7A2E22',
+  signFg: '#FFE08A',
+  awn: ['#D8322E', '#FFFFFF'],
+  frame: '#4A2E25',
+  box: '#7A4A35',
+  curtain: '#D8322E',
+  display: (x, y, w, h, side) => {
+    const floor = y + h;
+    if (side === 0) {
+      // a pizza on a stand
+      let s = rect(x + 34, floor - 10, 4, 9, INK) + rect(x + 26, floor - 2, 20, 2, INK);
+      s += `<ellipse cx="${n(x + 36)}" cy="${n(floor - 12)}" rx="20" ry="7" fill="#E3A85E"${ol(0.9)}/>`;
+      s += `<ellipse cx="${n(x + 36)}" cy="${n(floor - 12.5)}" rx="16" ry="5" fill="#D9452B"/>`;
+      s += `<ellipse cx="${n(x + 36)}" cy="${n(floor - 13)}" rx="13" ry="3.8" fill="#FFE59A"/>`;
+      for (const [dx, dy] of [[-7, 0], [2, -1.5], [8, 1], [-1, 2]]) s += circle(x + 36 + dx, floor - 13 + dy, 1.8, '#C2362B');
+      return s;
+    }
+    // the oven glowing at the back
+    return (
+      circle(x + 36, floor - 12, 18, '#FFB347', ' opacity=".35"') +
+      path(`M${n(x + 16)} ${n(floor)} V ${n(floor - 12)} A 20 16 0 0 1 ${n(x + 56)} ${n(floor - 12)} V ${n(floor)} Z`, '#B5523B', ol(1)) +
+      path(`M${n(x + 27)} ${n(floor)} V ${n(floor - 8)} A 9 8 0 0 1 ${n(x + 45)} ${n(floor - 8)} V ${n(floor)} Z`, '#2A1A14') +
+      path(`M${n(x + 30)} ${n(floor)} q 3 -8 6 -3 q 3 -7 6 3 Z`, '#FF8A3D')
+    );
+  },
+});
+
+shop('store-soda', 'Fizz Burrow: a mint stucco soda fountain with a pink-and-white awning, tall fizzy glasses and a cherry-topped float in the window.', {
+  name: 'Fizz Burrow',
+  wall: (a) => vgrad(a, 'stuccoSoda', [[0, '#A8E6CF'], [1, '#86D3B6']]),
+  trim: '#FFFFFF',
+  signBg: '#E8487E',
+  signFg: '#FFFFFF',
+  awn: ['#FF7EB0', '#FFFFFF'],
+  frame: '#2E5E58',
+  box: '#2E5E58',
+  shutter: '#E8487E',
+  display: (x, y, w, h, side) => {
+    const floor = y + h;
+    const glass = (gx, color, top) =>
+      poly([[gx - 7, floor - top], [gx + 7, floor - top], [gx + 5, floor - 2], [gx - 5, floor - 2]], '#FFFFFF', `${ol(0.8)} opacity=".9"`) +
+      poly([[gx - 6, floor - top + 5], [gx + 6, floor - top + 5], [gx + 4.6, floor - 3], [gx - 4.6, floor - 3]], color) +
+      rect(gx + 2, floor - top - 8, 2, 12, '#FF6F91') +
+      circle(gx - 2, floor - top + 10, 1.2, '#fff') + circle(gx + 1, floor - top + 15, 1, '#fff');
+    if (side === 0) return rect(x + 4, floor - 2, w - 8, 2, '#2E5E58') + glass(x + 18, '#C23B7A', 24) + glass(x + 36, '#B6E35A', 20) + glass(x + 54, '#FF9A2E', 24);
+    // a float with whipped cream and a cherry
+    return (
+      rect(x + 4, floor - 2, w - 8, 2, '#2E5E58') + glass(x + 36, '#6B3A22', 22) +
+      `<ellipse cx="${n(x + 36)}" cy="${n(floor - 23)}" rx="9" ry="4" fill="#FFFFFF"${ol(0.8)}/>` +
+      circle(x + 36, floor - 28, 3.2, '#E0243A', ol(0.7)) + circle(x + 18, floor - 14, 6, '#FFE14D', ol(0.8)) + circle(x + 56, floor - 12, 5, '#3DBE6A', ol(0.8))
+    );
+  },
+});
+
 // ---------- Main Street ----------
 {
   const a = new Art('town-ride-shop', 240, 200, 'Ride Shop: a block-wall garage with a rooftop sign and a half-open roll-up door.');

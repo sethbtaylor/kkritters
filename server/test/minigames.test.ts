@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ArcadeMinigame, SoccerMinigame, TriviaMinigame } from '@kk/shared';
+import { kitchenOrder, type ArcadeMinigame, type KitchenMinigame, type SoccerMinigame, type TriviaMinigame } from '@kk/shared';
 import { prisma } from '../src/db.ts';
 import { getGameData } from '../src/gameData.ts';
 import { clock, DAY_MS } from '../src/lib/clock.ts';
@@ -8,6 +8,7 @@ import { createPlayer, getCoins, ledgerTotal, patchGameData } from './helpers.ts
 
 const arcade = () => getGameData().minigames.find((g): g is ArcadeMinigame => g.kind === 'match3')!;
 const trivia = () => getGameData().minigames.find((g): g is TriviaMinigame => g.kind === 'trivia')!;
+const kitchen = () => getGameData().minigames.find((g): g is KitchenMinigame => g.kind === 'kitchen')!;
 const soccer = () => getGameData().minigames.find((g): g is SoccerMinigame => g.kind === 'soccer')!;
 
 /** Starts a round and fast-forwards so it has lasted `seconds`. */
@@ -185,5 +186,60 @@ describe('soccer', () => {
     await expect(finishGame(player.id, game.id, greedy.sessionId, tooMany, 0)).rejects.toMatchObject({
       code: 'implausible_score',
     });
+  });
+});
+
+describe('shop shifts (kitchen games)', () => {
+  /** The first `count` orders of a round, made exactly right (toppings in a shuffled order). */
+  const madeRight = (game: KitchenMinigame, seed: number, count: number) =>
+    Array.from({ length: count }, (_, i) => kitchenOrder(game, seed, i).flat().reverse());
+
+  it('makes the same orders from the same seed, each one following its step rules', () => {
+    const game = kitchen();
+    for (let i = 0; i < 50; i++) {
+      const order = kitchenOrder(game, 1234, i);
+      expect(kitchenOrder(game, 1234, i)).toEqual(order);
+      game.steps.forEach((step, k) => {
+        const picked = order[k]!;
+        if (step.pick === 'one') expect(picked).toHaveLength(1);
+        else expect(picked.length).toBeGreaterThanOrEqual(step.min), expect(picked.length).toBeLessThanOrEqual(step.max);
+        expect(new Set(picked).size).toBe(picked.length);
+        for (const id of picked) expect(step.options.some((o) => o.id === id)).toBe(true);
+      });
+    }
+  });
+
+  it('pays only for orders made right, checked by the server', async () => {
+    const player = await createPlayer();
+    const game = kitchen();
+    const before = await getCoins(player.id);
+    const round = await playFor(player.id, game.id, 60);
+
+    const served = madeRight(game, round.seed, 6);
+    served[1] = [...served[1]!, 'not_on_the_menu'];
+    served[3] = served[3]!.slice(1);
+    const result = await finishGame(player.id, game.id, round.sessionId, 999, undefined, served);
+
+    expect(result.score).toBe(4);
+    expect(result.earned).toBe(Math.min(4 * game.coinsPerOrder, game.maxCoinsPerRound));
+    expect(result.coins).toBe(before + result.earned);
+    expect(await ledgerTotal(player.id)).toBe(result.coins);
+  });
+
+  it('rejects shifts that are too short or have too many orders', async () => {
+    const player = await createPlayer();
+    const game = kitchen();
+
+    const fast = await playFor(player.id, game.id, game.minSeconds - 1);
+    await expect(finishGame(player.id, game.id, fast.sessionId, undefined, undefined, [])).rejects.toMatchObject({ code: 'too_fast' });
+
+    const greedy = await playFor(player.id, game.id, 30);
+    const tooMany = madeRight(game, greedy.seed, Math.ceil(game.maxOrdersPerMinute / 2) + 2);
+    await expect(finishGame(player.id, game.id, greedy.sessionId, undefined, undefined, tooMany)).rejects.toMatchObject({
+      code: 'implausible_score',
+    });
+
+    const empty = await playFor(player.id, game.id, 30);
+    await expect(finishGame(player.id, game.id, empty.sessionId, undefined)).rejects.toMatchObject({ code: 'invalid_score' });
   });
 });

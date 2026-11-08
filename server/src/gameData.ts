@@ -177,6 +177,18 @@ export function loadGameData(dir = DATA_DIR): GameData {
     if (game.kind === 'trivia' && trivia.length < game.questionsPerRound) {
       problems.push(`trivia.json: "${game.id}" asks ${game.questionsPerRound} questions but only ${trivia.length} exist`);
     }
+    if (game.kind === 'kitchen') {
+      const seen = new Set<string>();
+      for (const step of game.steps) {
+        for (const o of step.options) {
+          if (seen.has(o.id)) problems.push(`minigames.json: "${game.id}" uses option id "${o.id}" twice`);
+          seen.add(o.id);
+        }
+        if (step.pick === 'many' && (step.min > step.max || step.max > step.options.length)) {
+          problems.push(`minigames.json: "${game.id}" step "${step.id}" needs min <= max <= its number of options`);
+        }
+      }
+    }
   }
 
   if (problems.length) throw new GameDataError(problems.join('\n'));
