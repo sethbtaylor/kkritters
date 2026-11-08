@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 56">
+  <!-- Starry Pajamas: a navy pajama top covered in stars. -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 3 L12 11 L3 27 L17 33 L23 25 V 54 H 77 V 25 L83 33 L97 27 L88 11 L70 3 C 64 10, 36 10, 30 3 Z" fill="#3B3F8F"/>
+    <path d="M30 3 C 36 10, 64 10, 70 3" fill="none" stroke="#9EA6FF" stroke-width="3"/>
+    <path d="M38 22 l1.6 3.4 3.6 .5 -2.6 2.5 .6 3.6 -3.2 -1.7 -3.2 1.7 .6 -3.6 -2.6 -2.5 3.6 -.5 z M62 34 l1.6 3.4 3.6 .5 -2.6 2.5 .6 3.6 -3.2 -1.7 -3.2 1.7 .6 -3.6 -2.6 -2.5 3.6 -.5 z" fill="#FFD23F" stroke-width="1.6"/>
+    <circle cx="58" cy="20" r="2.2" fill="#fff" stroke="none"/><circle cx="34" cy="44" r="2.2" fill="#fff" stroke="none"/><circle cx="14" cy="22" r="1.8" fill="#fff" stroke="none"/><circle cx="86" cy="22" r="1.8" fill="#fff" stroke="none"/>
+  </g>
+</svg>

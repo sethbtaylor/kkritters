@@ -1,0 +1,12 @@
+{
+  "sickness": {
+    "dailyChance": 0.06,
+    "lowHealthChance": 0.25,
+    "lowHealthBelow": 40,
+    "extraHealthDecayPerHour": 1
+  },
+  "doctor": {
+    "price": 30,
+    "healEffects": { "health": 35, "happiness": 10 }
+  }
+}

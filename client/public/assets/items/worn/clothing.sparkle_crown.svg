@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60">
+  <!-- Sparkle Crown: a golden crown with shiny gems. -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M16 52 L12 18 L30 34 L50 8 L70 34 L88 18 L84 52 Z" fill="#FFD23F"/>
+    <rect x="14" y="44" width="72" height="9" rx="3" fill="#F3B61F"/>
+    <circle cx="50" cy="30" r="5" fill="#F15BB5" stroke-width="2.5"/>
+    <circle cx="30" cy="40" r="3.5" fill="#5BC8F5" stroke-width="2.5"/><circle cx="70" cy="40" r="3.5" fill="#5BC8F5" stroke-width="2.5"/>
+    <circle cx="12" cy="18" r="3" fill="#fff" stroke-width="2"/><circle cx="50" cy="8" r="3" fill="#fff" stroke-width="2"/><circle cx="88" cy="18" r="3" fill="#fff" stroke-width="2"/>
+  </g>
+</svg>

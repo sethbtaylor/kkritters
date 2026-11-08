@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120">
+  <defs>
+    <linearGradient id="wood" x1="0" x2="1">
+      <stop offset="0" stop-color="#B9784A"/>
+      <stop offset=".5" stop-color="#E8B07A"/>
+      <stop offset="1" stop-color="#9C6B43"/>
+    </linearGradient>
+    <radialGradient id="skin" cx="45%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#FFF8E6"/>
+      <stop offset="1" stop-color="#EBD3A8"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="50" cy="113" rx="44" ry="5" fill="#2a2350" opacity=".13"/>
+  <!-- music notes -->
+  <g fill="#9B5DE5" stroke="#2a2350" stroke-width="1.6">
+    <ellipse cx="13" cy="20" rx="4" ry="3" transform="rotate(-20 13 20)"/>
+    <ellipse cx="87" cy="12" rx="4" ry="3" transform="rotate(-20 87 12)"/>
+  </g>
+  <path d="M16.5 19 V 6 L 23 9 M90.5 11 V 1" fill="none" stroke="#2a2350" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- big drum -->
+  <path d="M6 44 L12 104 C 13 110, 41 110, 42 104 L48 44 Z" fill="url(#wood)" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M8.3 66 C 18 72, 36 72, 45.7 66" fill="none" stroke="#FF8C42" stroke-width="5"/>
+  <path d="M10.1 84 C 20 90, 34 90, 43.9 84" fill="none" stroke="#3DDC97" stroke-width="4"/>
+  <path d="M14 96 l4 -5 4 5 4 -5 4 5 4 -5 4 5" fill="none" stroke="#73452A" stroke-width="1.8" stroke-linejoin="round"/>
+  <ellipse cx="27" cy="44" rx="21" ry="8" fill="url(#skin)" stroke="#2a2350" stroke-width="3.5"/>
+  <!-- small drum -->
+  <path d="M54 34 L60 104 C 61 109, 83 109, 84 104 L90 34 Z" fill="url(#wood)" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M56.1 58 C 64 63, 80 63, 87.9 58" fill="none" stroke="#F15BB5" stroke-width="5"/>
+  <path d="M57.9 80 C 65 85, 79 85, 86.1 80" fill="none" stroke="#FFD23F" stroke-width="4"/>
+  <ellipse cx="72" cy="34" rx="18" ry="7" fill="url(#skin)" stroke="#2a2350" stroke-width="3.5"/>
+  <!-- rope tying them together -->
+  <path d="M44 74 H 58" stroke="#2a2350" stroke-width="7" stroke-linecap="round"/>
+  <path d="M44 74 H 58" stroke="#F3D2A2" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- shine on the drum skins -->
+  <ellipse cx="20" cy="42" rx="7" ry="2.2" fill="#fff" opacity=".8"/>
+  <ellipse cx="66" cy="32" rx="6" ry="2" fill="#fff" opacity=".8"/>
+</svg>

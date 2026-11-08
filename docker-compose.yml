@@ -1,0 +1,19 @@
+# docker compose up -d --build
+# The site is on port 3001. Put HTTPS in front of it (Caddy, nginx, or your host's TLS).
+services:
+  kkritters:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    volumes:
+      - kkritters-data:/data
+    environment:
+      # Testing over plain http on your Wi-Fi (no HTTPS proxy)? Set both of these:
+      # COOKIE_SECURE: "false"
+      # TRUST_PROXY: "0"
+      COOKIE_SECURE: "true"
+      TRUST_PROXY: "1"
+
+volumes:
+  kkritters-data:

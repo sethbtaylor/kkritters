@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 56">
+  <!-- Ladybug Dress -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M32 3 L22 9 L18 22 L27 25 L30 18 C 28 30, 16 44, 12 54 H 88 C 84 44, 72 30, 70 18 L73 25 L82 22 L78 9 L68 3 C 62 9, 38 9, 32 3 Z" fill="#F15B5B"/>
+    <path d="M50 11 V 54" fill="none" stroke-width="3"/>
+    <g fill="#2a2350" stroke="none"><circle cx="40" cy="22" r="4"/><circle cx="60" cy="22" r="4"/><circle cx="35" cy="40" r="5"/><circle cx="65" cy="40" r="5"/><circle cx="23" cy="50" r="3"/><circle cx="77" cy="50" r="3"/></g>
+    <path d="M32 3 C 38 15, 62 15, 68 3 C 62 9, 38 9, 32 3 Z" fill="#fff"/>
+  </g>
+</svg>

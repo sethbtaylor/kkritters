@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170">
+  <defs>
+    <linearGradient id="post" x1="0" x2="1">
+      <stop offset="0" stop-color="#9C6B43"/>
+      <stop offset=".45" stop-color="#D9A36A"/>
+      <stop offset="1" stop-color="#8C5B3A"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8EDB7A"/>
+      <stop offset="1" stop-color="#43A34F"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="100" cy="160" rx="96" ry="8" fill="#2a2350" opacity=".12"/>
+  <g stroke="#2a2350" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="10" y="22" width="16" height="140" rx="6" fill="url(#post)"/>
+    <rect x="174" y="22" width="16" height="140" rx="6" fill="url(#post)"/>
+    <ellipse cx="18" cy="22" rx="10" ry="6" fill="#EBC795"/>
+    <ellipse cx="182" cy="22" rx="10" ry="6" fill="#EBC795"/>
+  </g>
+  <path d="M18 18 m-4 0 a4 3 0 1 0 8 0 a4 3 0 1 0 -8 0 M182 18 m-4 0 a4 3 0 1 0 8 0 a4 3 0 1 0 -8 0" fill="none" stroke="#C99558" stroke-width="1.5"/>
+  <path d="M14 52 q4 6 0 12 M22 92 q-4 8 0 14 M15 128 q4 6 0 10 M178 62 q4 6 0 12 M186 108 q-4 8 0 14 M179 140 q4 6 0 10" fill="none" stroke="#7D4E2E" stroke-width="2" stroke-linecap="round"/>
+  <!-- flowers on the posts -->
+  <g stroke="#2a2350" stroke-width="2">
+    <circle cx="10" cy="40" r="5" fill="#FFB3DF"/><circle cx="16" cy="44" r="5" fill="#FFB3DF"/><circle cx="10" cy="48" r="5" fill="#FFB3DF"/>
+    <circle cx="190" cy="44" r="5" fill="#FFF1B8"/><circle cx="184" cy="48" r="5" fill="#FFF1B8"/><circle cx="190" cy="52" r="5" fill="#FFF1B8"/>
+  </g>
+  <circle cx="12" cy="44" r="2.5" fill="#FFD23F"/>
+  <circle cx="188" cy="48" r="2.5" fill="#F15BB5"/>
+  <g class="kk-swing">
+    <path d="M24 38 L46 70 M176 38 L154 70" stroke="#2a2350" stroke-width="6" stroke-linecap="round"/>
+    <path d="M24 38 L46 70 M176 38 L154 70" stroke="#E9C46A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M40 66 C 70 80, 130 80, 160 66 C 156 104, 128 128, 100 130 C 72 128, 44 104, 40 66 Z" fill="url(#leaf)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M44 68 C 74 84, 126 84, 156 68 C 150 78, 122 90, 100 90 C 78 90, 50 78, 44 68 Z" fill="#B9EDA8" stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M100 90 V 128" stroke="#2F7F3A" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M100 100 L80 92 M100 100 L120 92 M100 111 L74 102 M100 111 L126 102 M100 121 L84 116 M100 121 L116 116" stroke="#2F7F3A" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+    <ellipse cx="72" cy="104" rx="14" ry="6" fill="#fff" opacity=".35"/>
+  </g>
+</svg>

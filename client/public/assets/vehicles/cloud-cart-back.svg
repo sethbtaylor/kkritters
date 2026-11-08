@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+  <defs>
+    <radialGradient id="tire" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#5A547A"/><stop offset="1" stop-color="#2E2948"/></radialGradient>
+    <radialGradient id="cloud" cx="45%" cy="30%" r="80%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9ECFF"/></radialGradient>
+    <linearGradient id="seat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC2E4"/><stop offset="1" stop-color="#F06BB8"/></linearGradient>
+  </defs>
+  <ellipse cx="120" cy="152" rx="108" ry="7" fill="#2a2350" opacity=".14"/>
+  <!-- roof posts -->
+  <path d="M46 92 L 52 30 M186 92 L 180 30" stroke="#2a2350" stroke-width="9" stroke-linecap="round"/>
+  <path d="M46 92 L 52 30 M186 92 L 180 30" stroke="#E8F4FF" stroke-width="4" stroke-linecap="round"/>
+  <!-- puffy cloud roof -->
+  <path d="M36 34 C 30 22, 46 12, 58 18 C 64 6, 86 4, 94 14 C 104 2, 128 2, 136 14 C 146 4, 168 6, 172 18 C 186 12, 200 22, 194 34 C 196 42, 186 46, 176 42 H 54 C 42 46, 32 42, 36 34 Z" fill="url(#cloud)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="86" cy="20" rx="16" ry="5" fill="#fff"/>
+  <!-- seat back -->
+  <rect x="58" y="62" width="112" height="34" rx="12" fill="url(#seat)" stroke="#2a2350" stroke-width="4"/>
+  <path d="M114 64 V 94" stroke="#E04AA0" stroke-width="2.4"/>
+  <!-- wheels -->
+  <g stroke="#2a2350" stroke-width="4">
+    <circle cx="58" cy="130" r="20" fill="url(#tire)"/>
+    <circle cx="182" cy="130" r="20" fill="url(#tire)"/>
+    <circle cx="58" cy="130" r="8" fill="#C2ECFF"/>
+    <circle cx="182" cy="130" r="8" fill="#C2ECFF"/>
+  </g>
+</svg>

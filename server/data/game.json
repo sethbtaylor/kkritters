@@ -1,0 +1,47 @@
+{
+  "gameName": "KKritters",
+  "tagline": "Adopt a pet. Make it a home.",
+  "currency": {
+    "singular": "Plink",
+    "plural": "Plinks"
+  },
+  "startingCoins": 500,
+  "starterKit": [
+    { "itemId": "food.carrot_puff", "quantity": 3 },
+    { "itemId": "toy.bouncy_pebble", "quantity": 1 },
+    { "itemId": "furniture.straw_nap_mat", "quantity": 1 },
+    { "itemId": "furniture.food_bowl", "quantity": 1 }
+  ],
+  "maxPetsPerUser": 3,
+  "dailyResetTimezone": "America/Chicago",
+  "stats": {
+    "max": 100,
+    "startValue": 80,
+    "decayPerHour": {
+      "hunger": 4,
+      "happiness": 3,
+      "health": 0.5
+    },
+    "starvingThreshold": 20,
+    "starvingHealthDecayPerHour": 3,
+    "tooFullToEatAt": 95,
+    "moodThresholds": {
+      "sick": 25,
+      "sad": 25,
+      "happy": 70
+    }
+  },
+  "actions": {
+    "playCooldownMinutes": 10,
+    "restCooldownMinutes": 60,
+    "cuddle": {
+      "effects": {
+        "happiness": 3
+      },
+      "cooldownMinutes": 10
+    }
+  },
+  "shop": {
+    "maxQuantityPerPurchase": 20
+  }
+}

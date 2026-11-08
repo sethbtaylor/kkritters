@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 230">
+  <!-- Scenery: a little windmill with sails and a flower patch. -->
+  <g stroke="#2a2350" stroke-width="3" stroke-linejoin="round">
+    <path d="M44 228l12-140h48l12 140z" fill="#fff3d6"/>
+    <path d="M48 92l32-34 32 34z" fill="#9b5de5"/>
+    <rect x="66" y="128" width="28" height="26" rx="13" fill="#c2ecff"/>
+    <rect x="68" y="182" width="24" height="22" rx="4" fill="#c2ecff"/>
+    <!-- sails -->
+    <g fill="#fff">
+      <path d="M80 78L22 20l12-12 52 64z"/>
+      <path d="M80 78l58-58 12 12-64 52z"/>
+      <path d="M80 78l-58 58-12-12 64-52z"/>
+      <path d="M80 78l58 58-12 12-52-64z"/>
+    </g>
+    <circle cx="80" cy="78" r="8" fill="#ff8c42"/>
+  </g>
+  <g stroke="#2a2350" stroke-width="2" fill="none">
+    <path d="M80 128v26M80 182v22M68 193h24"/>
+  </g>
+  <!-- flower patch -->
+  <g stroke="#2a2350" stroke-width="1.5">
+    <path d="M4 228q18-16 36 0zM120 228q18-16 36 0z" fill="#3ddc97"/>
+    <circle cx="14" cy="218" r="4" fill="#f15bb5"/><circle cx="28" cy="215" r="4" fill="#ffd23f"/>
+    <circle cx="132" cy="216" r="4" fill="#ffd23f"/><circle cx="146" cy="218" r="4" fill="#f15bb5"/>
+  </g>
+</svg>

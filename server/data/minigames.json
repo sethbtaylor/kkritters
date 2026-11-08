@@ -1,0 +1,54 @@
+[
+  {
+    "id": "treat_match",
+    "kind": "match3",
+    "name": "Treat Match",
+    "description": "Swap treats to line up 3 or more. Chain combos for big points! 60 seconds on the clock.",
+    "roundSeconds": 60,
+    "coinsPerPoint": 0.025,
+    "maxCoinsPerRound": 60,
+    "dailyCap": 200,
+    "minSeconds": 20,
+    "maxSeconds": 150,
+    "maxPointsPerSecond": 80
+  },
+  {
+    "id": "garden_dash",
+    "kind": "runner",
+    "name": "Garden Dash",
+    "description": "Your pet races through the garden! Tap or press Space to jump over logs and grab coins.",
+    "coinsPerPoint": 0.04,
+    "maxCoinsPerRound": 60,
+    "dailyCap": 200,
+    "minSeconds": 3,
+    "maxSeconds": 900,
+    "maxPointsPerSecond": 40
+  },
+  {
+    "id": "animal_trivia",
+    "kind": "trivia",
+    "name": "Animal Trivia",
+    "description": "How well do you know real animals? Answer 8 questions and learn a fun fact with each one.",
+    "questionsPerRound": 8,
+    "secondsPerQuestion": 20,
+    "coinsPerCorrect": 6,
+    "perfectBonus": 12,
+    "dailyCap": 150,
+    "maxSeconds": 600
+  },
+  {
+    "id": "pet_soccer",
+    "kind": "soccer",
+    "name": "Pet Soccer",
+    "description": "A 2-minute soccer match against the computer! Run with the arrow keys and kick with Space, or hold your finger where you want to run and tap Kick.",
+    "matchSeconds": 120,
+    "coinsPerGoal": 5,
+    "winBonus": 15,
+    "drawBonus": 5,
+    "maxCoinsPerRound": 50,
+    "dailyCap": 200,
+    "minSeconds": 115,
+    "maxSeconds": 900,
+    "maxGoalsPerMinute": 30
+  }
+]

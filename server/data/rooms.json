@@ -1,0 +1,58 @@
+[
+  {
+    "id": "living_room",
+    "name": "Living Room",
+    "description": "Where everyone hangs out.",
+    "cols": 12,
+    "floorRows": 6,
+    "wallRows": 3
+  },
+  {
+    "id": "bedroom",
+    "name": "Bedroom",
+    "description": "A quiet, cozy room for naps.",
+    "cols": 8,
+    "floorRows": 5,
+    "wallRows": 3
+  },
+  {
+    "id": "kitchen",
+    "name": "Kitchen",
+    "description": "Smells like fresh treats.",
+    "cols": 9,
+    "floorRows": 5,
+    "wallRows": 3
+  },
+  {
+    "id": "garden",
+    "name": "Garden",
+    "description": "Sunshine, grass and room to run.",
+    "cols": 12,
+    "floorRows": 6,
+    "wallRows": 3
+  },
+  {
+    "id": "playroom",
+    "name": "Playroom",
+    "description": "Lots of floor for toys and zoomies.",
+    "cols": 10,
+    "floorRows": 6,
+    "wallRows": 3
+  },
+  {
+    "id": "sunroom",
+    "name": "Sunroom",
+    "description": "Big windows and warm spots for long naps.",
+    "cols": 10,
+    "floorRows": 5,
+    "wallRows": 3
+  },
+  {
+    "id": "garage",
+    "name": "Garage",
+    "description": "Where your rides are parked. Pick which one to take out.",
+    "cols": 10,
+    "floorRows": 5,
+    "wallRows": 3
+  }
+]

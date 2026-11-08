@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80">
+  <!-- Park hedge with flowers; repeats along the park. -->
+  <path d="M0 40Q20 6 40 40Q60 6 80 40Q100 6 120 40Q140 6 160 40V80H0z" fill="#5ecf8c" stroke="#2a2350" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M0 62h160" stroke="#45b874" stroke-width="6"/>
+  <g stroke="#2a2350" stroke-width="1.5">
+    <circle cx="22" cy="36" r="4" fill="#ffd23f"/>
+    <circle cx="58" cy="48" r="4" fill="#f15bb5"/>
+    <circle cx="100" cy="34" r="4" fill="#fff"/>
+    <circle cx="138" cy="50" r="4" fill="#ffd23f"/>
+  </g>
+</svg>

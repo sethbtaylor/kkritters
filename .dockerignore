@@ -1,0 +1,12 @@
+.git
+.vscode
+**/node_modules
+**/dist
+*.log
+.env
+server/.env
+server/prisma/*.db*
+server/test/*.db*
+server/src/generated
+Dockerfile
+docker-compose.yml

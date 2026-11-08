@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90">
+  <!-- One seat, hanging from the top. A pet sits in it, drawn between the back and the front. -->
+  <g stroke="#2a2350" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M50 4 V 18" fill="none"/>
+    <path d="M18 18 H 82 C 82 12, 18 12, 18 18 Z" fill="#5BC8F5"/>
+    <path d="M24 18 V 56 M76 18 V 56" fill="none" stroke-width="3"/>
+    <path d="M10 56 H 90 L 84 84 C 82 88, 18 88, 16 84 Z" fill="#F15BB5"/>
+    <path d="M18 66 H 82" fill="none" stroke="#fff" stroke-width="3"/>
+    <circle cx="50" cy="4" r="4" fill="#FFD23F"/>
+  </g>
+</svg>

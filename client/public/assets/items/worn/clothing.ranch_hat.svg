@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60">
+  <!-- Ranch Hat -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M28 42 C 26 20, 34 8, 42 10 C 46 12, 54 12, 58 10 C 66 8, 74 20, 72 42 Z" fill="#B07A4A"/>
+    <path d="M28 36 C 40 40, 60 40, 72 36 L 72 42 C 60 46, 40 46, 28 42 Z" fill="#F15B5B" stroke-width="2.5"/>
+    <path d="M50.0 35.0 L51.3 38.2 L54.8 38.5 L52.1 40.7 L52.9 44.0 L50.0 42.3 L47.1 44.0 L47.9 40.7 L45.2 38.5 L48.7 38.2 Z" fill="#FFD23F" stroke-width="1.8"/>
+    <path d="M3 38 C 10 50, 28 55, 50 55 C 72 55, 90 50, 97 38 C 88 44, 70 48, 50 48 C 30 48, 12 44, 3 38 Z" fill="#9C6B43"/>
+  </g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 190">
+  <defs>
+    <linearGradient id="wood" x1="0" x2="1">
+      <stop offset="0" stop-color="#B9784A"/>
+      <stop offset=".5" stop-color="#E8B07A"/>
+      <stop offset="1" stop-color="#9C6B43"/>
+    </linearGradient>
+    <radialGradient id="feathers" cx="40%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#FF8A8A"/>
+      <stop offset="1" stop-color="#E5484D"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="50" cy="182" rx="30" ry="5" fill="#2a2350" opacity=".14"/>
+  <!-- stand -->
+  <ellipse cx="50" cy="175" rx="28" ry="8" fill="url(#wood)" stroke="#2a2350" stroke-width="4"/>
+  <rect x="45" y="70" width="10" height="104" rx="4" fill="url(#wood)" stroke="#2a2350" stroke-width="3"/>
+  <!-- a vine curling up the pole -->
+  <path d="M50 164 C 40 154, 60 144, 50 134 C 40 124, 60 114, 50 104 C 44 98, 46 90, 50 86" fill="none" stroke="#3E9B52" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#6BCB77" stroke="#2a2350" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M44 152 C 36 152, 32 146, 34 142 C 40 142, 44 146, 44 152 Z"/>
+    <path d="M57 128 C 65 128, 69 122, 67 118 C 61 118, 57 122, 57 128 Z"/>
+    <path d="M44 108 C 36 108, 32 102, 34 98 C 40 98, 44 102, 44 108 Z"/>
+  </g>
+  <!-- tail feathers hanging down behind the bar -->
+  <g stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M50 64 C 54 80, 56 96, 56 112 L 64 111 C 63 94, 60 78, 56 62 Z" fill="#5BC8F5"/>
+    <path d="M55 63 C 61 78, 66 92, 70 106 L 77 103 C 72 89, 66 75, 60 61 Z" fill="#E5484D"/>
+  </g>
+  <!-- perch bar -->
+  <rect x="12" y="64" width="76" height="10" rx="5" fill="url(#wood)" stroke="#2a2350" stroke-width="3"/>
+  <!-- the parrot -->
+  <path d="M40 66 C 29 58, 29 36, 39 26 C 47 18, 62 20, 64 32 C 66 44, 62 58, 56 66 Z" fill="url(#feathers)" stroke="#2a2350" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M42 40 C 53 40, 61 50, 58 64 C 49 63, 42 54, 42 40 Z" fill="#3DDC97" stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M50 58 C 53 60, 56 62, 58 64 C 54 64, 51 62, 50 58 Z" fill="#5BC8F5" stroke="#2a2350" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M46 46 q 5 2 8 6 M46 52 q 4 2 7 6" fill="none" stroke="#1F9E66" stroke-width="1.6" stroke-linecap="round"/>
+  <ellipse cx="53" cy="31" rx="6" ry="5" fill="#fff" stroke="#2a2350" stroke-width="1.6"/>
+  <circle cx="54.5" cy="31" r="2.4" fill="#2a2350"/>
+  <circle cx="55.3" cy="30.2" r=".8" fill="#fff"/>
+  <!-- hooked beak -->
+  <path d="M60 28 C 70 27, 74 36, 69 44 C 67 39, 64 37, 59 37 Z" fill="#FFF4E0" stroke="#2a2350" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M60 37 C 63 38, 65 40, 65 43 C 62 43, 60 41, 59 38 Z" fill="#5D5585" stroke="#2a2350" stroke-width="1.6" stroke-linejoin="round"/>
+  <ellipse cx="42" cy="30" rx="4" ry="2.5" fill="#fff" opacity=".5"/>
+  <!-- feet holding the bar -->
+  <path d="M44 64 c -1 4, 2 6, 4 5 M52 64 c -1 4, 2 6, 4 5" fill="none" stroke="#2a2350" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

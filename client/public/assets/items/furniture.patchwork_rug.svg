@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#FFB3DF"/><circle cx="4" cy="4" r="2.6" fill="#fff"/><circle cx="12" cy="12" r="2.6" fill="#fff"/></pattern>
+    <pattern id="stripes" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#B4F5D6"/><rect width="6" height="14" fill="#7FE0B4"/></pattern>
+    <pattern id="check" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#C2ECFF"/><rect width="10" height="10" fill="#94D4F4"/><rect x="10" y="10" width="10" height="10" fill="#94D4F4"/></pattern>
+    <pattern id="hearts" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#FFF1B8"/><path d="M11 8 C 9 4, 4 5, 5 9 C 6 12, 11 15, 11 15 C 11 15, 16 12, 17 9 C 18 5, 13 4, 11 8 Z" fill="#FF8FB8"/></pattern>
+    <pattern id="zigzag" width="20" height="12" patternUnits="userSpaceOnUse"><rect width="20" height="12" fill="#E2D4FF"/><path d="M0 9 L5 3 L10 9 L15 3 L20 9" fill="none" stroke="#A086D8" stroke-width="2.4"/></pattern>
+    <pattern id="flowers" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#FFC49A"/><g fill="#fff"><circle cx="12" cy="8" r="3"/><circle cx="8" cy="12" r="3"/><circle cx="16" cy="12" r="3"/><circle cx="12" cy="16" r="3"/></g><circle cx="12" cy="12" r="2.4" fill="#FFD23F"/></pattern>
+  </defs>
+  <!-- fringe -->
+  <path d="M14 30 h-10 M14 50 h-10 M14 70 h-10 M14 90 h-10 M14 110 h-10 M14 130 h-10 M14 150 h-10 M14 170 h-10 M286 30 h10 M286 50 h10 M286 70 h10 M286 90 h10 M286 110 h10 M286 130 h10 M286 150 h10 M286 170 h10" stroke="#F3D2A2" stroke-width="4" stroke-linecap="round"/>
+  <rect x="14" y="10" width="272" height="180" rx="16" fill="#FFF4E0" stroke="#2a2350" stroke-width="4"/>
+  <g stroke="#2a2350" stroke-width="2.5">
+    <rect x="24" y="20" width="80" height="76" rx="8" fill="url(#dots)"/>
+    <rect x="110" y="20" width="80" height="76" rx="8" fill="url(#hearts)"/>
+    <rect x="196" y="20" width="80" height="76" rx="8" fill="url(#stripes)"/>
+    <rect x="24" y="104" width="80" height="76" rx="8" fill="url(#check)"/>
+    <rect x="110" y="104" width="80" height="76" rx="8" fill="url(#zigzag)"/>
+    <rect x="196" y="104" width="80" height="76" rx="8" fill="url(#flowers)"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4" opacity=".9">
+    <rect x="29" y="25" width="70" height="66" rx="5"/><rect x="115" y="25" width="70" height="66" rx="5"/><rect x="201" y="25" width="70" height="66" rx="5"/>
+    <rect x="29" y="109" width="70" height="66" rx="5"/><rect x="115" y="109" width="70" height="66" rx="5"/><rect x="201" y="109" width="70" height="66" rx="5"/>
+  </g>
+  <rect x="19" y="15" width="262" height="170" rx="12" fill="none" stroke="#E8C79A" stroke-width="2" stroke-dasharray="6 5"/>
+</svg>

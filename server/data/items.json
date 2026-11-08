@@ -1,0 +1,1164 @@
+[
+  {
+    "id": "food.carrot_puff",
+    "category": "food",
+    "name": "Crunchy Carrot Puff",
+    "description": "Light, orange and very crunchy.",
+    "price": 15,
+    "effects": {
+      "hunger": 15
+    }
+  },
+  {
+    "id": "food.clover_cracker",
+    "category": "food",
+    "name": "Clover Cracker",
+    "description": "A four-leaf cracker. Lucky and filling.",
+    "price": 20,
+    "effects": {
+      "hunger": 18
+    }
+  },
+  {
+    "id": "food.moonberry",
+    "category": "food",
+    "name": "Moonberry",
+    "description": "A pale blue berry that glows faintly at night.",
+    "price": 25,
+    "effects": {
+      "hunger": 20,
+      "happiness": 3
+    }
+  },
+  {
+    "id": "food.mushroom_soup",
+    "category": "food",
+    "name": "Mushroom Mug Soup",
+    "description": "Warm soup served in a cozy mug.",
+    "price": 45,
+    "effects": {
+      "hunger": 30,
+      "health": 8
+    }
+  },
+  {
+    "id": "food.sunjelly_tart",
+    "category": "food",
+    "name": "Sunjelly Tart",
+    "description": "Golden jelly in a flaky crust.",
+    "price": 60,
+    "effects": {
+      "hunger": 25,
+      "happiness": 10
+    }
+  },
+  {
+    "id": "food.dewdrop_dumplings",
+    "category": "food",
+    "name": "Dewdrop Dumplings",
+    "description": "Squishy steamed dumplings. Good for the tummy.",
+    "price": 70,
+    "effects": {
+      "hunger": 35,
+      "health": 10
+    }
+  },
+  {
+    "id": "food.bramble_pie",
+    "category": "food",
+    "name": "Bramble Pie",
+    "description": "A whole pie packed with wild bramble berries.",
+    "price": 90,
+    "effects": {
+      "hunger": 40,
+      "happiness": 5,
+      "health": 5
+    }
+  },
+  {
+    "id": "food.twinkle_sundae",
+    "category": "food",
+    "name": "Twinkle Sundae",
+    "description": "Three scoops and a sprinkle of star sugar.",
+    "price": 120,
+    "effects": {
+      "hunger": 30,
+      "happiness": 20
+    }
+  },
+  {
+    "id": "toy.bouncy_pebble",
+    "category": "toy",
+    "name": "Bouncy Pebble",
+    "description": "It's a rock, but it bounces. Somehow.",
+    "price": 30,
+    "effects": {
+      "happiness": 12
+    }
+  },
+  {
+    "id": "toy.yarn_comet",
+    "category": "toy",
+    "name": "Yarn Comet",
+    "description": "A ball of yarn with a long, swishy tail.",
+    "price": 55,
+    "effects": {
+      "happiness": 18
+    }
+  },
+  {
+    "id": "toy.squeaky_turnip",
+    "category": "toy",
+    "name": "Squeaky Turnip",
+    "description": "Squeaks every time. Every. Single. Time.",
+    "price": 70,
+    "effects": {
+      "happiness": 20
+    }
+  },
+  {
+    "id": "toy.breezy_kite",
+    "category": "toy",
+    "name": "Breezy Kite",
+    "description": "A paper kite with ribbon streamers.",
+    "price": 110,
+    "effects": {
+      "happiness": 26,
+      "health": 2
+    }
+  },
+  {
+    "id": "toy.wobble_top",
+    "category": "toy",
+    "name": "Wobble Top",
+    "description": "Spins, wobbles, never quite falls over.",
+    "price": 140,
+    "effects": {
+      "happiness": 30
+    }
+  },
+  {
+    "id": "toy.snuggle_moon",
+    "category": "toy",
+    "name": "Snuggle Moon Plush",
+    "description": "A squashy crescent moon for cuddling.",
+    "price": 220,
+    "effects": {
+      "happiness": 40
+    }
+  },
+  {
+    "id": "furniture.straw_nap_mat",
+    "category": "furniture",
+    "name": "Straw Nap Mat",
+    "description": "Simple, scratchy, surprisingly comfy.",
+    "price": 40,
+    "footprint": {
+      "w": 2,
+      "h": 1
+    },
+    "restEffects": {
+      "health": 15
+    }
+  },
+  {
+    "id": "furniture.leaf_hammock",
+    "category": "furniture",
+    "name": "Leafy Hammock",
+    "description": "A big leaf strung between two posts. Sways gently.",
+    "price": 260,
+    "footprint": {
+      "w": 2,
+      "h": 1
+    },
+    "restEffects": {
+      "health": 28,
+      "happiness": 5
+    }
+  },
+  {
+    "id": "furniture.cloudpuff_bed",
+    "category": "furniture",
+    "name": "Cloudpuff Bed",
+    "description": "Like sleeping on a marshmallow.",
+    "price": 600,
+    "footprint": {
+      "w": 2,
+      "h": 2
+    },
+    "restEffects": {
+      "health": 45,
+      "happiness": 10
+    }
+  },
+  {
+    "id": "furniture.mushroom_stool",
+    "category": "furniture",
+    "name": "Mushroom Stool",
+    "description": "A spotted cap that's just the right height.",
+    "price": 60,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    },
+    "activity": {
+      "kind": "boost",
+      "label": "Perch on the stool",
+      "effects": {
+        "happiness": 2
+      },
+      "cooldownMinutes": 20,
+      "pose": "sit"
+    }
+  },
+  {
+    "id": "furniture.acorn_lamp",
+    "category": "furniture",
+    "name": "Acorn Lamp",
+    "description": "A warm glow under an acorn shade.",
+    "price": 90,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    }
+  },
+  {
+    "id": "furniture.potted_fern",
+    "category": "furniture",
+    "name": "Potted Fern",
+    "description": "Leafy and low-maintenance.",
+    "price": 75,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    }
+  },
+  {
+    "id": "furniture.stump_table",
+    "category": "furniture",
+    "name": "Tree Stump Table",
+    "description": "Rings on top tell you how old it is.",
+    "price": 150,
+    "footprint": {
+      "w": 2,
+      "h": 2
+    }
+  },
+  {
+    "id": "furniture.patchwork_rug",
+    "category": "furniture",
+    "name": "Patchwork Rug",
+    "description": "Stitched together from a dozen happy colors.",
+    "price": 180,
+    "placement": "rug",
+    "footprint": {
+      "w": 3,
+      "h": 2
+    }
+  },
+  {
+    "id": "furniture.round_rug",
+    "category": "furniture",
+    "name": "Round Rug",
+    "description": "A soft round rug, perfect for curling up on.",
+    "price": 120,
+    "placement": "rug",
+    "footprint": {
+      "w": 2,
+      "h": 2
+    }
+  },
+  {
+    "id": "furniture.pebble_bookshelf",
+    "category": "furniture",
+    "name": "Pebble Bookshelf",
+    "description": "Stone shelves full of tiny storybooks.",
+    "price": 220,
+    "footprint": {
+      "w": 2,
+      "h": 1
+    },
+    "activity": {
+      "kind": "boost",
+      "label": "Read a story",
+      "effects": {
+        "happiness": 4
+      },
+      "cooldownMinutes": 45,
+      "pose": "read"
+    }
+  },
+  {
+    "id": "furniture.comfy_sofa",
+    "category": "furniture",
+    "name": "Comfy Sofa",
+    "description": "Squashy cushions with room for the whole family.",
+    "price": 320,
+    "footprint": {
+      "w": 3,
+      "h": 1
+    },
+    "activity": {
+      "kind": "boost",
+      "label": "Sit and relax",
+      "effects": {
+        "happiness": 3,
+        "health": 2
+      },
+      "cooldownMinutes": 30,
+      "pose": "sit"
+    }
+  },
+  {
+    "id": "furniture.puffy_armchair",
+    "category": "furniture",
+    "name": "Puffy Armchair",
+    "description": "Sink in and stay a while.",
+    "price": 140,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    },
+    "activity": {
+      "kind": "boost",
+      "label": "Curl up in the chair",
+      "effects": {
+        "happiness": 3,
+        "health": 1
+      },
+      "cooldownMinutes": 30,
+      "pose": "sit"
+    }
+  },
+  {
+    "id": "furniture.toy_chest",
+    "category": "furniture",
+    "name": "Toy Chest",
+    "description": "Where toys go when it's time to tidy up.",
+    "price": 160,
+    "footprint": {
+      "w": 2,
+      "h": 1
+    },
+    "activity": {
+      "kind": "play",
+      "label": "Play with toys"
+    }
+  },
+  {
+    "id": "furniture.fish_bowl",
+    "category": "furniture",
+    "name": "Fish Bowl",
+    "description": "Home to one very calm goldfish.",
+    "price": 120,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    },
+    "activity": {
+      "kind": "boost",
+      "label": "Watch the fish",
+      "effects": {
+        "happiness": 4
+      },
+      "cooldownMinutes": 30,
+      "pose": "watch"
+    }
+  },
+  {
+    "id": "furniture.scratching_post",
+    "category": "furniture",
+    "name": "Scratching Post",
+    "description": "Cats love it. Everyone else just admires it.",
+    "price": 90,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    },
+    "activity": {
+      "kind": "boost",
+      "label": "Have a good scratch",
+      "effects": {
+        "happiness": 5
+      },
+      "cooldownMinutes": 30,
+      "pose": "scratch"
+    }
+  },
+  {
+    "id": "furniture.floor_cushion",
+    "category": "furniture",
+    "name": "Floor Cushion",
+    "description": "A big squishy cushion for lounging.",
+    "price": 50,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    },
+    "activity": {
+      "kind": "boost",
+      "label": "Lounge on the cushion",
+      "effects": {
+        "happiness": 3
+      },
+      "cooldownMinutes": 30,
+      "pose": "sit"
+    }
+  },
+  {
+    "id": "furniture.food_bowl",
+    "category": "furniture",
+    "name": "Food Bowl",
+    "description": "A sturdy bowl with a paw print. Snack time!",
+    "price": 60,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    },
+    "activity": {
+      "kind": "feed",
+      "label": "Have a snack"
+    }
+  },
+  {
+    "id": "furniture.round_window",
+    "category": "furniture",
+    "name": "Round Window",
+    "description": "Lets in the sunshine and shows a bit of sky.",
+    "price": 200,
+    "placement": "wall",
+    "footprint": {
+      "w": 2,
+      "h": 2
+    }
+  },
+  {
+    "id": "furniture.sunflower_painting",
+    "category": "furniture",
+    "name": "Sunflower Painting",
+    "description": "Cheerful yellow flowers in a wooden frame.",
+    "price": 150,
+    "placement": "wall",
+    "footprint": {
+      "w": 2,
+      "h": 1
+    }
+  },
+  {
+    "id": "furniture.bird_clock",
+    "category": "furniture",
+    "name": "Bird Clock",
+    "description": "A little bird pops out every hour.",
+    "price": 180,
+    "placement": "wall",
+    "footprint": {
+      "w": 1,
+      "h": 2
+    }
+  },
+  {
+    "id": "furniture.plant_shelf",
+    "category": "furniture",
+    "name": "Plant Shelf",
+    "description": "A wall shelf with trailing green plants.",
+    "price": 130,
+    "placement": "wall",
+    "footprint": {
+      "w": 2,
+      "h": 1
+    }
+  },
+  {
+    "id": "furniture.party_bunting",
+    "category": "furniture",
+    "name": "Party Bunting",
+    "description": "Colorful flags for every celebration.",
+    "price": 70,
+    "placement": "wall",
+    "footprint": {
+      "w": 3,
+      "h": 1
+    }
+  },
+  {
+    "id": "decor.wall_buttercup",
+    "category": "decor",
+    "surface": "wall",
+    "name": "Buttercup Stripes",
+    "description": "Sunny yellow striped wallpaper.",
+    "price": 150
+  },
+  {
+    "id": "decor.wall_polka",
+    "category": "decor",
+    "surface": "wall",
+    "name": "Polka Dot Wallpaper",
+    "description": "Pink with happy little dots.",
+    "price": 150
+  },
+  {
+    "id": "decor.wall_leafy",
+    "category": "decor",
+    "surface": "wall",
+    "name": "Leafy Vines Wallpaper",
+    "description": "Brings the outdoors in.",
+    "price": 220
+  },
+  {
+    "id": "decor.wall_starry",
+    "category": "decor",
+    "surface": "wall",
+    "name": "Starry Night Wallpaper",
+    "description": "Deep blue with twinkling stars.",
+    "price": 260
+  },
+  {
+    "id": "decor.floor_honey",
+    "category": "decor",
+    "surface": "floor",
+    "name": "Honey Planks",
+    "description": "Warm wooden floorboards.",
+    "price": 180
+  },
+  {
+    "id": "decor.floor_checker",
+    "category": "decor",
+    "surface": "floor",
+    "name": "Checkerboard Tiles",
+    "description": "Classic kitchen tiles in mint and white.",
+    "price": 160
+  },
+  {
+    "id": "decor.floor_carpet",
+    "category": "decor",
+    "surface": "floor",
+    "name": "Cozy Carpet",
+    "description": "Soft lilac carpet. Toes approve.",
+    "price": 200
+  },
+  {
+    "id": "decor.floor_grass",
+    "category": "decor",
+    "surface": "floor",
+    "name": "Soft Grass",
+    "description": "A lawn you can have indoors. Why not?",
+    "price": 220
+  },
+  {
+    "id": "clothing.acorn_cap",
+    "category": "clothing",
+    "slot": "hat",
+    "name": "Acorn Cap",
+    "description": "Snug, brown and stylish.",
+    "price": 80
+  },
+  {
+    "id": "clothing.daisy_crown",
+    "category": "clothing",
+    "slot": "hat",
+    "name": "Daisy Crown",
+    "description": "A ring of freshly picked daisies.",
+    "price": 120
+  },
+  {
+    "id": "clothing.stargazer_hat",
+    "category": "clothing",
+    "slot": "hat",
+    "name": "Stargazer Hat",
+    "description": "A tall, floppy hat covered in stars.",
+    "price": 200
+  },
+  {
+    "id": "clothing.stripy_sweater",
+    "category": "clothing",
+    "slot": "shirt",
+    "name": "Stripy Sweater",
+    "description": "Hand-knit, slightly too big, perfect.",
+    "price": 140
+  },
+  {
+    "id": "clothing.puddle_raincoat",
+    "category": "clothing",
+    "slot": "shirt",
+    "name": "Puddle Raincoat",
+    "description": "Bright yellow and ready for splashing.",
+    "price": 170
+  },
+  {
+    "id": "clothing.splashy_boots",
+    "category": "clothing",
+    "slot": "shoes",
+    "name": "Splashy Boots",
+    "description": "Rubber boots made for jumping in puddles.",
+    "price": 110
+  },
+  {
+    "id": "clothing.zoomy_sneakers",
+    "category": "clothing",
+    "slot": "shoes",
+    "name": "Zoomy Sneakers",
+    "description": "They make you feel faster. That counts.",
+    "price": 150
+  },
+  {
+    "id": "clothing.party_cone",
+    "category": "clothing",
+    "slot": "hat",
+    "name": "Party Cone",
+    "description": "A striped party hat. Every day is a party!",
+    "price": 90
+  },
+  {
+    "id": "clothing.cozy_beanie",
+    "category": "clothing",
+    "slot": "hat",
+    "name": "Cozy Beanie",
+    "description": "Knitted, warm and topped with a fluffy pom-pom.",
+    "price": 110
+  },
+  {
+    "id": "clothing.straw_sunhat",
+    "category": "clothing",
+    "slot": "hat",
+    "name": "Straw Sun Hat",
+    "description": "A wide straw hat for sunny garden days.",
+    "price": 150
+  },
+  {
+    "id": "clothing.sparkle_crown",
+    "category": "clothing",
+    "slot": "hat",
+    "name": "Sparkle Crown",
+    "description": "A golden crown with shiny gems. Fancy!",
+    "price": 260
+  },
+  {
+    "id": "clothing.starry_pajamas",
+    "category": "clothing",
+    "slot": "shirt",
+    "name": "Starry Pajamas",
+    "description": "Soft pajamas covered in stars, for the best naps.",
+    "price": 130
+  },
+  {
+    "id": "clothing.garden_overalls",
+    "category": "clothing",
+    "slot": "shirt",
+    "name": "Garden Overalls",
+    "description": "Blue overalls with a pocket for seeds and snacks.",
+    "price": 160
+  },
+  {
+    "id": "clothing.rainbow_hoodie",
+    "category": "clothing",
+    "slot": "shirt",
+    "name": "Rainbow Hoodie",
+    "description": "A comfy hoodie in every color of the rainbow.",
+    "price": 190
+  },
+  {
+    "id": "clothing.twirly_tutu",
+    "category": "clothing",
+    "slot": "shirt",
+    "name": "Twirly Tutu",
+    "description": "A frilly pink tutu, made for spinning around.",
+    "price": 210
+  },
+  {
+    "id": "clothing.cloud_slippers",
+    "category": "clothing",
+    "slot": "shoes",
+    "name": "Cloud Slippers",
+    "description": "Puffy slippers as soft as a cloud.",
+    "price": 100
+  },
+  {
+    "id": "clothing.trail_boots",
+    "category": "clothing",
+    "slot": "shoes",
+    "name": "Trail Boots",
+    "description": "Sturdy boots for big adventures.",
+    "price": 140
+  },
+  {
+    "id": "clothing.sparkle_shoes",
+    "category": "clothing",
+    "slot": "shoes",
+    "name": "Sparkle Shoes",
+    "description": "Purple shoes with gold stars that twinkle.",
+    "price": 180
+  },
+  {
+    "id": "clothing.pirate_tricorn",
+    "category": "clothing",
+    "slot": "hat",
+    "name": "Pirate Tricorn",
+    "description": "A three-cornered hat with gold trim and a fluffy feather. Arr!",
+    "price": 180
+  },
+  {
+    "id": "clothing.chef_toque",
+    "category": "clothing",
+    "slot": "hat",
+    "name": "Puffy Chef Hat",
+    "description": "A tall, puffy hat for cooking up something yummy.",
+    "price": 140
+  },
+  {
+    "id": "clothing.strawberry_beret",
+    "category": "clothing",
+    "slot": "hat",
+    "name": "Strawberry Beret",
+    "description": "A squishy red beret that looks just like a strawberry.",
+    "price": 120
+  },
+  {
+    "id": "clothing.fancy_top_hat",
+    "category": "clothing",
+    "slot": "hat",
+    "name": "Fancy Top Hat",
+    "description": "A tall black hat with a pink ribbon, for very fancy days.",
+    "price": 220
+  },
+  {
+    "id": "clothing.ranch_hat",
+    "category": "clothing",
+    "slot": "hat",
+    "name": "Ranch Hat",
+    "description": "A big brown hat with a star on the band. Yee-haw!",
+    "price": 170
+  },
+  {
+    "id": "clothing.froggy_cap",
+    "category": "clothing",
+    "slot": "hat",
+    "name": "Froggy Cap",
+    "description": "A green cap with two googly frog eyes on top. Ribbit!",
+    "price": 130
+  },
+  {
+    "id": "clothing.propeller_beanie",
+    "category": "clothing",
+    "slot": "hat",
+    "name": "Propeller Beanie",
+    "description": "A stripy cap with a little propeller that spins in the wind.",
+    "price": 150
+  },
+  {
+    "id": "clothing.clever_cap",
+    "category": "clothing",
+    "slot": "hat",
+    "name": "Clever Cap",
+    "description": "A square cap with a golden tassel, for the smartest pets.",
+    "price": 160
+  },
+  {
+    "id": "clothing.sailor_shirt",
+    "category": "clothing",
+    "slot": "shirt",
+    "name": "Sailor Shirt",
+    "description": "A crisp white top with a navy collar and a red bow. Ahoy!",
+    "price": 170
+  },
+  {
+    "id": "clothing.hero_suit",
+    "category": "clothing",
+    "slot": "shirt",
+    "name": "Hero Suit",
+    "description": "A blue suit with a flowing red cape and a big gold star.",
+    "price": 230
+  },
+  {
+    "id": "clothing.chef_coat",
+    "category": "clothing",
+    "slot": "shirt",
+    "name": "Chef Coat",
+    "description": "A white double-buttoned coat with a red neckerchief.",
+    "price": 150
+  },
+  {
+    "id": "clothing.ranch_vest",
+    "category": "clothing",
+    "slot": "shirt",
+    "name": "Ranch Vest",
+    "description": "A red plaid shirt with a brown vest and a shiny star badge.",
+    "price": 170
+  },
+  {
+    "id": "clothing.ladybug_dress",
+    "category": "clothing",
+    "slot": "shirt",
+    "name": "Ladybug Dress",
+    "description": "A red dress with black spots and a white collar. So lucky!",
+    "price": 190
+  },
+  {
+    "id": "clothing.snowflake_sweater",
+    "category": "clothing",
+    "slot": "shirt",
+    "name": "Snowflake Sweater",
+    "description": "A warm teal sweater with knitted snowflakes.",
+    "price": 150
+  },
+  {
+    "id": "clothing.space_suit",
+    "category": "clothing",
+    "slot": "shirt",
+    "name": "Space Suit",
+    "description": "A puffy white suit with blinking buttons. Ready for liftoff!",
+    "price": 260
+  },
+  {
+    "id": "clothing.tuxedo_jacket",
+    "category": "clothing",
+    "slot": "shirt",
+    "name": "Tuxedo Jacket",
+    "description": "A sharp black jacket with a bow tie and a flower in the pocket.",
+    "price": 240
+  },
+  {
+    "id": "clothing.ballet_slippers",
+    "category": "clothing",
+    "slot": "shoes",
+    "name": "Ballet Slippers",
+    "description": "Soft pink slippers with ribbons, for tiptoe twirls.",
+    "price": 120
+  },
+  {
+    "id": "clothing.froggy_boots",
+    "category": "clothing",
+    "slot": "shoes",
+    "name": "Froggy Boots",
+    "description": "Green boots with frog eyes on the toes. Hop, hop!",
+    "price": 140
+  },
+  {
+    "id": "clothing.ranch_boots",
+    "category": "clothing",
+    "slot": "shoes",
+    "name": "Ranch Boots",
+    "description": "Pointy brown boots with gold stitching and a star.",
+    "price": 170
+  },
+  {
+    "id": "clothing.roller_skates",
+    "category": "clothing",
+    "slot": "shoes",
+    "name": "Roller Skates",
+    "description": "White skates with pink trim and sunny yellow wheels. Wheee!",
+    "price": 220
+  },
+  {
+    "id": "clothing.bunny_slippers",
+    "category": "clothing",
+    "slot": "shoes",
+    "name": "Bunny Slippers",
+    "description": "Fuzzy white slippers with floppy bunny ears.",
+    "price": 130
+  },
+  {
+    "id": "clothing.moon_boots",
+    "category": "clothing",
+    "slot": "shoes",
+    "name": "Moon Boots",
+    "description": "Big puffy silver boots for bouncing on the moon.",
+    "price": 190
+  },
+  {
+    "id": "furniture.royal_canopy_bed",
+    "category": "furniture",
+    "name": "Royal Canopy Bed",
+    "description": "Pink curtains, a golden crown, and the fluffiest pillows in the land.",
+    "price": 680,
+    "footprint": {
+      "w": 2,
+      "h": 2
+    },
+    "restEffects": {
+      "health": 45,
+      "happiness": 12
+    }
+  },
+  {
+    "id": "furniture.little_throne",
+    "category": "furniture",
+    "name": "Little Throne",
+    "description": "A velvet seat fit for royalty. Small royalty.",
+    "price": 240,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    },
+    "activity": {
+      "kind": "boost",
+      "label": "Sit on the throne",
+      "effects": {
+        "happiness": 4
+      },
+      "cooldownMinutes": 30,
+      "pose": "sit"
+    }
+  },
+  {
+    "id": "furniture.magic_mirror",
+    "category": "furniture",
+    "name": "Magic Mirror",
+    "description": "A sparkly golden mirror. It always says you look lovely.",
+    "price": 200,
+    "placement": "wall",
+    "footprint": {
+      "w": 1,
+      "h": 2
+    }
+  },
+  {
+    "id": "furniture.star_wand_lamp",
+    "category": "furniture",
+    "name": "Star Wand Lamp",
+    "description": "A tall wand with a glowing star on top.",
+    "price": 160,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    }
+  },
+  {
+    "id": "decor.wall_royal_hearts",
+    "category": "decor",
+    "surface": "wall",
+    "name": "Royal Hearts Wallpaper",
+    "description": "Pink stripes with little golden hearts.",
+    "price": 240
+  },
+  {
+    "id": "decor.floor_rose_tiles",
+    "category": "decor",
+    "surface": "floor",
+    "name": "Rose Palace Tiles",
+    "description": "Shiny pink and white tiles, like a castle ballroom.",
+    "price": 220
+  },
+  {
+    "id": "furniture.mossy_log_bed",
+    "category": "furniture",
+    "name": "Mossy Log Bed",
+    "description": "A hollow log lined with soft moss. Cozy as a burrow.",
+    "price": 380,
+    "footprint": {
+      "w": 2,
+      "h": 1
+    },
+    "restEffects": {
+      "health": 32,
+      "happiness": 6
+    }
+  },
+  {
+    "id": "furniture.bongo_drums",
+    "category": "furniture",
+    "name": "Bongo Drums",
+    "description": "Two little drums. Bom-bom-ba-bom!",
+    "price": 150,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    },
+    "activity": {
+      "kind": "boost",
+      "label": "Play the drums",
+      "effects": {
+        "happiness": 5
+      },
+      "cooldownMinutes": 30,
+      "pose": "play"
+    }
+  },
+  {
+    "id": "furniture.parrot_perch",
+    "category": "furniture",
+    "name": "Parrot Perch",
+    "description": "A wooden perch with a friendly toy parrot on top.",
+    "price": 180,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    },
+    "activity": {
+      "kind": "boost",
+      "label": "Watch the parrot",
+      "effects": {
+        "happiness": 4
+      },
+      "cooldownMinutes": 30,
+      "pose": "watch"
+    }
+  },
+  {
+    "id": "furniture.waterfall_painting",
+    "category": "furniture",
+    "name": "Waterfall Painting",
+    "description": "A jungle waterfall in a bamboo frame.",
+    "price": 170,
+    "placement": "wall",
+    "footprint": {
+      "w": 2,
+      "h": 1
+    }
+  },
+  {
+    "id": "decor.wall_jungle_leaves",
+    "category": "decor",
+    "surface": "wall",
+    "name": "Jungle Leaves Wallpaper",
+    "description": "Big green leaves everywhere you look.",
+    "price": 220
+  },
+  {
+    "id": "decor.floor_bamboo",
+    "category": "decor",
+    "surface": "floor",
+    "name": "Bamboo Mat Floor",
+    "description": "Woven bamboo, warm under your paws.",
+    "price": 200
+  },
+  {
+    "id": "furniture.pirate_ship_bed",
+    "category": "furniture",
+    "name": "Pirate Ship Bed",
+    "description": "Set sail for dreamland! Comes with a sail and a flag.",
+    "price": 680,
+    "footprint": {
+      "w": 2,
+      "h": 2
+    },
+    "restEffects": {
+      "health": 45,
+      "happiness": 12
+    }
+  },
+  {
+    "id": "furniture.treasure_chest",
+    "category": "furniture",
+    "name": "Treasure Chest",
+    "description": "Gold coins on top, toys underneath.",
+    "price": 220,
+    "footprint": {
+      "w": 2,
+      "h": 1
+    },
+    "activity": {
+      "kind": "play",
+      "label": "Dig for treasure"
+    }
+  },
+  {
+    "id": "furniture.barrel_seat",
+    "category": "furniture",
+    "name": "Barrel Seat",
+    "description": "An old ship barrel with a comfy cushion on the lid.",
+    "price": 120,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    },
+    "activity": {
+      "kind": "boost",
+      "label": "Sit on the barrel",
+      "effects": {
+        "happiness": 3,
+        "health": 1
+      },
+      "cooldownMinutes": 30,
+      "pose": "sit"
+    }
+  },
+  {
+    "id": "furniture.ships_wheel",
+    "category": "furniture",
+    "name": "Ship's Wheel",
+    "description": "Hang it up and steer your room anywhere you like.",
+    "price": 200,
+    "placement": "wall",
+    "footprint": {
+      "w": 2,
+      "h": 2
+    }
+  },
+  {
+    "id": "decor.wall_little_anchors",
+    "category": "decor",
+    "surface": "wall",
+    "name": "Little Anchors Wallpaper",
+    "description": "Navy and white stripes with tiny anchors.",
+    "price": 220
+  },
+  {
+    "id": "decor.floor_ship_deck",
+    "category": "decor",
+    "surface": "floor",
+    "name": "Ship Deck Floor",
+    "description": "Sturdy planks, freshly scrubbed. Ahoy!",
+    "price": 200
+  },
+  {
+    "id": "furniture.garden_patch",
+    "category": "furniture",
+    "name": "Garden Patch",
+    "description": "A rich little bed of soil for growing treats.",
+    "price": 180,
+    "footprint": {
+      "w": 2,
+      "h": 1
+    },
+    "gardenPlot": true
+  },
+  {
+    "id": "furniture.birch_closet",
+    "category": "furniture",
+    "name": "Birchwood Closet",
+    "description": "A tall wooden closet. Open it to dress up your pet!",
+    "price": 250,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    },
+    "closet": true
+  },
+  {
+    "id": "furniture.blossom_closet",
+    "category": "furniture",
+    "name": "Painted Blossom Closet",
+    "description": "Double doors painted with flowers, with a mirror inside. Open it to dress up your pet!",
+    "price": 450,
+    "footprint": {
+      "w": 2,
+      "h": 1
+    },
+    "closet": true
+  },
+  {
+    "id": "food.carrot_seeds",
+    "category": "food",
+    "name": "Carrot Seeds",
+    "description": "Plant these and harvest crunchy carrots in 2 minutes.",
+    "price": 12,
+    "effects": {
+      "hunger": 8
+    },
+    "growMinutes": 2,
+    "produceId": "food.carrot_puff"
+  },
+  {
+    "id": "food.moonberry_seeds",
+    "category": "food",
+    "name": "Moonberry Seeds",
+    "description": "Plant these and harvest glowing moonberries in 5 minutes.",
+    "price": 24,
+    "effects": {
+      "hunger": 12,
+      "happiness": 2
+    },
+    "growMinutes": 5,
+    "produceId": "food.moonberry"
+  }
+]

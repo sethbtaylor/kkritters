@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- The post office trading table: two baskets facing each other under a little swap sign. -->
+  <g stroke="#2a2350" stroke-width="3" stroke-linejoin="round">
+    <!-- sign on a pole -->
+    <rect x="57" y="18" width="6" height="56" rx="2" fill="#c98b5a"/>
+    <rect x="30" y="8" width="60" height="30" rx="8" fill="#fff6d6"/>
+    <path d="M38 17h32v-4l9 6-9 6v-4H38z" fill="#3DDC97" stroke-width="2.5"/>
+    <path d="M82 29H50v-4l-9 6 9 6v-4h32z" fill="#FFD23F" stroke-width="2.5"/>
+    <!-- table -->
+    <rect x="6" y="74" width="108" height="12" rx="4" fill="#5ab0f0"/>
+    <rect x="14" y="86" width="8" height="30" rx="2" fill="#3d8fcc"/>
+    <rect x="98" y="86" width="8" height="30" rx="2" fill="#3d8fcc"/>
+    <!-- left basket -->
+    <path d="M10 52h40l-5 22H15z" fill="#e8a35c"/>
+    <path d="M14 52c0-10 32-10 32 0" fill="none"/>
+    <!-- right basket -->
+    <path d="M70 52h40l-5 22H75z" fill="#e8a35c"/>
+    <path d="M74 52c0-10 32-10 32 0" fill="none"/>
+  </g>
+  <!-- basket weave -->
+  <g stroke="#2a2350" stroke-width="1.5" opacity=".4">
+    <path d="M12 60h36M14 67h32M72 60h36M74 67h32"/>
+  </g>
+  <!-- things in the baskets -->
+  <g stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round">
+    <circle cx="24" cy="48" r="6" fill="#FFD23F"/>
+    <circle cx="36" cy="46" r="6" fill="#FFD23F"/>
+    <rect x="80" y="40" width="12" height="12" rx="2" fill="#ff6fa8"/>
+    <path d="M96 52l5-12 5 12z" fill="#9b5de5"/>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
+  <!-- Garage floor tile: smooth concrete. -->
+  <rect width="60" height="60" fill="#c9c4d8"/>
+  <path d="M0 0.75h60M0.75 0v60" stroke="#b3adc6" stroke-width="1.5"/>
+  <circle cx="18" cy="22" r="1.5" fill="#aaa3bf"/><circle cx="42" cy="40" r="1.5" fill="#aaa3bf"/><circle cx="34" cy="12" r="1" fill="#aaa3bf"/>
+</svg>

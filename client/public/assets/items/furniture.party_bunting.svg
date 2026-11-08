@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100">
+  <path d="M4 14 C 80 40, 220 40, 296 14" fill="none" stroke="#2a2350" stroke-width="3"/>
+  <circle cx="4" cy="14" r="4" fill="#B07A4A" stroke="#2a2350" stroke-width="2"/>
+  <circle cx="296" cy="14" r="4" fill="#B07A4A" stroke="#2a2350" stroke-width="2"/>
+  <g stroke="#2a2350" stroke-width="2.6" stroke-linejoin="round">
+    <g class="kk-flag"><path d="M14 20 L46 26 L28 66 Z" fill="#F15BB5"/><circle cx="29" cy="34" r="2.4" fill="#fff" stroke="none"/><circle cx="34" cy="44" r="2.4" fill="#fff" stroke="none"/><circle cx="26" cy="47" r="2" fill="#fff" stroke="none"/></g>
+    <g class="kk-flag"><path d="M54 28 L88 32 L70 74 Z" fill="#FFD23F"/><path d="M64 31 L72 70 M76 32 L73 56" stroke="#fff" stroke-width="3.5" fill="none"/></g>
+    <g class="kk-flag"><path d="M96 33 L130 35 L113 78 Z" fill="#5BC8F5"/><circle cx="113" cy="44" r="2.6" fill="#fff" stroke="none"/><circle cx="108" cy="54" r="2.2" fill="#fff" stroke="none"/><circle cx="118" cy="56" r="2.2" fill="#fff" stroke="none"/></g>
+    <g class="kk-flag"><path d="M138 35 L162 35 L150 82 Z" fill="#5EE6A8"/><path d="M146 36 L150 76 M156 36 L152 62" stroke="#fff" stroke-width="3.5" fill="none"/></g>
+    <g class="kk-flag"><path d="M170 35 L204 33 L187 78 Z" fill="#B18CF2"/><circle cx="187" cy="44" r="2.6" fill="#fff" stroke="none"/><circle cx="182" cy="54" r="2.2" fill="#fff" stroke="none"/><circle cx="192" cy="56" r="2.2" fill="#fff" stroke="none"/></g>
+    <g class="kk-flag"><path d="M212 32 L246 28 L230 74 Z" fill="#FF8C42"/><path d="M222 32 L229 70 M234 30 L231 56" stroke="#fff" stroke-width="3.5" fill="none"/></g>
+    <g class="kk-flag"><path d="M254 26 L286 20 L272 66 Z" fill="#F15BB5"/><circle cx="270" cy="34" r="2.4" fill="#fff" stroke="none"/><circle cx="266" cy="44" r="2.4" fill="#fff" stroke="none"/><circle cx="274" cy="47" r="2" fill="#fff" stroke="none"/></g>
+  </g>
+  <path d="M18 24 L42 28 M58 32 L84 35 M100 36 L126 37 M142 37 L158 37 M174 37 L200 35 M216 34 L242 31 M258 28 L282 23" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 3" opacity=".8"/>
+</svg>

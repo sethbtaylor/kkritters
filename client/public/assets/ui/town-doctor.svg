@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200">
+  <!-- Dr. Pebble's Clinic: a bright modern building with a mint stripe, a ribbon window and a heart-and-plus sign. Drawn by client/scripts/draw-town-buildings.mjs. -->
+  <defs>
+    <linearGradient id="rooflight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.22"/><stop offset="1" stop-color="#1e1a2e" stop-opacity="0.1"/></linearGradient>
+    <linearGradient id="render" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFCFB" stop-opacity="1"/><stop offset="1" stop-color="#E5ECE9" stop-opacity="1"/></linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1a2e" stop-opacity="0.2"/><stop offset="0.12" stop-color="#1e1a2e" stop-opacity="0"/><stop offset="0.85" stop-color="#1e1a2e" stop-opacity="0"/><stop offset="1" stop-color="#1e1a2e" stop-opacity="0.16"/></linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#1e1a2e" stop-opacity="0"/><stop offset="1" stop-color="#1e1a2e" stop-opacity=".18"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#E6F5FF"/><stop offset=".55" stop-color="#9CCBEA"/><stop offset="1" stop-color="#6A9CC8"/></linearGradient>
+    <linearGradient id="shopglass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE0F4" stop-opacity="1"/><stop offset="0.45" stop-color="#EAF2EE" stop-opacity="1"/><stop offset="1" stop-color="#FFE6B5" stop-opacity="1"/></linearGradient>
+  </defs>
+  <ellipse cx="120" cy="197" rx="116" ry="4" fill="#1e1a2e" opacity=".18"/>
+  <polygon points="9,38 231,38 225,18 15,18" fill="#B9C0C2" stroke="#3b3450" stroke-width="1.4" stroke-linejoin="round"/>
+  <polygon points="9,38 231,38 225,18 15,18" fill="url(#rooflight)"/>
+  <rect x="15" y="15" width="210" height="3.5" fill="#cfd3d4" stroke="#3b3450" stroke-width="1" stroke-linejoin="round"/>
+  <rect x="5" y="37" width="230" height="5" fill="#E7ECEB" stroke="#3b3450" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="36,23 58,23 62,19 40,19" fill="#E3E6EA" stroke="#3b3450" stroke-width="1" stroke-linejoin="round"/>
+  <rect x="36" y="23" width="22" height="10" fill="#C3C8CF" stroke="#3b3450" stroke-width="1" stroke-linejoin="round"/>
+  <circle cx="51" cy="21" r="2.2" fill="#9aa1ab"/>
+  <rect x="39" y="26" width="9" height="1" fill="#9aa1ab"/><rect x="39" y="28.5" width="9" height="1" fill="#9aa1ab"/><rect x="39" y="31" width="9" height="1" fill="#9aa1ab"/>
+  <polygon points="168,23 190,23 194,19 172,19" fill="#E3E6EA" stroke="#3b3450" stroke-width="1" stroke-linejoin="round"/>
+  <rect x="168" y="23" width="22" height="10" fill="#C3C8CF" stroke="#3b3450" stroke-width="1" stroke-linejoin="round"/>
+  <circle cx="183" cy="21" r="2.2" fill="#9aa1ab"/>
+  <rect x="171" y="26" width="9" height="1" fill="#9aa1ab"/><rect x="171" y="28.5" width="9" height="1" fill="#9aa1ab"/><rect x="171" y="31" width="9" height="1" fill="#9aa1ab"/>
+  <rect x="8" y="42" width="224" height="154" fill="url(#render)" stroke="#3b3450" stroke-width="1.6" stroke-linejoin="round"/>
+  <rect x="8" y="42" width="224" height="154" fill="url(#shade)"/>
+  <rect x="8" y="42" width="224" height="154" fill="url(#side)"/>
+  <rect x="8" y="42" width="224" height="10" fill="#3DBE8B" stroke="#3b3450" stroke-width="1.1" stroke-linejoin="round"/>
+  <rect x="8" y="52" width="224" height="2" fill="#1e1a2e" opacity="0.14"/>
+  <rect x="17" y="55" width="206" height="36" fill="#7C8794" stroke="#3b3450" stroke-width="1.3" stroke-linejoin="round"/>
+  <rect x="20" y="58" width="200" height="30" fill="url(#glass)"/>
+  <rect x="20" y="58" width="200" height="3" fill="#1e1a2e" opacity="0.18"/>
+  <polygon points="28,88 40,58 46,58 34,88" fill="#fff" opacity=".2"/>
+  <polygon points="62,88 74,58 80,58 68,88" fill="#fff" opacity=".2"/>
+  <polygon points="96,88 108,58 114,58 102,88" fill="#fff" opacity=".2"/>
+  <polygon points="130,88 142,58 148,58 136,88" fill="#fff" opacity=".2"/>
+  <polygon points="164,88 176,58 182,58 170,88" fill="#fff" opacity=".2"/>
+  <polygon points="198,88 210,58 216,58 204,88" fill="#fff" opacity=".2"/>
+  <rect x="43.8" y="58" width="2.4" height="30" fill="#7C8794"/>
+  <rect x="68.8" y="58" width="2.4" height="30" fill="#7C8794"/>
+  <rect x="93.8" y="58" width="2.4" height="30" fill="#7C8794"/>
+  <rect x="118.8" y="58" width="2.4" height="30" fill="#7C8794"/>
+  <rect x="143.8" y="58" width="2.4" height="30" fill="#7C8794"/>
+  <rect x="168.8" y="58" width="2.4" height="30" fill="#7C8794"/>
+  <rect x="193.8" y="58" width="2.4" height="30" fill="#7C8794"/>
+  <rect x="15" y="91" width="210" height="3.5" fill="#C9D1D6" stroke="#3b3450" stroke-width="1" stroke-linejoin="round"/>
+  <rect x="8" y="100" width="224" height="6" fill="#3DBE8B" stroke="#3b3450" stroke-width="1.1" stroke-linejoin="round"/>
+  <rect x="8" y="106" width="224" height="2" fill="#1e1a2e" opacity="0.14"/>
+  <rect x="78" y="111" width="84" height="22" fill="#FFFFFF" stroke="#3b3450" stroke-width="1.4" stroke-linejoin="round" rx="4"/>
+  <rect x="80" y="133" width="80" height="2" fill="#1e1a2e" opacity="0.15"/>
+  <path d="M93 127.6 C 85.4 122.5, 84.5 117.4, 87.9 114.9 C 90.5 113.2, 92.2 114.9, 93 116.6 C 93.9 114.9, 95.6 113.2, 98.1 114.9 C 101.5 117.4, 100.7 122.5, 93 127.6 Z" fill="#FF5A6E" stroke="#3b3450" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M93 117.5 V 125.5 M89 121.5 H 97" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="128" y="127" text-anchor="middle" font-family="Fredoka, 'Arial Rounded MT Bold', Arial, sans-serif" font-weight="700" font-size="14" fill="#2a2350">Clinic</text>
+  <rect x="85" y="192" width="70" height="4" fill="#CFC8BE" stroke="#3b3450" stroke-width="1.1" stroke-linejoin="round"/><rect x="90.5" y="138.5" width="59" height="53.5" fill="#C9D1D6" stroke="#3b3450" stroke-width="1.3" stroke-linejoin="round"/><rect x="94" y="142" width="52" height="50" fill="#7C8794" stroke="#3b3450" stroke-width="1.2" stroke-linejoin="round"/><rect x="97" y="146" width="21" height="38" fill="url(#shopglass)"/><polygon points="100.2,184 109.6,146 113.8,146 104.4,184" fill="#fff" opacity=".3"/><rect x="115" y="164.5" width="2" height="10" fill="#E8E8EE" stroke="#3b3450" stroke-width="0.6" stroke-linejoin="round"/><rect x="122" y="146" width="21" height="38" fill="url(#shopglass)"/><polygon points="125.2,184 134.6,146 138.8,146 129.4,184" fill="#fff" opacity=".3"/><rect x="123" y="164.5" width="2" height="10" fill="#E8E8EE" stroke="#3b3450" stroke-width="0.6" stroke-linejoin="round"/>
+  <rect x="68" y="138" width="104" height="7" fill="#E7ECEB" stroke="#3b3450" stroke-width="1.3" stroke-linejoin="round"/>
+  <rect x="72" y="145" width="96" height="5" fill="#1e1a2e" opacity="0.18"/>
+  <rect x="17" y="143" width="72" height="46" fill="#7C8794" stroke="#3b3450" stroke-width="1.3" stroke-linejoin="round"/>
+  <rect x="20" y="146" width="66" height="40" fill="url(#glass)"/>
+  <rect x="20" y="146" width="66" height="3" fill="#1e1a2e" opacity="0.18"/>
+  <polygon points="28,186 46,146 54,146 36,186" fill="#fff" opacity=".22"/>
+  <rect x="52" y="146" width="2.4" height="40" fill="#7C8794"/>
+  <rect x="20" y="164" width="66" height="2.4" fill="#7C8794"/>
+  <rect x="151" y="143" width="72" height="46" fill="#7C8794" stroke="#3b3450" stroke-width="1.3" stroke-linejoin="round"/>
+  <rect x="154" y="146" width="66" height="40" fill="url(#glass)"/>
+  <rect x="154" y="146" width="66" height="3" fill="#1e1a2e" opacity="0.18"/>
+  <polygon points="162,186 180,146 188,146 170,186" fill="#fff" opacity=".22"/>
+  <rect x="186" y="146" width="2.4" height="40" fill="#7C8794"/>
+  <rect x="154" y="164" width="66" height="2.4" fill="#7C8794"/>
+  <polygon points="8,182 20,182 18.5,192 9.5,192" fill="#C8704A" stroke="#3b3450" stroke-width="1.1" stroke-linejoin="round"/>
+  <circle cx="10" cy="178" r="5" fill="#4FAE5E" stroke="#3b3450" stroke-width="1" stroke-linejoin="round"/>
+  <circle cx="18" cy="178" r="5" fill="#4FAE5E" stroke="#3b3450" stroke-width="1" stroke-linejoin="round"/>
+  <circle cx="14" cy="173" r="6" fill="#5DC26B" stroke="#3b3450" stroke-width="1" stroke-linejoin="round"/>
+  <circle cx="12" cy="171" r="2" fill="#9BE3A5"/>
+  <rect x="7" y="192" width="226" height="4" fill="#B9C4C0" stroke="#3b3450" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

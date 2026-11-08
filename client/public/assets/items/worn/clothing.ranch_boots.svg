@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 34">
+  <!-- Ranch Boots -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g>
+    <path d="M14 2 H 32 L34 16 C 42 16, 47 20, 47 26 H 8 V 18 C 8 14, 11 12, 13 12 Z" fill="#B07A4A"/>
+    <rect x="6" y="25" width="43" height="7" rx="3" fill="#6B4A2E"/>
+    <path d="M17 6 C 21 10, 26 10, 29 6" fill="none" stroke="#FFD23F" stroke-width="2.2"/>
+    <path d="M22.0 12.5 L23.2 15.4 L26.3 15.6 L23.9 17.6 L24.6 20.6 L22.0 19.0 L19.4 20.6 L20.1 17.6 L17.7 15.6 L20.8 15.4 Z" fill="#FFD23F" stroke-width="1.6"/></g>
+    <g transform="translate(50 0)">
+    <path d="M14 2 H 32 L34 16 C 42 16, 47 20, 47 26 H 8 V 18 C 8 14, 11 12, 13 12 Z" fill="#B07A4A"/>
+    <rect x="6" y="25" width="43" height="7" rx="3" fill="#6B4A2E"/>
+    <path d="M17 6 C 21 10, 26 10, 29 6" fill="none" stroke="#FFD23F" stroke-width="2.2"/>
+    <path d="M22.0 12.5 L23.2 15.4 L26.3 15.6 L23.9 17.6 L24.6 20.6 L22.0 19.0 L19.4 20.6 L20.1 17.6 L17.7 15.6 L20.8 15.4 Z" fill="#FFD23F" stroke-width="1.6"/></g>
+  </g>
+</svg>

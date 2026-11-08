@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 34">
+  <!-- Bunny Slippers -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g>
+    <path d="M30 13 C 25 3, 29 0, 33 2 C 36 4, 36 8, 35 13 Z M38 13 C 38 4, 42 1, 45 3 C 47 6, 43 10, 42 14 Z" fill="#fff" stroke-width="2.5"/>
+    <path d="M31 10 C 30 6, 31 4, 32.5 4 M41 10 C 42 6, 43 5, 44 5" fill="none" stroke="#FFB3DF" stroke-width="2"/>
+    <path d="M6 22 C 6 12, 18 10, 28 12 C 40 10, 48 16, 47 24 C 46 32, 8 32, 6 22 Z" fill="#fff"/>
+    <g stroke="none"><circle cx="35" cy="20" r="1.8" fill="#2a2350"/><circle cx="42" cy="20" r="1.8" fill="#2a2350"/><circle cx="38.5" cy="23.5" r="1.7" fill="#FF7AA8"/></g></g>
+    <g transform="translate(50 0)">
+    <path d="M30 13 C 25 3, 29 0, 33 2 C 36 4, 36 8, 35 13 Z M38 13 C 38 4, 42 1, 45 3 C 47 6, 43 10, 42 14 Z" fill="#fff" stroke-width="2.5"/>
+    <path d="M31 10 C 30 6, 31 4, 32.5 4 M41 10 C 42 6, 43 5, 44 5" fill="none" stroke="#FFB3DF" stroke-width="2"/>
+    <path d="M6 22 C 6 12, 18 10, 28 12 C 40 10, 48 16, 47 24 C 46 32, 8 32, 6 22 Z" fill="#fff"/>
+    <g stroke="none"><circle cx="35" cy="20" r="1.8" fill="#2a2350"/><circle cx="42" cy="20" r="1.8" fill="#2a2350"/><circle cx="38.5" cy="23.5" r="1.7" fill="#FF7AA8"/></g></g>
+  </g>
+</svg>

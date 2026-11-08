@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 170">
+  <defs>
+    <linearGradient id="gold" x1="0" x2="1">
+      <stop offset="0" stop-color="#D9A93F"/>
+      <stop offset=".5" stop-color="#FBE29A"/>
+      <stop offset="1" stop-color="#C48A2A"/>
+    </linearGradient>
+    <radialGradient id="velvet" cx="45%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#FFC2E4"/>
+      <stop offset="1" stop-color="#E04AA0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="50" cy="163" rx="40" ry="6" fill="#2a2350" opacity=".13"/>
+  <!-- crown on top of the back -->
+  <path d="M30 34 L27 12 L39 22 L50 6 L61 22 L73 12 L70 34 Z" fill="url(#gold)" stroke="#2a2350" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="50" cy="21" r="3.6" fill="#F15BB5" stroke="#2a2350" stroke-width="1.8"/>
+  <circle cx="27" cy="11" r="2.6" fill="#FFF1B8" stroke="#2a2350" stroke-width="1.6"/>
+  <circle cx="73" cy="11" r="2.6" fill="#FFF1B8" stroke="#2a2350" stroke-width="1.6"/>
+  <!-- tall back -->
+  <path d="M16 106 V 52 C 16 38, 30 30, 50 30 C 70 30, 84 38, 84 52 V 106 Z" fill="url(#gold)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M25 102 V 56 C 25 45, 36 39, 50 39 C 64 39, 75 45, 75 56 V 102 Z" fill="url(#velvet)" stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M50 64 C 46 57, 37 60, 39 67 C 41 73, 50 78, 50 78 C 50 78, 59 73, 61 67 C 63 60, 54 57, 50 64 Z" fill="#FFD23F" stroke="#2a2350" stroke-width="2" stroke-linejoin="round"/>
+  <g fill="#B42B7C"><circle cx="34" cy="88" r="2"/><circle cx="50" cy="92" r="2"/><circle cx="66" cy="88" r="2"/></g>
+  <ellipse cx="38" cy="48" rx="8" ry="3" fill="#fff" opacity=".45"/>
+  <!-- seat cushion -->
+  <path d="M10 108 C 10 100, 22 96, 50 96 C 78 96, 90 100, 90 108 V 118 C 90 124, 78 127, 50 127 C 22 127, 10 124, 10 118 Z" fill="url(#velvet)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="40" cy="104" rx="20" ry="3.5" fill="#fff" opacity=".45"/>
+  <!-- golden apron and armrest scrolls -->
+  <rect x="12" y="122" width="76" height="14" rx="5" fill="url(#gold)" stroke="#2a2350" stroke-width="3.5"/>
+  <circle cx="11" cy="106" r="7" fill="url(#gold)" stroke="#2a2350" stroke-width="3"/>
+  <circle cx="89" cy="106" r="7" fill="url(#gold)" stroke="#2a2350" stroke-width="3"/>
+  <circle cx="50" cy="129" r="3" fill="#5BC8F5" stroke="#2a2350" stroke-width="1.6"/>
+  <!-- curly legs -->
+  <g fill="url(#gold)" stroke="#2a2350" stroke-width="3" stroke-linejoin="round">
+    <path d="M18 135 C 16 145, 20 152, 16 160 H 27 C 29 151, 27 144, 29 135 Z"/>
+    <path d="M82 135 C 84 145, 80 152, 84 160 H 73 C 71 151, 73 144, 71 135 Z"/>
+  </g>
+</svg>

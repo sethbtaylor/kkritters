@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+  <defs>
+    <radialGradient id="tire" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#5A547A"/><stop offset="1" stop-color="#2E2948"/></radialGradient>
+    <linearGradient id="basket" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3C99A"/><stop offset="1" stop-color="#C98A4B"/></linearGradient>
+  </defs>
+  <ellipse cx="120" cy="152" rx="108" ry="7" fill="#2a2350" opacity=".14"/>
+  <!-- flag -->
+  <path d="M40 78 V 14" stroke="#2a2350" stroke-width="4" stroke-linecap="round"/>
+  <path d="M40 14 L 66 22 L 40 32 Z" fill="#FFD23F" stroke="#2a2350" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- roll bar -->
+  <path d="M74 96 C 74 54, 150 54, 150 96" fill="none" stroke="#2a2350" stroke-width="11" stroke-linecap="round"/>
+  <path d="M74 96 C 74 54, 150 54, 150 96" fill="none" stroke="#F1EEF8" stroke-width="5" stroke-linecap="round"/>
+  <!-- picnic basket on the back -->
+  <path d="M22 70 C 22 54, 54 54, 54 70" fill="none" stroke="#2a2350" stroke-width="5"/>
+  <path d="M22 70 C 22 54, 54 54, 54 70" fill="none" stroke="#C98A4B" stroke-width="2"/>
+  <rect x="16" y="68" width="44" height="28" rx="5" fill="url(#basket)" stroke="#2a2350" stroke-width="3.5"/>
+  <path d="M16 80 H 60 M28 68 V 96 M44 68 V 96" stroke="#9C6B43" stroke-width="2"/>
+  <path d="M16 70 H 60 V 76 H 16 Z" fill="#F15BB5" opacity=".85"/>
+  <path d="M24 70 h6 M38 70 h6 M52 70 h6" stroke="#fff" stroke-width="2"/>
+  <!-- big wheels -->
+  <g stroke="#2a2350" stroke-width="4">
+    <circle cx="64" cy="126" r="25" fill="url(#tire)"/>
+    <circle cx="184" cy="128" r="22" fill="url(#tire)"/>
+    <circle cx="64" cy="126" r="10" fill="#FFD23F"/>
+    <circle cx="184" cy="128" r="9" fill="#FFD23F"/>
+  </g>
+  <path d="M46 116 l8 4 M42 130 l9 0 M50 142 l6 -5" stroke="#5A547A" stroke-width="3" stroke-linecap="round"/>
+</svg>

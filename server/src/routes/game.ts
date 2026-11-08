@@ -1,0 +1,298 @@
+import { Router } from 'express';
+import {
+  adoptSchema,
+  buySchema,
+  confirmTradeSchema,
+  chooseVehicleSchema,
+  finishGameSchema,
+  petActionSchema,
+  petActivitySchema,
+  plantCropSchema,
+  gardenSpotSchema,
+  moveHomeSchema,
+  saveRoomSchema,
+  sendGiftSchema,
+  sendMailSchema,
+  startTradeSchema,
+  startJobSchema,
+  takeOffSchema,
+  tradeOfferSchema,
+  triviaAnswerSchema,
+  wearSchema,
+  type CatalogDTO,
+  type TreatResponse,
+} from '@kk/shared';
+import { currentUser, requireAuth } from '../auth/middleware.ts';
+import { prisma } from '../db.ts';
+import { getGameData } from '../gameData.ts';
+import { parseBody } from '../lib/validate.ts';
+import { acceptFriend, addFriend, listFriends, removeFriend } from '../services/friends.ts';
+import { listGifts, openGift, sendGift } from '../services/gifts.ts';
+import { cancelTrade, confirmTrade, getTrade, listTrades, setTradeOffer, startTrade } from '../services/trades.ts';
+import { getHouse, saveRoom } from '../services/house.ts';
+import { harvestCrop, plantCrop } from '../services/garden.ts';
+import { buyHome, moveHome } from '../services/homes.ts';
+import { collectPay, getJobs, quitJob, startJob } from '../services/jobs.ts';
+import { listInventory } from '../services/inventory.ts';
+import { getMail, markMailRead, sendMail } from '../services/mail.ts';
+import { answerTrivia, finishGame, listGameProgress, startGame } from '../services/minigames.ts';
+import { listNeighborhood, listParkPlayers, visitHome } from '../services/park.ts';
+import { adoptPet, careForPet, cuddlePet, getPet, listPets, treatPet, useFurniture, type CareAction } from '../services/pets.ts';
+import { buyItem, buyThemePack } from '../services/shop.ts';
+import { buyVehicle, chooseVehicle, getGarage } from '../services/vehicles.ts';
+import { takeOff, wearItem } from '../services/wardrobe.ts';
+import { getWheel, spinWheel } from '../services/wheel.ts';
+
+export function gameRoutes() {
+  const router = Router();
+
+  // Public: game name, species, items, prices, rooms, minigame rules, vehicles.
+  // Trivia answers and the word filter are NOT here.
+  router.get('/catalog', (_req, res) => {
+    const { config, species, colors, items, rooms, minigames, vehicles, health, themes, homes, jobs } = getGameData();
+    const body: CatalogDTO = { game: config, species, colors, items, rooms, minigames, vehicles, health, themes, homes, jobs };
+    res.json(body);
+  });
+
+  router.use(requireAuth);
+
+  // ---- pets ----
+  router.get('/pets', async (req, res) => {
+    res.json({ pets: await listPets(currentUser(req).id) });
+  });
+
+  router.post('/pets', async (req, res) => {
+    const input = parseBody(adoptSchema, req.body);
+    res.status(201).json({ pet: await adoptPet(currentUser(req).id, input) });
+  });
+
+  router.get('/pets/:petId', async (req, res) => {
+    res.json({ pet: await getPet(currentUser(req).id, req.params.petId) });
+  });
+
+  for (const action of ['feed', 'play', 'rest'] satisfies CareAction[]) {
+    router.post(`/pets/:petId/${action}`, async (req, res) => {
+      const { itemId } = parseBody(petActionSchema, req.body);
+      res.json({ pet: await careForPet(currentUser(req).id, req.params.petId, action, itemId) });
+    });
+  }
+
+  router.post('/pets/:petId/activity', async (req, res) => {
+    const { itemId } = parseBody(petActivitySchema, req.body);
+    res.json({ pet: await useFurniture(currentUser(req).id, req.params.petId, itemId) });
+  });
+
+  router.post('/pets/:petId/cuddle', async (req, res) => {
+    res.json({ pet: await cuddlePet(currentUser(req).id, req.params.petId) });
+  });
+
+  // The doctor's office in town. The server decides the price (or that it's free).
+  router.post('/pets/:petId/treat', async (req, res) => {
+    const body: TreatResponse = await treatPet(currentUser(req).id, req.params.petId);
+    res.json(body);
+  });
+
+  router.post('/pets/:petId/wear', async (req, res) => {
+    const { itemId } = parseBody(wearSchema, req.body);
+    res.json({ pet: await wearItem(currentUser(req).id, req.params.petId, itemId) });
+  });
+
+  router.post('/pets/:petId/take-off', async (req, res) => {
+    const { slot } = parseBody(takeOffSchema, req.body);
+    res.json({ pet: await takeOff(currentUser(req).id, req.params.petId, slot) });
+  });
+
+  // ---- Job Office ----
+  router.get('/jobs', async (req, res) => {
+    res.json(await getJobs(currentUser(req).id));
+  });
+
+  router.post('/pets/:petId/job', async (req, res) => {
+    const { jobId } = parseBody(startJobSchema, req.body);
+    res.json(await startJob(currentUser(req).id, req.params.petId, jobId));
+  });
+
+  router.post('/pets/:petId/job/collect', async (req, res) => {
+    res.json(await collectPay(currentUser(req).id, req.params.petId));
+  });
+
+  router.post('/pets/:petId/job/quit', async (req, res) => {
+    res.json(await quitJob(currentUser(req).id, req.params.petId));
+  });
+
+  // ---- inventory & shop ----
+  router.get('/inventory', async (req, res) => {
+    res.json({ items: await listInventory(prisma, currentUser(req).id) });
+  });
+
+  router.post('/shop/buy', async (req, res) => {
+    const { itemId, quantity } = parseBody(buySchema, req.body);
+    res.json(await buyItem(currentUser(req).id, itemId, quantity));
+  });
+
+  // A whole theme set. The server works out which pieces are missing and what they cost.
+  router.post('/shop/packs/:packId/buy', async (req, res) => {
+    res.json(await buyThemePack(currentUser(req).id, req.params.packId));
+  });
+
+  // ---- house ----
+  router.get('/house', async (req, res) => {
+    res.json(await getHouse(currentUser(req).id));
+  });
+
+  router.put('/house/rooms/:roomId', async (req, res) => {
+    const input = parseBody(saveRoomSchema, req.body);
+    res.json({ room: await saveRoom(currentUser(req).id, req.params.roomId, input) });
+  });
+
+  router.post('/house/rooms/:roomId/plant', async (req, res) => {
+    const { x, y, seedId } = parseBody(plantCropSchema, req.body);
+    res.status(201).json({ crop: await plantCrop(currentUser(req).id, req.params.roomId, x, y, seedId) });
+  });
+
+  router.post('/house/rooms/:roomId/harvest', async (req, res) => {
+    const { x, y } = parseBody(gardenSpotSchema, req.body);
+    res.json(await harvestCrop(currentUser(req).id, req.params.roomId, x, y));
+  });
+
+  // ---- real estate ----
+  router.post('/homes/:homeId/buy', async (req, res) => {
+    res.json(await buyHome(currentUser(req).id, req.params.homeId));
+  });
+
+  router.put('/house/home', async (req, res) => {
+    const { homeId } = parseBody(moveHomeSchema, req.body);
+    res.json(await moveHome(currentUser(req).id, homeId));
+  });
+
+  // ---- park (read-only visits) ----
+  router.get('/park', async (req, res) => {
+    res.json({ players: await listParkPlayers(currentUser(req).id) });
+  });
+
+  router.get('/neighborhood', async (_req, res) => {
+    res.json({ homes: await listNeighborhood() });
+  });
+
+  router.get('/park/:userId', async (req, res) => {
+    res.json(await visitHome(currentUser(req).id, req.params.userId));
+  });
+
+  // ---- friends ----
+  router.get('/friends', async (req, res) => {
+    res.json(await listFriends(currentUser(req).id));
+  });
+
+  router.post('/friends/:userId', async (req, res) => {
+    res.json(await addFriend(currentUser(req).id, req.params.userId));
+  });
+
+  router.post('/friends/:userId/accept', async (req, res) => {
+    res.json(await acceptFriend(currentUser(req).id, req.params.userId));
+  });
+
+  /** Decline a request, take one back, or unfriend. */
+  router.delete('/friends/:userId', async (req, res) => {
+    res.json(await removeFriend(currentUser(req).id, req.params.userId));
+  });
+
+  // ---- garage ----
+  router.get('/garage', async (req, res) => {
+    res.json(await getGarage(currentUser(req).id));
+  });
+
+  router.post('/garage/:vehicleId/buy', async (req, res) => {
+    res.json(await buyVehicle(currentUser(req).id, req.params.vehicleId));
+  });
+
+  router.put('/garage/active', async (req, res) => {
+    const { vehicleId } = parseBody(chooseVehicleSchema, req.body);
+    res.json(await chooseVehicle(currentUser(req).id, vehicleId));
+  });
+
+  // ---- mail ----
+  router.get('/mail', async (req, res) => {
+    res.json(await getMail(currentUser(req).id));
+  });
+
+  router.post('/mail', async (req, res) => {
+    const input = parseBody(sendMailSchema, req.body);
+    res.status(201).json(await sendMail(currentUser(req).id, input));
+  });
+
+  router.put('/mail/:messageId/read', async (req, res) => {
+    res.json(await markMailRead(currentUser(req).id, req.params.messageId));
+  });
+
+  // ---- gifts ----
+  router.get('/gifts', async (req, res) => {
+    res.json(await listGifts(currentUser(req).id));
+  });
+
+  router.post('/gifts', async (req, res) => {
+    const input = parseBody(sendGiftSchema, req.body);
+    res.status(201).json(await sendGift(currentUser(req).id, input));
+  });
+
+  router.post('/gifts/:giftId/open', async (req, res) => {
+    res.json(await openGift(currentUser(req).id, req.params.giftId));
+  });
+
+  // ---- trades ----
+  router.get('/trades', async (req, res) => {
+    res.json(await listTrades(currentUser(req).id));
+  });
+
+  router.post('/trades', async (req, res) => {
+    const input = parseBody(startTradeSchema, req.body);
+    res.status(201).json(await startTrade(currentUser(req).id, input.with));
+  });
+
+  router.get('/trades/:tradeId', async (req, res) => {
+    res.json(await getTrade(currentUser(req).id, req.params.tradeId));
+  });
+
+  router.put('/trades/:tradeId/offer', async (req, res) => {
+    const input = parseBody(tradeOfferSchema, req.body);
+    res.json(await setTradeOffer(currentUser(req).id, req.params.tradeId, input));
+  });
+
+  router.post('/trades/:tradeId/confirm', async (req, res) => {
+    const input = parseBody(confirmTradeSchema, req.body);
+    res.json(await confirmTrade(currentUser(req).id, req.params.tradeId, input));
+  });
+
+  router.post('/trades/:tradeId/cancel', async (req, res) => {
+    res.json(await cancelTrade(currentUser(req).id, req.params.tradeId));
+  });
+
+  // ---- daily wheel ----
+  router.get('/wheel', async (req, res) => {
+    res.json(await getWheel(currentUser(req).id));
+  });
+
+  router.post('/wheel/spin', async (req, res) => {
+    res.json(await spinWheel(currentUser(req).id));
+  });
+
+  // ---- minigames ----
+  router.get('/games', async (req, res) => {
+    res.json(await listGameProgress(currentUser(req).id));
+  });
+
+  router.post('/games/:gameId/start', async (req, res) => {
+    res.json(await startGame(currentUser(req).id, req.params.gameId));
+  });
+
+  router.post('/games/:gameId/answer', async (req, res) => {
+    const { sessionId, index, choice } = parseBody(triviaAnswerSchema, req.body);
+    res.json(await answerTrivia(currentUser(req).id, req.params.gameId, sessionId, index, choice));
+  });
+
+  router.post('/games/:gameId/finish', async (req, res) => {
+    const { sessionId, score, conceded } = parseBody(finishGameSchema, req.body);
+    res.json(await finishGame(currentUser(req).id, req.params.gameId, sessionId, score, conceded));
+  });
+
+  return router;
+}

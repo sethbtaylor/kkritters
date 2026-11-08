@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60">
+  <!-- A wall cabinet with glass doors, little bottles and a heart-and-plus badge. -->
+  <g stroke="#2a2350" stroke-width="3" stroke-linejoin="round">
+    <rect x="4" y="4" width="112" height="52" rx="6" fill="#ffffff"/>
+    <rect x="11" y="12" width="44" height="38" rx="3" fill="#e4f6ff"/>
+    <rect x="65" y="12" width="44" height="38" rx="3" fill="#e4f6ff"/>
+  </g>
+  <path d="M11 31h44M65 31h44" stroke="#2a2350" stroke-width="2"/>
+  <g stroke="#2a2350" stroke-width="1.8" stroke-linejoin="round">
+    <rect x="16" y="19" width="9" height="12" rx="2" fill="#ffb3df"/>
+    <rect x="29" y="21" width="9" height="10" rx="2" fill="#b4f5d6"/>
+    <rect x="42" y="18" width="9" height="13" rx="2" fill="#ffd23f"/>
+    <rect x="18" y="38" width="12" height="12" rx="3" fill="#ffffff"/>
+    <rect x="36" y="40" width="12" height="10" rx="2" fill="#9b5de5"/>
+    <rect x="70" y="20" width="9" height="11" rx="2" fill="#5bc8f5"/>
+    <rect x="83" y="18" width="9" height="13" rx="2" fill="#ff8c42"/>
+    <rect x="72" y="39" width="30" height="11" rx="5" fill="#ffe8c2"/>
+  </g>
+  <path d="M60 16 C 53 12, 51 7, 54 4.5 C 56.5 2.5, 59 4, 60 6 C 61 4, 63.5 2.5, 66 4.5 C 69 7, 67 12, 60 16 Z" fill="#ff5a6e" stroke="#2a2350" stroke-width="1.8" stroke-linejoin="round" transform="translate(0 2)"/>
+  <path d="M60 7.5v6M57 10.5h6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M15 16l8-3M69 16l8-3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

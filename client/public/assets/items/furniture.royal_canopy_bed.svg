@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+  <defs>
+    <linearGradient id="gold" x1="0" x2="1">
+      <stop offset="0" stop-color="#D9A93F"/>
+      <stop offset=".5" stop-color="#FBE29A"/>
+      <stop offset="1" stop-color="#C48A2A"/>
+    </linearGradient>
+    <linearGradient id="drape" x1="0" x2="1">
+      <stop offset="0" stop-color="#FF9AD3"/>
+      <stop offset=".5" stop-color="#FFD0EA"/>
+      <stop offset="1" stop-color="#E05BAA"/>
+    </linearGradient>
+    <linearGradient id="head" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFC2E4"/>
+      <stop offset="1" stop-color="#F06BB8"/>
+    </linearGradient>
+    <radialGradient id="duvet" cx="45%" cy="25%" r="85%">
+      <stop offset="0" stop-color="#FFF0F8"/>
+      <stop offset=".6" stop-color="#FFC8E6"/>
+      <stop offset="1" stop-color="#F59ACD"/>
+    </radialGradient>
+    <linearGradient id="pillow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F3E6FF"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="100" cy="290" rx="96" ry="9" fill="#2a2350" opacity=".13"/>
+  <!-- bed posts -->
+  <g fill="url(#gold)" stroke="#2a2350" stroke-width="3.5">
+    <rect x="12" y="40" width="12" height="236" rx="5"/>
+    <rect x="176" y="40" width="12" height="236" rx="5"/>
+  </g>
+  <!-- headboard -->
+  <path d="M24 196 V 128 C 24 104, 56 92, 100 92 C 144 92, 176 104, 176 128 V 196 Z" fill="url(#head)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M100 124 C 92 112, 74 116, 78 130 C 82 142, 100 150, 100 150 C 100 150, 118 142, 122 130 C 126 116, 108 112, 100 124 Z" fill="#FFD23F" stroke="#2a2350" stroke-width="2.6" stroke-linejoin="round"/>
+  <ellipse cx="90" cy="124" rx="4" ry="2.5" fill="#fff" opacity=".7"/>
+  <g fill="#fff" opacity=".8"><circle cx="50" cy="132" r="3"/><circle cx="150" cy="132" r="3"/><circle cx="62" cy="162" r="2.4"/><circle cx="138" cy="162" r="2.4"/></g>
+  <!-- mattress and golden frame -->
+  <path d="M22 182 H178 L192 248 H8 Z" fill="#FFF7FB" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M8 248 H192 V268 C192 274, 188 277, 182 277 H18 C12 277, 8 274, 8 268 Z" fill="url(#gold)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M30 262 H170" stroke="#FFF1B8" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="100" cy="262" r="5" fill="#F15BB5" stroke="#2a2350" stroke-width="2.2"/>
+  <!-- pillows -->
+  <path d="M34 188 C 30 174, 62 168, 90 174 C 100 178, 98 196, 88 200 C 64 204, 36 202, 34 188 Z" fill="url(#pillow)" stroke="#2a2350" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M166 188 C 170 174, 138 168, 110 174 C 100 178, 102 196, 112 200 C 136 204, 164 202, 166 188 Z" fill="url(#pillow)" stroke="#2a2350" stroke-width="3" stroke-linejoin="round"/>
+  <!-- duvet with a scalloped trim -->
+  <path d="M12 248 L 18 210 C 20 202, 28 200, 36 202 H 164 C 172 200, 180 202, 182 210 L 188 248 Z" fill="url(#duvet)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M16 236 q 12 9 24 0 q 12 9 24 0 q 12 9 24 0 q 12 9 24 0 q 12 9 24 0 q 12 9 24 0 q 12 9 24 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M100 214 C 96 208, 88 210, 90 216 C 92 220, 100 224, 100 224 C 100 224, 108 220, 110 216 C 112 210, 104 208, 100 214 Z" fill="#F15BB5" stroke="#2a2350" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="54" cy="210" rx="16" ry="4" fill="#fff" opacity=".6"/>
+  <!-- canopy across the top -->
+  <path d="M6 34 H194 V 56 q -11.75 14 -23.5 0 q -11.75 14 -23.5 0 q -11.75 14 -23.5 0 q -11.75 14 -23.5 0 q -11.75 14 -23.5 0 q -11.75 14 -23.5 0 q -11.75 14 -23.5 0 q -11.75 14 -23.5 0 Z" fill="url(#drape)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="3" y="28" width="194" height="10" rx="5" fill="url(#gold)" stroke="#2a2350" stroke-width="3"/>
+  <!-- curtains tied back at the posts -->
+  <path d="M8 56 C 30 80, 34 110, 26 132 C 34 160, 30 190, 22 214 H 6 C 10 180, 8 120, 8 56 Z" fill="url(#drape)" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M192 56 C 170 80, 166 110, 174 132 C 166 160, 170 190, 178 214 H 194 C 190 180, 192 120, 192 56 Z" fill="url(#drape)" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="24" cy="132" r="6" fill="#FFD23F" stroke="#2a2350" stroke-width="2.5"/>
+  <circle cx="176" cy="132" r="6" fill="#FFD23F" stroke="#2a2350" stroke-width="2.5"/>
+  <!-- crown on top -->
+  <path d="M74 30 L70 8 L86 18 L100 3 L114 18 L130 8 L126 30 Z" fill="url(#gold)" stroke="#2a2350" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="100" cy="18" r="4" fill="#F15BB5" stroke="#2a2350" stroke-width="2"/>
+</svg>

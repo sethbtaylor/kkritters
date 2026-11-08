@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70">
+  <defs>
+    <linearGradient id="ceramic" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ED8F7"/>
+      <stop offset="1" stop-color="#2E95C7"/>
+    </linearGradient>
+    <radialGradient id="kibble" cx="45%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#D9A066"/>
+      <stop offset="1" stop-color="#9C6B43"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="50" cy="62" rx="42" ry="6" fill="#2a2350" opacity=".14"/>
+  <path d="M10 30 C 12 48, 22 58, 50 58 C 78 58, 88 48, 90 30 Z" fill="url(#ceramic)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="50" cy="30" rx="40" ry="12" fill="#C8EEFF" stroke="#2a2350" stroke-width="4"/>
+  <ellipse cx="50" cy="31" rx="32" ry="8" fill="url(#kibble)"/>
+  <g stroke="#2a2350" stroke-width="1.4">
+    <circle cx="36" cy="29" r="3.4" fill="#C98A4B"/><circle cx="46" cy="26" r="3.4" fill="#B07A4A"/><circle cx="57" cy="28" r="3.4" fill="#D9A066"/>
+    <circle cx="66" cy="31" r="3.2" fill="#B07A4A"/><circle cx="42" cy="33" r="3.2" fill="#D9A066"/><circle cx="52" cy="34" r="3.2" fill="#C98A4B"/>
+    <path d="M28 31 l4 0 M30 29 l0 4" stroke="#8C5B3A" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <g fill="#fff">
+    <ellipse cx="50" cy="48" rx="5.5" ry="4.5"/>
+    <circle cx="43" cy="42" r="2.4"/><circle cx="48" cy="39.5" r="2.4"/><circle cx="53" cy="39.5" r="2.4"/><circle cx="58" cy="42" r="2.4"/>
+  </g>
+  <path d="M18 38 C 20 46, 26 52, 34 55" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+</svg>

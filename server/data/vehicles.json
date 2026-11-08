@@ -1,0 +1,45 @@
+[
+  {
+    "id": "acorn-scooter",
+    "name": "Acorn Scooter",
+    "description": "Mint green, with a leaf bell.",
+    "price": 180,
+    "speed": 2.5
+  },
+  {
+    "id": "snail-camper",
+    "name": "Snug Snail Camper",
+    "description": "Slow and cozy, with a curly shell to nap in.",
+    "price": 300,
+    "speed": 2.2
+  },
+  {
+    "id": "cloud-cart",
+    "name": "Cloud Cart",
+    "description": "A soft blue two-seater with a puffy roof.",
+    "price": 360,
+    "speed": 3
+  },
+  {
+    "id": "berry-buggy",
+    "name": "Berry Buggy",
+    "description": "Room for pets and a whole picnic basket.",
+    "price": 550,
+    "speed": 3.8
+  },
+  {
+    "id": "comet-racer",
+    "name": "Comet Racer",
+    "description": "Low, zippy and very orange. The fastest thing on wheels.",
+    "price": 900,
+    "speed": 5.5
+  },
+  {
+    "id": "honeybee-copter",
+    "name": "Honeybee Copter",
+    "description": "It really flies! Lift off over the rooftops and land at any door.",
+    "price": 1200,
+    "speed": 4.5,
+    "flies": true
+  }
+]

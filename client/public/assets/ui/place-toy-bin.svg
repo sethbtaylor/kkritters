@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- A bin piled with toys. -->
+  <g stroke="#2a2350" stroke-width="3" stroke-linejoin="round">
+    <circle cx="36" cy="58" r="16" fill="#f15bb5"/>
+    <circle cx="70" cy="50" r="13" fill="#ffd23f"/>
+    <path d="M84 62l14-30 8 4-12 30z" fill="#5bc8f5"/>
+    <circle cx="58" cy="66" r="10" fill="#3ddc97"/>
+    <path d="M8 66h104l-8 50H16z" fill="#5bc8f5"/>
+    <rect x="4" y="62" width="112" height="12" rx="5" fill="#2e95c7"/>
+  </g>
+  <path d="M24 52c6 4 18 4 24 0M30 92h60M34 104h52" fill="none" stroke="#2a2350" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M98 34c6-10 14-6 12 2" fill="none" stroke="#f15bb5" stroke-width="3" stroke-linecap="round"/>
+</svg>

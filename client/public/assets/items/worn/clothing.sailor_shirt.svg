@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 56">
+  <!-- Sailor Shirt -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 3 L12 11 L3 27 L17 33 L23 25 V 54 H 77 V 25 L83 33 L97 27 L88 11 L70 3 C 64 10, 36 10, 30 3 Z" fill="#fff"/>
+    <path d="M5 23 L19 29 L17 33 L3 27 Z M95 23 L81 29 L83 33 L97 27 Z" fill="#3B5BA9"/>
+    <path d="M23 47 H 77" fill="none" stroke="#3B5BA9" stroke-width="3"/>
+    <path d="M30 3 L22 20 L50 34 L78 20 L70 3 C 64 10, 36 10, 30 3 Z" fill="#3B5BA9"/>
+    <path d="M30 9 L27 18 L50 29 L73 18 L70 9" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <path d="M50 33 L38 27 L38 41 Z M50 33 L62 27 L62 41 Z" fill="#F15B5B" stroke-width="2.5"/>
+    <circle cx="50" cy="33" r="3.5" fill="#F15B5B" stroke-width="2.5"/>
+  </g>
+</svg>

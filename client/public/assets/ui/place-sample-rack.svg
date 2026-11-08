@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Wallpaper rolls and floor tile samples on a stand. -->
+  <g stroke="#2a2350" stroke-width="3" stroke-linejoin="round">
+    <rect x="10" y="96" width="100" height="20" rx="5" fill="#c98a52"/>
+    <rect x="16" y="20" width="16" height="78" rx="6" fill="#fff1b8"/>
+    <rect x="36" y="12" width="16" height="86" rx="6" fill="#b4f5d6"/>
+    <rect x="56" y="24" width="16" height="74" rx="6" fill="#ffb3df"/>
+    <rect x="78" y="40" width="30" height="24" rx="3" fill="#ffc49a"/>
+    <rect x="78" y="68" width="30" height="24" rx="3" fill="#c2ecff"/>
+  </g>
+  <g fill="#2a2350" opacity=".35">
+    <circle cx="24" cy="40" r="2.5"/><circle cx="24" cy="60" r="2.5"/><circle cx="24" cy="80" r="2.5"/>
+    <path d="M40 30l8 6M40 50l8 6M40 70l8 6" stroke="#2a2350" stroke-width="2.5"/>
+    <path d="M60 40h8M60 56h8M60 72h8" stroke="#2a2350" stroke-width="2.5"/>
+  </g>
+  <path d="M93 40v24M78 52h30M93 68v24M78 80h30" stroke="#2a2350" stroke-width="2" opacity=".5"/>
+</svg>

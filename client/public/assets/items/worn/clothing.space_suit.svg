@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 56">
+  <!-- Space Suit -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 3 L12 11 L3 27 L17 33 L23 25 V 54 H 77 V 25 L83 33 L97 27 L88 11 L70 3 C 64 10, 36 10, 30 3 Z" fill="#F2F0FA"/>
+    <path d="M8 17 L20 22 M92 17 L80 22" fill="none" stroke="#FF8C42" stroke-width="4"/>
+    <rect x="23" y="44" width="54" height="5" fill="#9AA3B8" stroke-width="2.5"/>
+    <path d="M30 3 C 34 15, 66 15, 70 3 C 64 10, 36 10, 30 3 Z" fill="#B9B9C9"/>
+    <rect x="36" y="19" width="28" height="18" rx="3" fill="#5B6B8C"/>
+    <g stroke="none"><circle cx="43" cy="25" r="2.6" fill="#F15B5B"/><circle cx="50" cy="25" r="2.6" fill="#FFD23F"/><circle cx="57" cy="25" r="2.6" fill="#3DDC97"/></g>
+    <path d="M41 32 h18" fill="none" stroke="#5BC8F5" stroke-width="2.5"/>
+  </g>
+</svg>

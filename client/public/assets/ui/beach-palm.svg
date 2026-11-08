@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 220">
+  <!-- Palm tree: a curvy trunk and big leaves, with coconuts. -->
+  <ellipse cx="86" cy="212" rx="40" ry="7" fill="#2a2350" opacity=".14"/>
+  <g stroke="#2a2350" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M78 210 C 74 170, 70 120, 84 70 L 96 72 C 86 120, 90 170, 96 210 Z" fill="#C98A4B"/>
+    <path d="M77 190 h18 M76 165 h16 M76 140 h15 M78 115 h14 M81 92 h13" fill="none" stroke="#9C6B43" stroke-width="3"/>
+    <path d="M90 66 C 60 40, 24 46, 8 70 C 34 58, 60 60, 88 74 Z" fill="#3DDC97"/>
+    <path d="M92 66 C 120 38, 150 44, 158 66 C 136 56, 116 60, 94 76 Z" fill="#3DDC97"/>
+    <path d="M90 64 C 80 30, 56 12, 30 14 C 54 28, 70 44, 86 70 Z" fill="#5EE6A8"/>
+    <path d="M92 64 C 104 30, 128 14, 150 22 C 128 32, 110 46, 96 70 Z" fill="#5EE6A8"/>
+    <path d="M90 66 C 88 40, 96 18, 104 6 C 104 30, 100 48, 96 70 Z" fill="#3DB27F"/>
+    <circle cx="84" cy="76" r="7" fill="#7A5A34"/><circle cx="97" cy="78" r="7" fill="#7A5A34"/>
+  </g>
+</svg>

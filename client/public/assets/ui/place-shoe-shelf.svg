@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Low shelf with boots and sneakers. -->
+  <g stroke="#2a2350" stroke-width="3" stroke-linejoin="round">
+    <rect x="6" y="44" width="108" height="72" rx="6" fill="#c98a52"/>
+    <rect x="12" y="50" width="96" height="60" rx="3" fill="#ffe8c2"/>
+    <path d="M12 80h96" fill="none"/>
+    <path d="M18 78V60h10v10h10v8z" fill="#ffd23f"/>
+    <path d="M46 78V60h10v10h10v8z" fill="#ffd23f"/>
+    <path d="M76 78c0-8 6-10 12-8l14 4v4z" fill="#f15bb5"/>
+    <path d="M18 108c0-8 6-10 12-8l14 4v4z" fill="#5bc8f5"/>
+    <path d="M58 108c0-8 6-10 12-8l14 4v4z" fill="#3ddc97"/>
+  </g>
+  <rect x="34" y="18" width="52" height="22" rx="8" fill="#fff8ec" stroke="#2a2350" stroke-width="2.5"/>
+  <path d="M44 29h32" stroke="#f15bb5" stroke-width="4" stroke-linecap="round"/>
+</svg>

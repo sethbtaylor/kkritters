@@ -1,0 +1,99 @@
+[
+  {
+    "id": "cat",
+    "name": "Cat",
+    "description": "Curious, cuddly and a champion napper. Purrs when it's happy.",
+    "funFact": "Cats spend up to 16 hours a day sleeping!",
+    "colorIds": ["ginger", "cream", "charcoal", "silver", "snow", "chocolate", "golden", "berry", "sky", "lilac", "mint"]
+  },
+  {
+    "id": "dog_beagle",
+    "family": "Dog",
+    "name": "Beagle",
+    "description": "A cheerful, nose-to-the-ground explorer with soft floppy ears.",
+    "funFact": "Beagles have around 220 million scent receptors. Their noses are amazing!",
+    "colorIds": ["golden", "chocolate", "cream", "charcoal", "ginger", "berry", "sky", "lilac", "mint"]
+  },
+  {
+    "id": "dog_corgi",
+    "family": "Dog",
+    "name": "Corgi",
+    "description": "Short legs, big ears, bigger personality. Always ready to herd.",
+    "funFact": "Corgis were bred to herd cattle. Their short legs helped them dodge kicks!",
+    "colorIds": ["ginger", "golden", "cream", "charcoal", "berry", "sky", "lilac", "mint"]
+  },
+  {
+    "id": "dog_husky",
+    "family": "Dog",
+    "name": "Husky",
+    "description": "A fluffy snow dog with a dramatic face and endless energy.",
+    "funFact": "Huskies can have one blue eye and one brown eye.",
+    "colorIds": ["charcoal", "silver", "chocolate", "ginger", "berry", "sky", "lilac", "mint"]
+  },
+  {
+    "id": "dog_poodle",
+    "family": "Dog",
+    "name": "Poodle",
+    "description": "Clever, fancy and very fluffy, with a pom-pom for every occasion.",
+    "funFact": "Poodles were first bred as water dogs, and their curly coats barely shed.",
+    "colorIds": ["snow", "cream", "ginger", "chocolate", "charcoal", "silver", "berry", "sky", "lilac", "mint"]
+  },
+  {
+    "id": "dog_dalmatian",
+    "family": "Dog",
+    "name": "Dalmatian",
+    "description": "A spotty, sporty friend who loves to run alongside you.",
+    "funFact": "Dalmatian puppies are born completely white. Their spots appear as they grow!",
+    "colorIds": ["charcoal", "chocolate", "berry", "sky", "lilac", "mint"]
+  },
+  {
+    "id": "dog_pug",
+    "family": "Dog",
+    "name": "Pug",
+    "description": "A squishy-faced snuggler with a curly tail and a big snore.",
+    "funFact": "Pugs were the beloved lap dogs of Chinese emperors long ago.",
+    "colorIds": ["golden", "cream", "charcoal", "silver", "berry", "sky", "lilac", "mint"]
+  },
+  {
+    "id": "bunny",
+    "name": "Bunny",
+    "description": "Soft, hoppy and always nibbling. Its long ears hear everything.",
+    "funFact": "A happy bunny jumps and twists in the air. It's called a binky!",
+    "colorIds": ["snow", "cream", "chocolate", "silver", "charcoal", "golden", "berry", "sky", "lilac", "mint"]
+  },
+  {
+    "id": "fox",
+    "name": "Fox",
+    "description": "Clever and quick, with a big bushy tail to curl up in.",
+    "funFact": "Foxes wrap their fluffy tails around themselves like a blanket to stay warm.",
+    "colorIds": ["ginger", "snow", "silver", "golden", "charcoal", "berry", "sky", "lilac", "mint"]
+  },
+  {
+    "id": "panda",
+    "name": "Panda",
+    "description": "A gentle, round bear who would happily munch bamboo all day.",
+    "funFact": "Giant pandas can eat for up to 14 hours a day, mostly bamboo.",
+    "colorIds": ["charcoal", "chocolate", "berry", "sky", "lilac", "mint"]
+  },
+  {
+    "id": "penguin",
+    "name": "Penguin",
+    "description": "A waddly bird that can't fly, but zooms through water like a rocket.",
+    "funFact": "Penguins can't fly, but some can swim faster than 20 miles per hour.",
+    "colorIds": ["charcoal", "silver", "sky", "chocolate", "berry", "lilac", "mint"]
+  },
+  {
+    "id": "highland_cow",
+    "name": "Highland Cow",
+    "description": "A shaggy, gentle cow with long horns and a fringe that flops over its eyes.",
+    "funFact": "Highland cows have two layers of hair, which keeps them cozy in snowy, windy weather.",
+    "colorIds": ["russet", "ginger", "golden", "cream", "chocolate", "charcoal", "silver", "berry", "lilac"]
+  },
+  {
+    "id": "frog",
+    "name": "Frog",
+    "description": "A bouncy little frog with big round eyes and a very long, very sticky tongue.",
+    "funFact": "Frogs drink water through their skin instead of with their mouths.",
+    "colorIds": ["leaf", "mint", "golden", "sky", "berry", "lilac", "ginger"]
+  }
+]

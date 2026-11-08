@@ -1,0 +1,24 @@
+{
+  "mailPerHour": 20,
+  "friendRequestsPerDay": 15,
+  "giftsPerDay": 10,
+  "giftMaxCoins": 500,
+  "giftMaxQuantity": 10,
+  "tradeMaxCoins": 1000,
+  "tradeMaxItemKinds": 6,
+  "tradeMaxQuantity": 10,
+  "chatMaxLength": 140,
+  "chatPerMinute": 8,
+  "chatMinGapSeconds": 1.5,
+  "chatHistorySize": 50,
+  "blockLinks": true,
+  "blockEmails": true,
+  "blockPhoneNumbers": true,
+  "blockedWords": [
+    "arse", "ass", "asshole", "bastard", "bitch", "bloody", "bollocks", "boob", "bullshit", "crap",
+    "cunt", "damn", "dick", "dickhead", "dildo", "douche", "dumbass", "fag", "fuck", "fucker",
+    "fucking", "goddamn", "jackass", "jerkoff", "motherfucker", "nude", "penis", "piss", "porn",
+    "prick", "pussy", "sex", "sexy", "shit", "shitty", "slut", "tit", "tits", "twat", "vagina",
+    "wanker", "whore", "kill yourself", "kys"
+  ]
+}

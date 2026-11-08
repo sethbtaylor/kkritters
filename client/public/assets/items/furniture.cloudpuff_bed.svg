@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250">
+  <defs>
+    <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D6C3FA"/>
+      <stop offset="1" stop-color="#A086D8"/>
+    </linearGradient>
+    <radialGradient id="duvet" cx="45%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".6" stop-color="#F1F7FF"/>
+      <stop offset="1" stop-color="#C9DFFB"/>
+    </radialGradient>
+    <linearGradient id="pillow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFDDEE"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="100" cy="240" rx="96" ry="9" fill="#2a2350" opacity=".13"/>
+  <!-- headboard -->
+  <path d="M14 122 V 46 C 14 22, 50 10, 100 10 C 150 10, 186 22, 186 46 V 122 Z" fill="url(#paint)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M30 112 V 52 C 30 36, 60 26, 100 26 C 140 26, 170 36, 170 52 V 112 Z" fill="#E4D6FC" stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M100 64 C 92 52, 74 56, 78 70 C 82 82, 100 90, 100 90 C 100 90, 118 82, 122 70 C 126 56, 108 52, 100 64 Z" fill="#F15BB5" stroke="#2a2350" stroke-width="2.6" stroke-linejoin="round"/>
+  <ellipse cx="88" cy="64" rx="4" ry="2.5" fill="#fff" opacity=".7"/>
+  <ellipse cx="54" cy="40" rx="18" ry="6" fill="#fff" opacity=".4"/>
+  <circle cx="14" cy="44" r="7" fill="#FFD23F" stroke="#2a2350" stroke-width="3"/>
+  <circle cx="186" cy="44" r="7" fill="#FFD23F" stroke="#2a2350" stroke-width="3"/>
+  <!-- mattress and frame -->
+  <path d="M16 102 H184 L196 198 H4 Z" fill="#F7F4FC" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M4 198 H196 V222 C196 228, 192 231, 186 231 H14 C8 231, 4 228, 4 222 Z" fill="url(#paint)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M16 214 H184" stroke="#E4D6FC" stroke-width="3" stroke-linecap="round"/>
+  <rect x="10" y="228" width="14" height="13" rx="3" fill="#8160C9" stroke="#2a2350" stroke-width="3"/>
+  <rect x="176" y="228" width="14" height="13" rx="3" fill="#8160C9" stroke="#2a2350" stroke-width="3"/>
+  <!-- pillows -->
+  <path d="M28 108 C 24 94, 58 88, 88 94 C 98 98, 96 118, 86 122 C 62 126, 30 124, 28 108 Z" fill="url(#pillow)" stroke="#2a2350" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M172 108 C 176 94, 142 88, 112 94 C 102 98, 104 118, 114 122 C 138 126, 170 124, 172 108 Z" fill="url(#pillow)" stroke="#2a2350" stroke-width="3" stroke-linejoin="round"/>
+  <!-- cloud duvet -->
+  <path d="M7 198 L 13 140 C 17 126, 33 124, 41 132 C 47 120, 65 118, 73 130 C 81 118, 99 118, 105 130 C 113 118, 131 118, 137 130 C 145 120, 163 122, 169 134 C 179 128, 191 134, 189 148 L 195 198 Z" fill="url(#duvet)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M28 162 q20 8 40 0 M88 170 q20 8 40 0 M140 158 q18 8 36 0" fill="none" stroke="#B9D6F7" stroke-width="3" stroke-linecap="round"/>
+  <path d="M60 182 l2 4 4.5 .6 -3.3 3 .8 4.4 -4 -2.2 -4 2.2 .8 -4.4 -3.3 -3 4.5 -.6 z" fill="#FFD23F" stroke="#2a2350" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M134 186 l1.6 3.2 3.6 .5 -2.6 2.4 .6 3.5 -3.2 -1.7 -3.2 1.7 .6 -3.5 -2.6 -2.4 3.6 -.5 z" fill="#FFD23F" stroke="#2a2350" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="170" cy="176" r="3" fill="#FFB3DF"/>
+  <ellipse cx="50" cy="146" rx="16" ry="6" fill="#fff"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 56">
+  <!-- Hero Suit -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M24 6 C 8 20, 2 40, 5 54 H 95 C 98 40, 92 20, 76 6 Z" fill="#F15B5B"/>
+    <path d="M30 3 L12 11 L3 27 L17 33 L23 25 V 54 H 77 V 25 L83 33 L97 27 L88 11 L70 3 C 64 10, 36 10, 30 3 Z" fill="#5B7CF5"/>
+    <rect x="23" y="42" width="54" height="7" fill="#FFD23F" stroke-width="2.5"/>
+    <path d="M50.0 15.0 L52.9 22.0 L60.5 22.6 L54.7 27.5 L56.5 34.9 L50.0 30.9 L43.5 34.9 L45.3 27.5 L39.5 22.6 L47.1 22.0 Z" fill="#FFD23F" stroke-width="2.5"/>
+  </g>
+</svg>

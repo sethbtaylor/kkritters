@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="fur" cx="40%" cy="30%" r="80%">
+      <stop offset="0" style="stop-color:var(--pet-main, #5F5A6E)"/>
+      <stop offset=".62" style="stop-color:var(--pet-main, #5F5A6E)"/>
+      <stop offset="1" style="stop-color:var(--pet-shade, #433E52)"/>
+    </radialGradient>
+    <radialGradient id="white" cx="45%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".7" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E3DFEC"/>
+    </radialGradient>
+    <radialGradient id="shine">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="100" cy="193" rx="54" ry="6" fill="#2a2350" opacity=".12"/>
+  <!-- curled bushy tail -->
+  <g stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round">
+    <path d="M122 176 C 156 182, 184 160, 178 132 C 174 112, 154 108, 148 122 C 162 128, 166 146, 152 158 C 144 164, 132 166, 122 166 Z" fill="url(#fur)"/>
+    <path d="M148 122 C 154 108, 174 112, 178 132 C 168 130, 158 126, 148 122 Z" fill="url(#white)"/>
+  </g>
+  <path d="M152 170 C 162 164, 168 154, 170 144" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+  <!-- body -->
+  <g stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="82" cy="188" rx="15" ry="9" fill="url(#white)"/>
+    <ellipse cx="118" cy="188" rx="15" ry="9" fill="url(#white)"/>
+    <path d="M70 188 C 64 162, 74 132, 100 132 C 126 132, 136 162, 130 188 Z" fill="url(#fur)"/>
+  </g>
+  <path d="M82 136 C 90 150, 110 150, 118 136 C 128 158, 118 182, 100 187 C 82 182, 72 158, 82 136 Z" fill="url(#white)"/>
+  <path d="M78 185 v5 M85 184 v6 M115 184 v6 M122 185 v5" stroke="#2a2350" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
+  <g stroke="#2a2350" stroke-width="4" stroke-linejoin="round">
+    <path d="M78 140 C 64 144, 56 156, 58 166 C 60 175, 71 175, 74 166 C 76 158, 80 152, 84 148 Z" fill="url(#fur)"/>
+    <path d="M122 140 C 136 144, 144 156, 142 166 C 140 175, 129 175, 126 166 C 124 158, 120 152, 116 148 Z" fill="url(#fur)"/>
+  </g>
+  <ellipse cx="64" cy="169" rx="6.5" ry="5" fill="#fff"/>
+  <ellipse cx="136" cy="169" rx="6.5" ry="5" fill="#fff"/>
+  <!-- pointed ears -->
+  <g stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round">
+    <path d="M52 74 L58 18 L94 50 Z" fill="url(#fur)"/>
+    <path d="M148 74 L142 18 L106 50 Z" fill="url(#fur)"/>
+  </g>
+  <path d="M60 66 L63 32 L85 51 Z" fill="#FFE4EC"/>
+  <path d="M140 66 L137 32 L115 51 Z" fill="#FFE4EC"/>
+  <!-- head with the classic husky mask -->
+  <path d="M100 44 C 132 44, 156 62, 156 92 C 156 116, 132 134, 100 134 C 68 134, 44 116, 44 92 C 44 62, 68 44, 100 44 Z" fill="url(#fur)"/>
+  <path d="M46 100 C 48 86, 58 78, 70 76 C 80 74, 88 78, 92 84 C 96 88, 98 93, 100 97 C 102 93, 104 88, 108 84 C 112 78, 120 74, 130 76 C 142 78, 152 86, 154 100 C 154 120, 130 134, 100 134 C 70 134, 46 120, 46 100 Z" fill="url(#white)"/>
+  <path d="M100 44 C 132 44, 156 62, 156 92 C 156 116, 132 134, 100 134 C 68 134, 44 116, 44 92 C 44 62, 68 44, 100 44 Z" fill="none" stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round"/>
+  <ellipse cx="76" cy="68" rx="7" ry="4" fill="#fff"/>
+  <ellipse cx="124" cy="68" rx="7" ry="4" fill="#fff"/>
+  <ellipse cx="86" cy="56" rx="18" ry="8" fill="url(#shine)"/>
+  <!-- face -->
+  <g class="kk-eyes">
+    <ellipse cx="77" cy="91" rx="9.5" ry="10.5" fill="#6EC6F0" stroke="#2a2350" stroke-width="3.4"/>
+    <circle cx="77" cy="92" r="5" fill="#2a2350"/>
+    <circle cx="80.5" cy="87" r="3.3" fill="#fff"/>
+    <circle cx="74.5" cy="95.5" r="1.5" fill="#fff"/>
+    <ellipse cx="123" cy="91" rx="9.5" ry="10.5" fill="#6EC6F0" stroke="#2a2350" stroke-width="3.4"/>
+    <circle cx="123" cy="92" r="5" fill="#2a2350"/>
+    <circle cx="126.5" cy="87" r="3.3" fill="#fff"/>
+    <circle cx="120.5" cy="95.5" r="1.5" fill="#fff"/>
+  </g>
+  <g class="kk-eyes-closed" opacity="0" fill="none" stroke="#2a2350" stroke-width="3.4" stroke-linecap="round"><path d="M69 93 q8 6.5 16 0"/><path d="M115 93 q8 6.5 16 0"/></g>
+  <ellipse cx="62" cy="112" rx="8" ry="5" fill="#FF7AA8" opacity=".4"/>
+  <ellipse cx="138" cy="112" rx="8" ry="5" fill="#FF7AA8" opacity=".4"/>
+  <ellipse cx="100" cy="108" rx="8.5" ry="6.5" fill="#2a2350"/>
+  <ellipse cx="97" cy="105.5" rx="3" ry="1.8" fill="#fff" opacity=".8"/>
+  <path d="M100 114.5 v3 M89 116 q11 11 22 0" fill="none" stroke="#2a2350" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

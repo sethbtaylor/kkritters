@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60">
+  <!-- Puffy Chef Hat -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M28 36 C 8 36, 6 12, 24 12 C 26 2, 44 -1, 50 8 C 56 -1, 74 2, 76 12 C 94 12, 92 36, 72 36 Z" fill="#fff"/>
+    <rect x="22" y="34" width="56" height="20" rx="4" fill="#fff"/>
+    <path d="M36 38 v12 M50 38 v12 M64 38 v12" fill="none" stroke="#C9C3DD" stroke-width="2.5"/>
+  </g>
+</svg>

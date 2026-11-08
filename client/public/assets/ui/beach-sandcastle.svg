@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 130">
+  <!-- Sandcastle with a little flag, a bucket and a spade. -->
+  <ellipse cx="80" cy="124" rx="70" ry="6" fill="#2a2350" opacity=".12"/>
+  <g stroke="#2a2350" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 122 V 72 h10 v-8 h10 v8 h10 v-8 h10 v8 h10 V 122 Z" fill="#F2C879"/>
+    <path d="M56 122 V 50 h8 v-8 h8 v8 h8 v-8 h8 v8 h8 V 122 Z" fill="#F7D894"/>
+    <path d="M80 122 V 92 h8 v-6 h8 v6 h8 v-6 h8 v6 h6 V 122 Z" fill="#F2C879"/>
+    <path d="M70 122 v-16 c0 -10 16 -10 16 0 v16 Z" fill="#C98A4B"/>
+    <path d="M78 42 V 18" fill="none"/>
+    <path d="M78 18 L 98 24 L 78 30 Z" fill="#F15BB5"/>
+    <path d="M124 122 l 6 -26 h 22 l 6 26 Z" fill="#5BC8F5"/>
+    <path d="M130 96 c 0 -12 22 -12 22 0" fill="none" stroke-width="3"/>
+    <path d="M10 120 l 18 -30" fill="none" stroke="#9C6B43" stroke-width="5"/>
+    <path d="M26 86 l 8 -6 l 4 12 Z" fill="#FFD23F"/>
+  </g>
+</svg>

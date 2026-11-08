@@ -1,0 +1,1026 @@
+{
+  "species": {
+    "bunny": {
+      "src": "species/bunny.svg",
+      "colorMode": "tint",
+      "anchors": {
+        "hat": {
+          "x": 50,
+          "y": 21.7,
+          "width": 36.3
+        },
+        "shirt": {
+          "x": 51,
+          "y": 79.3,
+          "width": 56,
+          "height": 20.5
+        },
+        "shoes": {
+          "x": 52,
+          "y": 93.7,
+          "width": 49.3,
+          "height": 12
+        }
+      }
+    },
+    "cat": {
+      "src": "species/cat.svg",
+      "colorMode": "tint",
+      "anchors": {
+        "hat": {
+          "x": 50,
+          "y": 17.1,
+          "width": 44.7
+        },
+        "shirt": {
+          "x": 50,
+          "y": 79.3,
+          "width": 56,
+          "height": 20.5
+        },
+        "shoes": {
+          "x": 50,
+          "y": 92.7,
+          "width": 44.8,
+          "height": 12
+        }
+      }
+    },
+    "dog_beagle": {
+      "src": "species/dog_beagle.svg",
+      "colorMode": "tint",
+      "anchors": {
+        "hat": {
+          "x": 50,
+          "y": 16.4,
+          "width": 53
+        },
+        "shirt": {
+          "x": 50,
+          "y": 81.8,
+          "width": 49,
+          "height": 19.5
+        },
+        "shoes": {
+          "x": 50.5,
+          "y": 93.7,
+          "width": 39.2,
+          "height": 12
+        }
+      }
+    },
+    "dog_corgi": {
+      "src": "species/dog_corgi.svg",
+      "colorMode": "tint",
+      "anchors": {
+        "hat": {
+          "x": 50,
+          "y": 17,
+          "width": 50.2
+        },
+        "shirt": {
+          "x": 50,
+          "y": 79.8,
+          "width": 56,
+          "height": 23.5
+        },
+        "shoes": {
+          "x": 51,
+          "y": 93.7,
+          "width": 42.6,
+          "height": 12
+        }
+      }
+    },
+    "dog_dalmatian": {
+      "src": "species/dog_dalmatian.svg",
+      "colorMode": "tint",
+      "anchors": {
+        "hat": {
+          "x": 50,
+          "y": 17.3,
+          "width": 48.4
+        },
+        "shirt": {
+          "x": 50,
+          "y": 81.8,
+          "width": 50.4,
+          "height": 21.5
+        },
+        "shoes": {
+          "x": 50,
+          "y": 93.7,
+          "width": 38.1,
+          "height": 12
+        }
+      }
+    },
+    "dog_husky": {
+      "src": "species/dog_husky.svg",
+      "colorMode": "tint",
+      "anchors": {
+        "hat": {
+          "x": 50,
+          "y": 17.3,
+          "width": 43.7
+        },
+        "shirt": {
+          "x": 49,
+          "y": 79.3,
+          "width": 53.2,
+          "height": 24.5
+        },
+        "shoes": {
+          "x": 49.5,
+          "y": 93.7,
+          "width": 39.2,
+          "height": 12
+        }
+      }
+    },
+    "dog_poodle": {
+      "src": "species/dog_poodle.svg",
+      "colorMode": "tint",
+      "anchors": {
+        "hat": {
+          "x": 50,
+          "y": 12,
+          "width": 40
+        },
+        "shirt": {
+          "x": 50,
+          "y": 74.8,
+          "width": 44.8,
+          "height": 19.5
+        },
+        "shoes": {
+          "x": 50,
+          "y": 92.7,
+          "width": 51.5,
+          "height": 12
+        }
+      }
+    },
+    "dog_pug": {
+      "src": "species/dog_pug.svg",
+      "colorMode": "tint",
+      "anchors": {
+        "hat": {
+          "x": 50,
+          "y": 18.3,
+          "width": 48.4
+        },
+        "shirt": {
+          "x": 50,
+          "y": 80.3,
+          "width": 56,
+          "height": 22.5
+        },
+        "shoes": {
+          "x": 50,
+          "y": 93.7,
+          "width": 44.8,
+          "height": 12
+        }
+      }
+    },
+    "fox": {
+      "src": "species/fox.svg",
+      "colorMode": "tint",
+      "anchors": {
+        "hat": {
+          "x": 50,
+          "y": 18.6,
+          "width": 41.9
+        },
+        "shirt": {
+          "x": 49,
+          "y": 77.3,
+          "width": 53.2,
+          "height": 28.5
+        },
+        "shoes": {
+          "x": 49,
+          "y": 93.7,
+          "width": 42.6,
+          "height": 12
+        }
+      }
+    },
+    "frog": {
+      "src": "species/frog.svg",
+      "colorMode": "tint",
+      "anchors": {
+        "hat": {
+          "x": 50,
+          "y": 18,
+          "width": 36
+        },
+        "shirt": {
+          "x": 50,
+          "y": 78.8,
+          "width": 56,
+          "height": 19.5
+        },
+        "shoes": {
+          "x": 50,
+          "y": 91.7,
+          "width": 49.3,
+          "height": 12
+        }
+      }
+    },
+    "highland_cow": {
+      "src": "species/highland_cow.svg",
+      "colorMode": "tint",
+      "anchors": {
+        "hat": {
+          "x": 50,
+          "y": 20.5,
+          "width": 32.6
+        },
+        "shirt": {
+          "x": 49,
+          "y": 78.3,
+          "width": 53.2,
+          "height": 22.5
+        },
+        "shoes": {
+          "x": 49,
+          "y": 92.7,
+          "width": 35.8,
+          "height": 12
+        }
+      }
+    },
+    "panda": {
+      "src": "species/panda.svg",
+      "colorMode": "tint",
+      "anchors": {
+        "hat": {
+          "x": 50,
+          "y": 15,
+          "width": 54.9
+        },
+        "shirt": {
+          "x": 50,
+          "y": 78.3,
+          "width": 61.6,
+          "height": 22.5
+        },
+        "shoes": {
+          "x": 51,
+          "y": 91.7,
+          "width": 47,
+          "height": 12
+        }
+      }
+    },
+    "penguin": {
+      "src": "species/penguin.svg",
+      "colorMode": "tint",
+      "anchors": {
+        "hat": {
+          "x": 50,
+          "y": 16,
+          "width": 41
+        },
+        "shirt": {
+          "x": 50,
+          "y": 70.5,
+          "width": 76
+        },
+        "shoes": {
+          "x": 50,
+          "y": 92.7,
+          "width": 35.8,
+          "height": 12
+        }
+      }
+    }
+  },
+  "items": {
+    "clothing.acorn_cap": {
+      "src": "items/clothing.acorn_cap.svg",
+      "worn": "items/worn/clothing.acorn_cap.svg"
+    },
+    "clothing.daisy_crown": {
+      "src": "items/clothing.daisy_crown.svg",
+      "worn": "items/worn/clothing.daisy_crown.svg"
+    },
+    "clothing.puddle_raincoat": {
+      "src": "items/clothing.puddle_raincoat.svg",
+      "worn": "items/worn/clothing.puddle_raincoat.svg"
+    },
+    "clothing.splashy_boots": {
+      "src": "items/clothing.splashy_boots.svg",
+      "worn": "items/worn/clothing.splashy_boots.svg"
+    },
+    "clothing.stargazer_hat": {
+      "src": "items/clothing.stargazer_hat.svg",
+      "worn": "items/worn/clothing.stargazer_hat.svg"
+    },
+    "clothing.stripy_sweater": {
+      "src": "items/clothing.stripy_sweater.svg",
+      "worn": "items/worn/clothing.stripy_sweater.svg"
+    },
+    "clothing.zoomy_sneakers": {
+      "src": "items/clothing.zoomy_sneakers.svg",
+      "worn": "items/worn/clothing.zoomy_sneakers.svg"
+    },
+    "decor.floor_bamboo": {
+      "src": "items/decor.floor_bamboo.svg",
+      "tile": "decor/decor.floor_bamboo.svg"
+    },
+    "decor.floor_carpet": {
+      "src": "items/decor.floor_carpet.svg",
+      "tile": "decor/decor.floor_carpet.svg"
+    },
+    "decor.floor_checker": {
+      "src": "items/decor.floor_checker.svg",
+      "tile": "decor/decor.floor_checker.svg"
+    },
+    "decor.floor_grass": {
+      "src": "items/decor.floor_grass.svg",
+      "tile": "decor/decor.floor_grass.svg"
+    },
+    "decor.floor_honey": {
+      "src": "items/decor.floor_honey.svg",
+      "tile": "decor/decor.floor_honey.svg"
+    },
+    "decor.floor_rose_tiles": {
+      "src": "items/decor.floor_rose_tiles.svg",
+      "tile": "decor/decor.floor_rose_tiles.svg"
+    },
+    "decor.floor_ship_deck": {
+      "src": "items/decor.floor_ship_deck.svg",
+      "tile": "decor/decor.floor_ship_deck.svg"
+    },
+    "decor.wall_buttercup": {
+      "src": "items/decor.wall_buttercup.svg",
+      "tile": "decor/decor.wall_buttercup.svg"
+    },
+    "decor.wall_jungle_leaves": {
+      "src": "items/decor.wall_jungle_leaves.svg",
+      "tile": "decor/decor.wall_jungle_leaves.svg"
+    },
+    "decor.wall_leafy": {
+      "src": "items/decor.wall_leafy.svg",
+      "tile": "decor/decor.wall_leafy.svg"
+    },
+    "decor.wall_little_anchors": {
+      "src": "items/decor.wall_little_anchors.svg",
+      "tile": "decor/decor.wall_little_anchors.svg"
+    },
+    "decor.wall_polka": {
+      "src": "items/decor.wall_polka.svg",
+      "tile": "decor/decor.wall_polka.svg"
+    },
+    "decor.wall_royal_hearts": {
+      "src": "items/decor.wall_royal_hearts.svg",
+      "tile": "decor/decor.wall_royal_hearts.svg"
+    },
+    "decor.wall_starry": {
+      "src": "items/decor.wall_starry.svg",
+      "tile": "decor/decor.wall_starry.svg"
+    },
+    "food.bramble_pie": {
+      "src": "items/food.bramble_pie.svg"
+    },
+    "food.carrot_puff": {
+      "src": "items/food.carrot_puff.svg"
+    },
+    "food.carrot_seeds": {
+      "src": "items/food.carrot_puff.svg"
+    },
+    "food.clover_cracker": {
+      "src": "items/food.clover_cracker.svg"
+    },
+    "food.dewdrop_dumplings": {
+      "src": "items/food.dewdrop_dumplings.svg"
+    },
+    "food.moonberry": {
+      "src": "items/food.moonberry.svg"
+    },
+    "food.moonberry_seeds": {
+      "src": "items/food.moonberry.svg"
+    },
+    "food.mushroom_soup": {
+      "src": "items/food.mushroom_soup.svg"
+    },
+    "food.sunjelly_tart": {
+      "src": "items/food.sunjelly_tart.svg"
+    },
+    "food.twinkle_sundae": {
+      "src": "items/food.twinkle_sundae.svg"
+    },
+    "furniture.acorn_lamp": {
+      "src": "items/furniture.acorn_lamp.svg",
+      "toggle": {
+        "on": "Turn the lamp off",
+        "off": "Turn the lamp on"
+      }
+    },
+    "furniture.birch_closet": {
+      "src": "items/furniture.birch_closet.svg"
+    },
+    "furniture.blossom_closet": {
+      "src": "items/furniture.blossom_closet.svg"
+    },
+    "furniture.barrel_seat": {
+      "src": "items/furniture.barrel_seat.svg",
+      "perchY": 0.3
+    },
+    "furniture.bird_clock": {
+      "src": "items/furniture.bird_clock.svg"
+    },
+    "furniture.bongo_drums": {
+      "src": "items/furniture.bongo_drums.svg"
+    },
+    "furniture.cloudpuff_bed": {
+      "src": "items/furniture.cloudpuff_bed.svg",
+      "perchY": 0.55
+    },
+    "furniture.comfy_sofa": {
+      "src": "items/furniture.comfy_sofa.svg",
+      "perchY": 0.8
+    },
+    "furniture.fish_bowl": {
+      "src": "items/furniture.fish_bowl.svg"
+    },
+    "furniture.floor_cushion": {
+      "src": "items/furniture.floor_cushion.svg",
+      "perchY": 0.62
+    },
+    "furniture.food_bowl": {
+      "src": "items/furniture.food_bowl.svg"
+    },
+    "furniture.garden_patch": {
+      "src": "items/furniture.garden_patch.svg"
+    },
+    "furniture.leaf_hammock": {
+      "src": "items/furniture.leaf_hammock.svg",
+      "perchY": 0.45
+    },
+    "furniture.little_throne": {
+      "src": "items/furniture.little_throne.svg",
+      "perchY": 0.45
+    },
+    "furniture.magic_mirror": {
+      "src": "items/furniture.magic_mirror.svg"
+    },
+    "furniture.mossy_log_bed": {
+      "src": "items/furniture.mossy_log_bed.svg",
+      "perchY": 0.38
+    },
+    "furniture.mushroom_stool": {
+      "src": "items/furniture.mushroom_stool.svg",
+      "perchY": 0.4
+    },
+    "furniture.parrot_perch": {
+      "src": "items/furniture.parrot_perch.svg"
+    },
+    "furniture.party_bunting": {
+      "src": "items/furniture.party_bunting.svg"
+    },
+    "furniture.patchwork_rug": {
+      "src": "items/furniture.patchwork_rug.svg"
+    },
+    "furniture.pebble_bookshelf": {
+      "src": "items/furniture.pebble_bookshelf.svg"
+    },
+    "furniture.pirate_ship_bed": {
+      "src": "items/furniture.pirate_ship_bed.svg",
+      "perchY": 0.55
+    },
+    "furniture.plant_shelf": {
+      "src": "items/furniture.plant_shelf.svg"
+    },
+    "furniture.potted_fern": {
+      "src": "items/furniture.potted_fern.svg"
+    },
+    "furniture.puffy_armchair": {
+      "src": "items/furniture.puffy_armchair.svg",
+      "perchY": 0.72
+    },
+    "furniture.round_rug": {
+      "src": "items/furniture.round_rug.svg"
+    },
+    "furniture.round_window": {
+      "src": "items/furniture.round_window.svg",
+      "toggle": {
+        "on": "Open the curtains",
+        "off": "Close the curtains"
+      }
+    },
+    "furniture.royal_canopy_bed": {
+      "src": "items/furniture.royal_canopy_bed.svg",
+      "perchY": 0.55
+    },
+    "furniture.scratching_post": {
+      "src": "items/furniture.scratching_post.svg"
+    },
+    "furniture.ships_wheel": {
+      "src": "items/furniture.ships_wheel.svg"
+    },
+    "furniture.star_wand_lamp": {
+      "src": "items/furniture.star_wand_lamp.svg",
+      "toggle": {
+        "on": "Turn the lamp off",
+        "off": "Turn the lamp on"
+      }
+    },
+    "furniture.straw_nap_mat": {
+      "src": "items/furniture.straw_nap_mat.svg",
+      "perchY": 0.6
+    },
+    "furniture.stump_table": {
+      "src": "items/furniture.stump_table.svg"
+    },
+    "furniture.sunflower_painting": {
+      "src": "items/furniture.sunflower_painting.svg"
+    },
+    "furniture.toy_chest": {
+      "src": "items/furniture.toy_chest.svg"
+    },
+    "furniture.treasure_chest": {
+      "src": "items/furniture.treasure_chest.svg"
+    },
+    "furniture.waterfall_painting": {
+      "src": "items/furniture.waterfall_painting.svg"
+    },
+    "toy.bouncy_pebble": {
+      "src": "items/toy.bouncy_pebble.svg"
+    },
+    "toy.breezy_kite": {
+      "src": "items/toy.breezy_kite.svg"
+    },
+    "toy.snuggle_moon": {
+      "src": "items/toy.snuggle_moon.svg"
+    },
+    "toy.squeaky_turnip": {
+      "src": "items/toy.squeaky_turnip.svg"
+    },
+    "toy.wobble_top": {
+      "src": "items/toy.wobble_top.svg"
+    },
+    "toy.yarn_comet": {
+      "src": "items/toy.yarn_comet.svg"
+    },
+    "clothing.party_cone": {
+      "src": "items/worn/clothing.party_cone.svg",
+      "worn": "items/worn/clothing.party_cone.svg"
+    },
+    "clothing.cozy_beanie": {
+      "src": "items/worn/clothing.cozy_beanie.svg",
+      "worn": "items/worn/clothing.cozy_beanie.svg"
+    },
+    "clothing.straw_sunhat": {
+      "src": "items/worn/clothing.straw_sunhat.svg",
+      "worn": "items/worn/clothing.straw_sunhat.svg"
+    },
+    "clothing.sparkle_crown": {
+      "src": "items/worn/clothing.sparkle_crown.svg",
+      "worn": "items/worn/clothing.sparkle_crown.svg"
+    },
+    "clothing.starry_pajamas": {
+      "src": "items/worn/clothing.starry_pajamas.svg",
+      "worn": "items/worn/clothing.starry_pajamas.svg"
+    },
+    "clothing.garden_overalls": {
+      "src": "items/worn/clothing.garden_overalls.svg",
+      "worn": "items/worn/clothing.garden_overalls.svg"
+    },
+    "clothing.rainbow_hoodie": {
+      "src": "items/worn/clothing.rainbow_hoodie.svg",
+      "worn": "items/worn/clothing.rainbow_hoodie.svg"
+    },
+    "clothing.twirly_tutu": {
+      "src": "items/worn/clothing.twirly_tutu.svg",
+      "worn": "items/worn/clothing.twirly_tutu.svg"
+    },
+    "clothing.cloud_slippers": {
+      "src": "items/worn/clothing.cloud_slippers.svg",
+      "worn": "items/worn/clothing.cloud_slippers.svg"
+    },
+    "clothing.trail_boots": {
+      "src": "items/worn/clothing.trail_boots.svg",
+      "worn": "items/worn/clothing.trail_boots.svg"
+    },
+    "clothing.sparkle_shoes": {
+      "src": "items/worn/clothing.sparkle_shoes.svg",
+      "worn": "items/worn/clothing.sparkle_shoes.svg"
+    },
+    "clothing.pirate_tricorn": {
+      "src": "items/worn/clothing.pirate_tricorn.svg",
+      "worn": "items/worn/clothing.pirate_tricorn.svg"
+    },
+    "clothing.chef_toque": {
+      "src": "items/worn/clothing.chef_toque.svg",
+      "worn": "items/worn/clothing.chef_toque.svg"
+    },
+    "clothing.strawberry_beret": {
+      "src": "items/worn/clothing.strawberry_beret.svg",
+      "worn": "items/worn/clothing.strawberry_beret.svg"
+    },
+    "clothing.fancy_top_hat": {
+      "src": "items/worn/clothing.fancy_top_hat.svg",
+      "worn": "items/worn/clothing.fancy_top_hat.svg"
+    },
+    "clothing.ranch_hat": {
+      "src": "items/worn/clothing.ranch_hat.svg",
+      "worn": "items/worn/clothing.ranch_hat.svg"
+    },
+    "clothing.froggy_cap": {
+      "src": "items/worn/clothing.froggy_cap.svg",
+      "worn": "items/worn/clothing.froggy_cap.svg"
+    },
+    "clothing.propeller_beanie": {
+      "src": "items/worn/clothing.propeller_beanie.svg",
+      "worn": "items/worn/clothing.propeller_beanie.svg"
+    },
+    "clothing.clever_cap": {
+      "src": "items/worn/clothing.clever_cap.svg",
+      "worn": "items/worn/clothing.clever_cap.svg"
+    },
+    "clothing.sailor_shirt": {
+      "src": "items/worn/clothing.sailor_shirt.svg",
+      "worn": "items/worn/clothing.sailor_shirt.svg"
+    },
+    "clothing.hero_suit": {
+      "src": "items/worn/clothing.hero_suit.svg",
+      "worn": "items/worn/clothing.hero_suit.svg"
+    },
+    "clothing.chef_coat": {
+      "src": "items/worn/clothing.chef_coat.svg",
+      "worn": "items/worn/clothing.chef_coat.svg"
+    },
+    "clothing.ranch_vest": {
+      "src": "items/worn/clothing.ranch_vest.svg",
+      "worn": "items/worn/clothing.ranch_vest.svg"
+    },
+    "clothing.ladybug_dress": {
+      "src": "items/worn/clothing.ladybug_dress.svg",
+      "worn": "items/worn/clothing.ladybug_dress.svg"
+    },
+    "clothing.snowflake_sweater": {
+      "src": "items/worn/clothing.snowflake_sweater.svg",
+      "worn": "items/worn/clothing.snowflake_sweater.svg"
+    },
+    "clothing.space_suit": {
+      "src": "items/worn/clothing.space_suit.svg",
+      "worn": "items/worn/clothing.space_suit.svg"
+    },
+    "clothing.tuxedo_jacket": {
+      "src": "items/worn/clothing.tuxedo_jacket.svg",
+      "worn": "items/worn/clothing.tuxedo_jacket.svg"
+    },
+    "clothing.ballet_slippers": {
+      "src": "items/worn/clothing.ballet_slippers.svg",
+      "worn": "items/worn/clothing.ballet_slippers.svg"
+    },
+    "clothing.froggy_boots": {
+      "src": "items/worn/clothing.froggy_boots.svg",
+      "worn": "items/worn/clothing.froggy_boots.svg"
+    },
+    "clothing.ranch_boots": {
+      "src": "items/worn/clothing.ranch_boots.svg",
+      "worn": "items/worn/clothing.ranch_boots.svg"
+    },
+    "clothing.roller_skates": {
+      "src": "items/worn/clothing.roller_skates.svg",
+      "worn": "items/worn/clothing.roller_skates.svg"
+    },
+    "clothing.bunny_slippers": {
+      "src": "items/worn/clothing.bunny_slippers.svg",
+      "worn": "items/worn/clothing.bunny_slippers.svg"
+    },
+    "clothing.moon_boots": {
+      "src": "items/worn/clothing.moon_boots.svg",
+      "worn": "items/worn/clothing.moon_boots.svg"
+    }
+  },
+  "rooms": {
+    "playroom": {
+      "wall": "decor/decor.wall_polka.svg",
+      "floor": "decor/decor.floor_carpet.svg"
+    },
+    "sunroom": {
+      "wall": "decor/decor.wall_buttercup.svg",
+      "floor": "decor/decor.floor_honey.svg"
+    },
+    "place-real_estate": {
+      "wall": "decor/decor.wall_starry.svg",
+      "floor": "decor/decor.floor_carpet.svg"
+    },
+    "bedroom": {
+      "wall": "rooms/bedroom-wall.svg",
+      "floor": "rooms/bedroom-floor.svg"
+    },
+    "garden": {
+      "wall": "rooms/garden-wall.svg",
+      "floor": "rooms/garden-floor.svg",
+      "wallFit": "full"
+    },
+    "kitchen": {
+      "wall": "rooms/kitchen-wall.svg",
+      "floor": "rooms/kitchen-floor.svg"
+    },
+    "living_room": {
+      "wall": "rooms/living_room-wall.svg",
+      "floor": "rooms/living_room-floor.svg"
+    },
+    "place-treats": {
+      "wall": "decor/decor.wall_buttercup.svg",
+      "floor": "decor/decor.floor_checker.svg"
+    },
+    "place-furniture": {
+      "wall": "decor/decor.wall_leafy.svg",
+      "floor": "decor/decor.floor_honey.svg"
+    },
+    "place-clothes": {
+      "wall": "decor/decor.wall_polka.svg",
+      "floor": "decor/decor.floor_carpet.svg"
+    },
+    "place-garage": {
+      "wall": "ui/place-garage-wall.svg",
+      "floor": "ui/place-garage-floor.svg"
+    },
+    "place-park": {
+      "wall": "rooms/garden-wall.svg",
+      "floor": "rooms/garden-floor.svg",
+      "wallFit": "full"
+    }
+  },
+  "vehicles": {
+    "acorn-scooter": {
+      "back": "vehicles/acorn-scooter-back.svg",
+      "front": "vehicles/acorn-scooter-front.svg",
+      "seat": {
+        "x": 40,
+        "y": 58,
+        "width": 46
+      }
+    },
+    "berry-buggy": {
+      "back": "vehicles/berry-buggy-back.svg",
+      "front": "vehicles/berry-buggy-front.svg",
+      "seat": {
+        "x": 47,
+        "y": 70,
+        "width": 44
+      }
+    },
+    "cloud-cart": {
+      "back": "vehicles/cloud-cart-back.svg",
+      "front": "vehicles/cloud-cart-front.svg",
+      "seat": {
+        "x": 48,
+        "y": 70,
+        "width": 46
+      }
+    },
+    "comet-racer": {
+      "back": "vehicles/comet-racer-back.svg",
+      "front": "vehicles/comet-racer-front.svg",
+      "seat": {
+        "x": 48,
+        "y": 70,
+        "width": 38
+      }
+    },
+    "honeybee-copter": {
+      "back": "vehicles/honeybee-copter-back.svg",
+      "front": "vehicles/honeybee-copter-front.svg",
+      "rotor": {
+        "src": "vehicles/honeybee-copter-rotor.svg",
+        "x": 56.7
+      },
+      "seat": {
+        "x": 59,
+        "y": 72,
+        "width": 36
+      }
+    },
+    "snail-camper": {
+      "back": "vehicles/snail-camper-back.svg",
+      "front": "vehicles/snail-camper-front.svg",
+      "seat": {
+        "x": 72,
+        "y": 70,
+        "width": 34
+      }
+    }
+  },
+  "games": {
+    "match3": {
+      "tiles": [
+        "games/treat-bone.svg",
+        "games/treat-fish.svg",
+        "games/treat-carrot.svg",
+        "games/treat-cookie.svg",
+        "games/treat-berry.svg",
+        "games/treat-cheese.svg"
+      ]
+    },
+    "runner": {
+      "obstacles": [
+        "games/runner-log.svg",
+        "games/runner-rock.svg",
+        "games/runner-bush.svg"
+      ],
+      "coin": "games/runner-coin.svg"
+    },
+    "soccer": {
+      "ball": "games/sports-ball.svg"
+    }
+  },
+  "ui": {
+    "icon": {
+      "src": "ui/icon.svg"
+    },
+    "park-tree": {
+      "src": "ui/park-tree.svg"
+    },
+    "store-clothes": {
+      "src": "ui/store-clothes.svg"
+    },
+    "store-furniture": {
+      "src": "ui/store-furniture.svg"
+    },
+    "store-treats": {
+      "src": "ui/store-treats.svg"
+    },
+    "wheel-pointer": {
+      "src": "ui/wheel-pointer.svg"
+    },
+    "wheel-badge": {
+      "src": "ui/wheel-badge.svg"
+    },
+    "town-house": {
+      "src": "ui/town-house.svg"
+    },
+    "town-house-mushroom": {
+      "src": "ui/town-house-mushroom.svg"
+    },
+    "town-house-seaside": {
+      "src": "ui/town-house-seaside.svg"
+    },
+    "town-ride-shop": {
+      "src": "ui/town-ride-shop.svg"
+    },
+    "town-parking-sign": {
+      "src": "ui/town-parking-sign.svg"
+    },
+    "town-hills": {
+      "src": "ui/town-hills.svg"
+    },
+    "town-sidewalk": {
+      "src": "ui/town-sidewalk.svg"
+    },
+    "town-road": {
+      "src": "ui/town-road.svg"
+    },
+    "town-lamp": {
+      "src": "ui/town-lamp.svg"
+    },
+    "town-bench": {
+      "src": "ui/town-bench.svg"
+    },
+    "town-hedge": {
+      "src": "ui/town-hedge.svg"
+    },
+    "town-sports-gate": {
+      "src": "ui/town-sports-gate.svg"
+    },
+    "town-park-sign": {
+      "src": "ui/town-park-sign.svg"
+    },
+    "place-counter": {
+      "src": "ui/place-counter.svg"
+    },
+    "place-shelf-food": {
+      "src": "ui/place-shelf-food.svg"
+    },
+    "place-toy-bin": {
+      "src": "ui/place-toy-bin.svg"
+    },
+    "place-sample-rack": {
+      "src": "ui/place-sample-rack.svg"
+    },
+    "place-hat-stand": {
+      "src": "ui/place-hat-stand.svg"
+    },
+    "place-clothes-rack": {
+      "src": "ui/place-clothes-rack.svg"
+    },
+    "place-shoe-shelf": {
+      "src": "ui/place-shoe-shelf.svg"
+    },
+    "place-door": {
+      "src": "ui/place-door.svg"
+    },
+    "place-tire-stack": {
+      "src": "ui/place-tire-stack.svg"
+    },
+    "place-tool-wall": {
+      "src": "ui/place-tool-wall.svg"
+    },
+    "place-fountain": {
+      "src": "ui/place-fountain.svg"
+    },
+    "place-flowerbed": {
+      "src": "ui/place-flowerbed.svg"
+    },
+    "town-doctor": {
+      "src": "ui/town-doctor.svg"
+    },
+    "town-post-office": {
+      "src": "ui/town-post-office.svg"
+    },
+    "town-arcade": {
+      "src": "ui/town-arcade.svg"
+    },
+    "town-adoption": {
+      "src": "ui/town-adoption.svg"
+    },
+    "town-apartment": {
+      "src": "ui/town-apartment.svg"
+    },
+    "town-real-estate": {
+      "src": "ui/town-real-estate.svg"
+    },
+    "town-job-office": {
+      "src": "ui/town-job-office.svg"
+    },
+    "place-job-board": {
+      "src": "ui/place-job-board.svg"
+    },
+    "park-friend-board": {
+      "src": "ui/park-friend-board.svg"
+    },
+    "park-easel": {
+      "src": "ui/park-easel.svg"
+    },
+    "place-gift-table": {
+      "src": "ui/place-gift-table.svg"
+    },
+    "place-trade-table": {
+      "src": "ui/place-trade-table.svg"
+    },
+    "town-deco-rowhouses": {
+      "src": "ui/town-deco-rowhouses.svg"
+    },
+    "town-deco-fountain": {
+      "src": "ui/town-deco-fountain.svg"
+    },
+    "town-deco-clocktower": {
+      "src": "ui/town-deco-clocktower.svg"
+    },
+    "town-deco-bandstand": {
+      "src": "ui/town-deco-bandstand.svg"
+    },
+    "town-deco-windmill": {
+      "src": "ui/town-deco-windmill.svg"
+    },
+    "place-arcade-cabinet": {
+      "src": "ui/place-arcade-cabinet.svg"
+    },
+    "place-mail-cubbies": {
+      "src": "ui/place-mail-cubbies.svg"
+    },
+    "place-pet-pen": {
+      "src": "ui/place-pet-pen.svg"
+    },
+    "place-exam-table": {
+      "src": "ui/place-exam-table.svg"
+    },
+    "place-medicine-cabinet": {
+      "src": "ui/place-medicine-cabinet.svg"
+    },
+    "place-eye-chart": {
+      "src": "ui/place-eye-chart.svg"
+    },
+    "town-park-gate": {
+      "src": "ui/town-park-gate.svg"
+    },
+    "beach-palm": {
+      "src": "ui/beach-palm.svg"
+    },
+    "beach-umbrella": {
+      "src": "ui/beach-umbrella.svg"
+    },
+    "beach-sandcastle": {
+      "src": "ui/beach-sandcastle.svg"
+    },
+    "ferris-stand": {
+      "src": "ui/ferris-stand.svg"
+    },
+    "ferris-wheel": {
+      "src": "ui/ferris-wheel.svg"
+    },
+    "ferris-seat": {
+      "src": "ui/ferris-seat.svg"
+    }
+  }
+}

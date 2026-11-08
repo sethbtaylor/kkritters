@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 150">
+  <defs>
+    <radialGradient id="water" cx="45%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#CFF2FF"/>
+      <stop offset="1" stop-color="#6FC8F0"/>
+    </radialGradient>
+    <radialGradient id="glass" cx="35%" cy="30%" r="70%">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#E8F7FF" stop-opacity=".45"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D9A36A"/>
+      <stop offset="1" stop-color="#9C6B43"/>
+    </linearGradient>
+    <linearGradient id="fish" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFC07A"/>
+      <stop offset="1" stop-color="#FF7A2E"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="50" cy="144" rx="36" ry="5" fill="#2a2350" opacity=".14"/>
+  <!-- little wooden stand -->
+  <path d="M20 118 H80 L86 132 H14 Z" fill="#E8B880" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="14" y="130" width="72" height="10" rx="3" fill="url(#wood)" stroke="#2a2350" stroke-width="3.5"/>
+  <!-- bowl -->
+  <path d="M30 22 C 6 34, 4 82, 22 104 C 30 114, 70 114, 78 104 C 96 82, 94 34, 70 22 Z" fill="url(#glass)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M10 56 C 30 62, 70 62, 90 56 C 92 76, 88 94, 78 104 C 70 114, 30 114, 22 104 C 12 94, 8 76, 10 56 Z" fill="url(#water)"/>
+  <path d="M10 56 C 30 62, 70 62, 90 56" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>
+  <path d="M22 104 C 30 95, 70 95, 78 104 C 70 112, 30 112, 22 104 Z" fill="#F3D9A0"/>
+  <g stroke="#2a2350" stroke-width="1.5"><circle cx="34" cy="103" r="3" fill="#FFB3DF"/><circle cx="44" cy="105" r="2.4" fill="#C9B2F3"/><circle cx="66" cy="103" r="3" fill="#FFF1B8"/></g>
+  <path d="M30 104 C 26 92, 34 84, 30 72 M37 104 C 41 94, 35 86, 39 78" fill="none" stroke="#3E9B52" stroke-width="4" stroke-linecap="round"/>
+  <path d="M70 104 C 74 96, 68 90, 72 82" fill="none" stroke="#5EC46A" stroke-width="3.4" stroke-linecap="round"/>
+  <!-- goldfish -->
+  <g class="kk-fish">
+    <path d="M68 78 L80 70 L79 86 Z" fill="url(#fish)" stroke="#2a2350" stroke-width="2.4" stroke-linejoin="round"/>
+    <ellipse cx="56" cy="78" rx="13" ry="8.5" fill="url(#fish)" stroke="#2a2350" stroke-width="2.6"/>
+    <path d="M54 70 C 58 66, 62 68, 62 71" fill="#FF9F45" stroke="#2a2350" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M50 73 C 52 77, 52 81, 50 84" fill="none" stroke="#E0603A" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="47.5" cy="76" r="2" fill="#2a2350"/>
+    <circle cx="47" cy="75.3" r=".7" fill="#fff"/>
+  </g>
+  <g class="kk-bubbles" fill="none" stroke="#fff" stroke-width="1.6">
+    <circle cx="42" cy="68" r="2.4"/>
+    <circle cx="40" cy="62" r="1.6"/>
+    <circle cx="44" cy="58" r="1.2"/>
+  </g>
+  <ellipse cx="50" cy="22" rx="21" ry="5" fill="#E8F7FF" stroke="#2a2350" stroke-width="4"/>
+  <path d="M18 48 C 15 60, 17 76, 24 88" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+  <circle cx="78" cy="44" r="3" fill="#fff" opacity=".8"/>
+</svg>

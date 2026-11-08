@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 330">
+  <!-- Ferris wheel stand: two A-frame legs up to the hub, and a ticket booth deck. The wheel turns in front of it. -->
+  <ellipse cx="150" cy="322" rx="140" ry="8" fill="#2a2350" opacity=".14"/>
+  <g stroke="#2a2350" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M150 140 L 70 312 M150 140 L 230 312" fill="none" stroke="#9B5DE5" stroke-width="12"/>
+    <path d="M150 140 L 70 312 M150 140 L 230 312" fill="none" stroke="#B18CF2" stroke-width="5"/>
+    <path d="M100 250 H 200 M 118 210 H 182" fill="none" stroke="#9B5DE5" stroke-width="6"/>
+    <rect x="40" y="300" width="220" height="18" rx="6" fill="#F7D894"/>
+    <circle cx="150" cy="140" r="16" fill="#FFD23F"/>
+  </g>
+</svg>

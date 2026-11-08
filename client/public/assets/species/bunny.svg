@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="fur" cx="40%" cy="30%" r="80%">
+      <stop offset="0" style="stop-color:var(--pet-main, #F6E6C8)"/>
+      <stop offset=".62" style="stop-color:var(--pet-main, #F6E6C8)"/>
+      <stop offset="1" style="stop-color:var(--pet-shade, #DAC197)"/>
+    </radialGradient>
+    <radialGradient id="shine">
+      <stop offset="0" stop-color="#fff" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="100" cy="193" rx="54" ry="6" fill="#2a2350" opacity=".12"/>
+  <!-- fluffy tail -->
+  <g stroke="#2a2350" stroke-width="4" stroke-linejoin="round">
+    <path d="M128 168 C 128 160, 136 156, 142 160 C 150 158, 156 166, 152 172 C 156 180, 146 186, 140 182 C 132 186, 124 178, 128 168 Z" fill="#fff"/>
+  </g>
+  <!-- body -->
+  <g stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="78" cy="188" rx="20" ry="9" fill="url(#fur)"/>
+    <ellipse cx="122" cy="188" rx="20" ry="9" fill="url(#fur)"/>
+    <path d="M68 188 C 60 158, 74 134, 100 134 C 126 134, 140 158, 132 188 Z" fill="url(#fur)"/>
+  </g>
+  <ellipse cx="74" cy="189" rx="7" ry="3.5" fill="#FFB8CC"/>
+  <ellipse cx="126" cy="189" rx="7" ry="3.5" fill="#FFB8CC"/>
+  <ellipse cx="100" cy="166" rx="19" ry="20" fill="#fff" opacity=".6"/>
+  <g stroke="#2a2350" stroke-width="4" stroke-linejoin="round">
+    <path d="M78 142 C 64 146, 56 156, 58 166 C 60 175, 71 175, 74 166 C 76 158, 80 152, 84 150 Z" fill="url(#fur)"/>
+    <path d="M122 142 C 136 146, 144 156, 142 166 C 140 175, 129 175, 126 166 C 124 158, 120 152, 116 150 Z" fill="url(#fur)"/>
+  </g>
+  <!-- long ears -->
+  <g stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round">
+    <path d="M76 68 C 62 42, 60 10, 75 6 C 90 2, 95 34, 93 66 Z" fill="url(#fur)"/>
+    <path d="M107 66 C 107 34, 120 6, 135 9 C 150 12, 139 44, 124 70 Z" fill="url(#fur)"/>
+  </g>
+  <path d="M78 60 C 70 40, 69 17, 76 14 C 84 12, 87 36, 86 60 Z" fill="#FFB8CC"/>
+  <path d="M113 60 C 114 36, 122 17, 131 17 C 140 18, 133 42, 121 62 Z" fill="#FFB8CC"/>
+  <!-- head -->
+  <path d="M100 50 C 132 50, 152 70, 152 96 C 152 104, 156 108, 158 112 C 152 112, 150 114, 148 118 C 140 130, 122 136, 100 136 C 78 136, 60 130, 52 118 C 50 114, 48 112, 42 112 C 44 108, 48 104, 48 96 C 48 70, 68 50, 100 50 Z" fill="url(#fur)" stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round"/>
+  <ellipse cx="82" cy="68" rx="22" ry="12" fill="url(#shine)"/>
+  <!-- face -->
+  <ellipse cx="91.5" cy="112" rx="11" ry="8.5" fill="#fff" opacity=".85"/>
+  <ellipse cx="108.5" cy="112" rx="11" ry="8.5" fill="#fff" opacity=".85"/>
+  <g class="kk-eyes">
+    <ellipse cx="80" cy="94" rx="9.5" ry="11" fill="#5B3A29" stroke="#2a2350" stroke-width="3"/>
+    <circle cx="80" cy="95" r="5.5" fill="#2a2350"/>
+    <circle cx="83.5" cy="90" r="3.6" fill="#fff"/>
+    <circle cx="77.5" cy="99" r="1.6" fill="#fff"/>
+    <ellipse cx="120" cy="94" rx="9.5" ry="11" fill="#5B3A29" stroke="#2a2350" stroke-width="3"/>
+    <circle cx="120" cy="95" r="5.5" fill="#2a2350"/>
+    <circle cx="123.5" cy="90" r="3.6" fill="#fff"/>
+    <circle cx="117.5" cy="99" r="1.6" fill="#fff"/>
+  </g>
+  <g class="kk-eyes-closed" opacity="0" fill="none" stroke="#2a2350" stroke-width="3.4" stroke-linecap="round"><path d="M72 96 q8 6.5 16 0"/><path d="M112 96 q8 6.5 16 0"/></g>
+  <ellipse cx="64" cy="114" rx="8" ry="5" fill="#FF7AA8" opacity=".45"/>
+  <ellipse cx="136" cy="114" rx="8" ry="5" fill="#FF7AA8" opacity=".45"/>
+  <path d="M95.5 104 h9 l-4.5 5 z" fill="#FF8FB0" stroke="#2a2350" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M100 109 v3 M93 112 q3.5 4 7 0.5 q3.5 3.5 7 -0.5" fill="none" stroke="#2a2350" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M96.5 114.5 h7 v5.5 a1.5 1.5 0 0 1 -1.5 1.5 h-4 a1.5 1.5 0 0 1 -1.5 -1.5 z" fill="#fff" stroke="#2a2350" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M100 114.5 v6" stroke="#2a2350" stroke-width="1.4" opacity=".6"/>
+  <path d="M82 112 L58 108 M82 116 L58 118 M118 112 L142 108 M118 116 L142 118" stroke="#2a2350" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 34">
+  <!-- Froggy Boots -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g>
+    <path d="M12 4 H 34 V 16 C 42 16, 47 20, 47 26 H 8 V 18 C 8 14, 10 12, 12 12 Z" fill="#5EE6A8"/>
+    <rect x="6" y="25" width="43" height="7" rx="3" fill="#3DB27F"/>
+    <path d="M12 4 H 34" fill="none" stroke="#3DB27F" stroke-width="4"/>
+    <circle cx="39" cy="15" r="5" fill="#fff" stroke-width="2.5"/><circle cx="40" cy="15" r="2.2" fill="#2a2350" stroke="none"/></g>
+    <g transform="translate(50 0)">
+    <path d="M12 4 H 34 V 16 C 42 16, 47 20, 47 26 H 8 V 18 C 8 14, 10 12, 12 12 Z" fill="#5EE6A8"/>
+    <rect x="6" y="25" width="43" height="7" rx="3" fill="#3DB27F"/>
+    <path d="M12 4 H 34" fill="none" stroke="#3DB27F" stroke-width="4"/>
+    <circle cx="39" cy="15" r="5" fill="#fff" stroke-width="2.5"/><circle cx="40" cy="15" r="2.2" fill="#2a2350" stroke="none"/></g>
+  </g>
+</svg>

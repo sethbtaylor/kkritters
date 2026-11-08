@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 290">
+  <defs>
+    <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C98A5B"/>
+      <stop offset="1" stop-color="#8C5B3A"/>
+    </linearGradient>
+    <linearGradient id="mast" x1="0" x2="1">
+      <stop offset="0" stop-color="#9C6B43"/>
+      <stop offset=".5" stop-color="#D19463"/>
+      <stop offset="1" stop-color="#7A4A2A"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D19463"/>
+      <stop offset="1" stop-color="#8C5B3A"/>
+    </linearGradient>
+    <linearGradient id="sail" x1="0" x2="1">
+      <stop offset="0" stop-color="#FFF8EC"/>
+      <stop offset="1" stop-color="#EEDDBD"/>
+    </linearGradient>
+    <radialGradient id="blanket" cx="45%" cy="25%" r="85%">
+      <stop offset="0" stop-color="#8FB4F0"/>
+      <stop offset="1" stop-color="#3557A0"/>
+    </radialGradient>
+    <clipPath id="sailShape"><path d="M40 54 H160 C 168 80, 168 110, 160 136 H40 C 32 110, 32 80, 40 54 Z"/></clipPath>
+  </defs>
+  <ellipse cx="100" cy="282" rx="96" ry="8" fill="#2a2350" opacity=".13"/>
+  <!-- mast and flag -->
+  <rect x="95" y="14" width="10" height="164" rx="4" fill="url(#mast)" stroke="#2a2350" stroke-width="3"/>
+  <path d="M105 16 C 120 12, 132 22, 148 16 L 146 40 C 132 46, 120 36, 105 40 Z" fill="#E5484D" stroke="#2a2350" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M126 20 l2.2 4.6 5 .7 -3.6 3.5 .9 5 -4.5 -2.4 -4.5 2.4 .9 -5 -3.6 -3.5 5 -.7 z" fill="#FFD23F" stroke="#2a2350" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="100" cy="12" r="6" fill="#FFD23F" stroke="#2a2350" stroke-width="2.5"/>
+  <!-- the sail billows out -->
+  <path d="M40 54 H160 C 168 80, 168 110, 160 136 H40 C 32 110, 32 80, 40 54 Z" fill="url(#sail)"/>
+  <g clip-path="url(#sailShape)">
+    <path d="M30 84 H170 M30 106 H170" stroke="#E5484D" stroke-width="9"/>
+  </g>
+  <path d="M40 54 H160 C 168 80, 168 110, 160 136 H40 C 32 110, 32 80, 40 54 Z" fill="none" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M70 60 C 66 80, 66 110, 70 130 M130 60 C 134 80, 134 110, 130 130" fill="none" stroke="#D9C49A" stroke-width="2" stroke-linecap="round"/>
+  <rect x="34" y="48" width="132" height="9" rx="4.5" fill="url(#beam)" stroke="#2a2350" stroke-width="3"/>
+  <rect x="34" y="133" width="132" height="9" rx="4.5" fill="url(#beam)" stroke="#2a2350" stroke-width="3"/>
+  <!-- mattress and pillows -->
+  <path d="M26 170 H174 L184 218 H16 Z" fill="#FFF8EC" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M38 180 C 34 166, 66 162, 92 168 C 100 172, 98 188, 90 192 C 66 196, 40 194, 38 180 Z" fill="#fff" stroke="#2a2350" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M162 180 C 166 166, 134 162, 108 168 C 100 172, 102 188, 110 192 C 134 196, 160 194, 162 180 Z" fill="#fff" stroke="#2a2350" stroke-width="3" stroke-linejoin="round"/>
+  <!-- striped blanket -->
+  <path d="M19 218 L 25 196 C 27 190, 33 188, 39 190 H 161 C 167 188, 173 190, 175 196 L 181 218 Z" fill="url(#blanket)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M62 192 L58 216 M100 191 V216 M138 192 L142 216" stroke="#fff" stroke-width="3.5" opacity=".75"/>
+  <ellipse cx="54" cy="198" rx="14" ry="3.5" fill="#fff" opacity=".45"/>
+  <!-- the ship's hull is the bed frame -->
+  <path d="M4 218 H196 C 194 248, 178 270, 150 276 H50 C 22 270, 6 248, 4 218 Z" fill="url(#hull)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M10 236 H190 M22 256 H178" stroke="#73452A" stroke-width="2.5" opacity=".8"/>
+  <rect x="2" y="210" width="196" height="12" rx="6" fill="#E8B07A" stroke="#2a2350" stroke-width="3.5"/>
+  <path d="M16 214 H184" stroke="#F6D2A8" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- portholes -->
+  <g stroke="#2a2350" stroke-width="3">
+    <circle cx="56" cy="246" r="10" fill="#FFD23F"/>
+    <circle cx="100" cy="248" r="10" fill="#FFD23F"/>
+    <circle cx="144" cy="246" r="10" fill="#FFD23F"/>
+  </g>
+  <g fill="#C2ECFF" stroke="#2a2350" stroke-width="2">
+    <circle cx="56" cy="246" r="5.5"/>
+    <circle cx="100" cy="248" r="5.5"/>
+    <circle cx="144" cy="246" r="5.5"/>
+  </g>
+  <g fill="#fff"><circle cx="54" cy="244" r="1.6"/><circle cx="98" cy="246" r="1.6"/><circle cx="142" cy="244" r="1.6"/></g>
+</svg>

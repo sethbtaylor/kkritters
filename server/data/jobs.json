@@ -1,0 +1,38 @@
+{
+  "shiftsPerDay": 3,
+  "tooTiredBelow": 20,
+  "jobs": [
+    {
+      "id": "garden_helper",
+      "name": "Garden Helper",
+      "description": "Pull weeds and water the flower beds around town.",
+      "minutes": 10,
+      "pay": 15,
+      "effects": { "hunger": -6, "happiness": -3 }
+    },
+    {
+      "id": "bakery_helper",
+      "name": "Bakery Helper",
+      "description": "Sweep up crumbs and carry trays of warm buns.",
+      "minutes": 30,
+      "pay": 35,
+      "effects": { "hunger": -10, "happiness": -5 }
+    },
+    {
+      "id": "book_sorter",
+      "name": "Library Book Sorter",
+      "description": "Put every book back on the right shelf. Shhh!",
+      "minutes": 60,
+      "pay": 60,
+      "effects": { "hunger": -14, "happiness": -8 }
+    },
+    {
+      "id": "lighthouse_lookout",
+      "name": "Lighthouse Lookout",
+      "description": "Keep watch over the bay and wave at passing boats.",
+      "minutes": 120,
+      "pay": 100,
+      "effects": { "hunger": -20, "happiness": -10 }
+    }
+  ]
+}

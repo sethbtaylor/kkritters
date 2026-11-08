@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140">
+  <defs>
+    <radialGradient id="leaves" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#9BE89A"/><stop offset="1" stop-color="#3E9B52"/></radialGradient>
+    <linearGradient id="trunk" x1="0" x2="1"><stop offset="0" stop-color="#8C5B3A"/><stop offset=".5" stop-color="#B07A4A"/><stop offset="1" stop-color="#6B4226"/></linearGradient>
+    <linearGradient id="bench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2B279"/><stop offset="1" stop-color="#B07A4A"/></linearGradient>
+  </defs>
+  <ellipse cx="80" cy="132" rx="72" ry="7" fill="#2a2350" opacity=".13"/>
+  <path d="M8 132 C 30 124, 130 124, 152 132" fill="#8EDB9A"/>
+  <path d="M52 130 C 56 110, 56 92, 54 74 H 70 C 68 92, 68 110, 74 130 Z" fill="url(#trunk)" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M60 92 C 62 100, 61 110, 63 120" fill="none" stroke="#5E3B22" stroke-width="2"/>
+  <path d="M62 80 C 26 84, 14 54, 30 40 C 24 18, 50 4, 66 14 C 80 0, 108 8, 106 28 C 122 32, 122 60, 104 66 C 102 82, 80 86, 62 80 Z" fill="url(#leaves)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="50" cy="28" rx="12" ry="6" fill="#fff" opacity=".35"/>
+  <g fill="#FF5A6E" stroke="#2a2350" stroke-width="1.6"><circle cx="46" cy="50" r="4"/><circle cx="84" cy="36" r="4"/><circle cx="92" cy="62" r="4"/><circle cx="64" cy="64" r="3.6"/></g>
+  <!-- bench -->
+  <g stroke="#2a2350" stroke-width="3" stroke-linejoin="round">
+    <rect x="94" y="100" width="56" height="8" rx="3" fill="url(#bench)"/>
+    <rect x="94" y="112" width="56" height="7" rx="3" fill="url(#bench)"/>
+    <path d="M100 119 V 132 M144 119 V 132" fill="none"/>
+  </g>
+</svg>

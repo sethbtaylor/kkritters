@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60">
+  <!-- Strawberry Beret -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M8 44 C 4 26, 40 14, 62 18 C 86 22, 98 36, 90 46 C 70 52, 24 52, 8 44 Z" fill="#F15B5B"/>
+    <rect x="18" y="42" width="64" height="11" rx="5.5" fill="#c94444"/>
+    <g fill="#FFD23F" stroke="none"><ellipse cx="28" cy="34" rx="2" ry="3"/><ellipse cx="42" cy="28" rx="2" ry="3"/><ellipse cx="58" cy="30" rx="2" ry="3"/><ellipse cx="74" cy="34" rx="2" ry="3"/><ellipse cx="50" cy="38" rx="2" ry="3"/><ellipse cx="36" cy="40" rx="2" ry="3"/><ellipse cx="66" cy="40" rx="2" ry="3"/></g>
+    <path d="M50 20 C 44 12, 54 8, 58 16 C 62 8, 74 10, 68 20 Z" fill="#5EE6A8"/>
+    <path d="M58 16 C 58 10, 61 6, 65 4" fill="none" stroke="#3E9B52" stroke-width="3.5"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 38">
+  <!-- Paving slabs; repeats along the street. -->
+  <rect width="80" height="38" fill="#f3e6cf"/>
+  <rect width="80" height="5" fill="#fffaf0"/>
+  <path d="M0 1.5h80M0 36.5h80" stroke="#2a2350" stroke-width="3"/>
+  <path d="M20 5v31M60 5v31" stroke="#d9c6a5" stroke-width="2.5"/>
+  <circle cx="40" cy="22" r="1.6" fill="#d9c6a5"/>
+</svg>

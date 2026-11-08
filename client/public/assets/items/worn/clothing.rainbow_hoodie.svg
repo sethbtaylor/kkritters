@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 56">
+  <!-- Rainbow Hoodie: a pink hoodie with rainbow stripes. -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 3 L12 11 L3 27 L17 33 L23 25 V 54 H 77 V 25 L83 33 L97 27 L88 11 L70 3 C 64 10, 36 10, 30 3 Z" fill="#F15BB5"/>
+    <path d="M24 22 H 76 M24 30 H 76 M24 38 H 76 M24 46 H 76" fill="none" stroke-width="7" stroke-linecap="butt" stroke="#FF8C42"/>
+    <path d="M24 30 H 76" fill="none" stroke-width="7" stroke-linecap="butt" stroke="#FFD23F"/>
+    <path d="M24 38 H 76" fill="none" stroke-width="7" stroke-linecap="butt" stroke="#3DDC97"/>
+    <path d="M24 46 H 76" fill="none" stroke-width="7" stroke-linecap="butt" stroke="#5BC8F5"/>
+    <path d="M30 3 L12 11 L3 27 L17 33 L23 25 V 54 H 77 V 25 L83 33 L97 27 L88 11 L70 3 C 64 10, 36 10, 30 3 Z" fill="none"/>
+    <path d="M30 3 C 34 16, 66 16, 70 3" fill="#c94a94"/>
+    <path d="M44 14 v8 M56 14 v8" fill="none" stroke="#fff" stroke-width="2.5"/>
+  </g>
+</svg>

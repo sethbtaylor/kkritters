@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Way-out door on a back wall. -->
+  <g stroke="#2a2350" stroke-width="3" stroke-linejoin="round">
+    <rect x="22" y="30" width="76" height="90" rx="6" fill="#c98a52"/>
+    <rect x="30" y="38" width="60" height="82" rx="4" fill="#ff8c42"/>
+    <rect x="38" y="46" width="44" height="28" rx="4" fill="#c2ecff"/>
+    <rect x="30" y="4" width="60" height="20" rx="6" fill="#3ddc97"/>
+  </g>
+  <circle cx="80" cy="86" r="4" fill="#ffd23f" stroke="#2a2350" stroke-width="2"/>
+  <text x="60" y="18.5" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="12" fill="#2a2350">WAY OUT</text>
+</svg>

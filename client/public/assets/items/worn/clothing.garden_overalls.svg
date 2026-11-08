@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 56">
+  <!-- Garden Overalls: blue overalls with a front pocket over a cream tee. -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 3 L12 11 L3 27 L17 33 L23 25 V 54 H 77 V 25 L83 33 L97 27 L88 11 L70 3 C 64 10, 36 10, 30 3 Z" fill="#FFF3D6"/>
+    <path d="M23 26 H 77 V 54 H 23 Z" fill="#4D8FD6"/>
+    <path d="M30 4 L34 26 M70 4 L66 26" fill="none" stroke="#4D8FD6" stroke-width="7"/>
+    <path d="M30 4 L34 26 M70 4 L66 26" fill="none" stroke-width="1.5" opacity=".5"/>
+    <rect x="38" y="32" width="24" height="14" rx="3" fill="#6BA6E8"/>
+    <circle cx="34" cy="27" r="2.8" fill="#FFD23F" stroke-width="2"/><circle cx="66" cy="27" r="2.8" fill="#FFD23F" stroke-width="2"/>
+  </g>
+</svg>

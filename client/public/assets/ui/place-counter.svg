@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120">
+  <!-- Shop counter with a till and a bell. -->
+  <g stroke="#2a2350" stroke-width="3" stroke-linejoin="round">
+    <rect x="8" y="62" width="164" height="54" rx="6" fill="#ffc49a"/>
+    <rect x="3" y="52" width="174" height="13" rx="5" fill="#ff8c42"/>
+    <rect x="110" y="22" width="52" height="32" rx="6" fill="#9b5de5"/>
+    <rect x="117" y="10" width="38" height="15" rx="3" fill="#c2ecff"/>
+    <path d="M28 52a13 13 0 0 1 26 0z" fill="#ffd23f"/>
+  </g>
+  <path d="M41 35v4" stroke="#2a2350" stroke-width="3" stroke-linecap="round"/>
+  <path d="M22 82h136M22 98h136" stroke="#ff8c42" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#fff" stroke="#2a2350" stroke-width="1.5">
+    <circle cx="122" cy="36" r="3"/><circle cx="132" cy="36" r="3"/><circle cx="142" cy="36" r="3"/><circle cx="152" cy="36" r="3"/>
+    <circle cx="122" cy="45" r="3"/><circle cx="132" cy="45" r="3"/><circle cx="142" cy="45" r="3"/><circle cx="152" cy="45" r="3"/>
+  </g>
+</svg>

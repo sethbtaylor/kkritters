@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+  <defs>
+    <radialGradient id="tire" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#5A547A"/><stop offset="1" stop-color="#2E2948"/></radialGradient>
+    <linearGradient id="chrome" x1="0" x2="1"><stop offset="0" stop-color="#9F9AB8"/><stop offset=".5" stop-color="#F1EEF8"/><stop offset="1" stop-color="#8C88A3"/></linearGradient>
+    <linearGradient id="seat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98A5B"/><stop offset="1" stop-color="#8C5B3A"/></linearGradient>
+  </defs>
+  <ellipse cx="122" cy="152" rx="104" ry="7" fill="#2a2350" opacity=".14"/>
+  <!-- handlebar stem -->
+  <path d="M176 118 L194 40" stroke="#2a2350" stroke-width="11" stroke-linecap="round"/>
+  <path d="M176 118 L194 40" stroke="url(#chrome)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M180 40 H 212" stroke="#2a2350" stroke-width="10" stroke-linecap="round"/>
+  <path d="M180 40 H 212" stroke="#5EC46A" stroke-width="5" stroke-linecap="round"/>
+  <!-- seat cushion -->
+  <path d="M58 96 C 58 84, 70 80, 96 80 C 122 80, 134 84, 134 96 Z" fill="url(#seat)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M70 88 C 86 85, 108 85, 124 88" fill="none" stroke="#E2B279" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- wheels -->
+  <g stroke="#2a2350" stroke-width="4">
+    <circle cx="60" cy="128" r="22" fill="url(#tire)"/>
+    <circle cx="186" cy="128" r="22" fill="url(#tire)"/>
+    <circle cx="60" cy="128" r="9" fill="#A2E8C8"/>
+    <circle cx="186" cy="128" r="9" fill="#A2E8C8"/>
+  </g>
+  <circle cx="57" cy="125" r="3" fill="#fff" opacity=".8"/>
+  <circle cx="183" cy="125" r="3" fill="#fff" opacity=".8"/>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 110">
+  <defs>
+    <linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9ADDF8"/>
+      <stop offset="1" stop-color="#3BA9DB"/>
+    </linearGradient>
+    <radialGradient id="cushion" cx="45%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#C8ECFC"/>
+      <stop offset="1" stop-color="#5BC8F5"/>
+    </radialGradient>
+    <linearGradient id="arm" x1="0" x2="1">
+      <stop offset="0" stop-color="#2E95C7"/>
+      <stop offset=".5" stop-color="#6CCDF5"/>
+      <stop offset="1" stop-color="#2785B5"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="50" cy="103" rx="45" ry="6" fill="#2a2350" opacity=".14"/>
+  <path d="M16 72 V 26 C 16 12, 28 4, 50 4 C 72 4, 84 12, 84 26 V 72 Z" fill="url(#velvet)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <g fill="none" stroke="#2E95C7" stroke-width="1.8" stroke-linecap="round" opacity=".7"><path d="M30 14 C 29 30, 29 46, 30 62 M50 10 V 62 M70 14 C 71 30, 71 46, 70 62"/></g>
+  <g fill="#2785B5"><circle cx="40" cy="26" r="2.4"/><circle cx="60" cy="26" r="2.4"/><circle cx="40" cy="46" r="2.4"/><circle cx="60" cy="46" r="2.4"/></g>
+  <ellipse cx="34" cy="13" rx="12" ry="3.5" fill="#fff" opacity=".45"/>
+  <path d="M20 62 H80 L84 81 H16 Z" fill="url(#cushion)" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="16" y="78" width="68" height="14" rx="5" fill="#4BB8E8" stroke="#2a2350" stroke-width="3"/>
+  <ellipse cx="44" cy="68" rx="14" ry="3" fill="#fff" opacity=".5"/>
+  <g stroke="#2a2350" stroke-width="4" stroke-linejoin="round">
+    <path d="M4 54 C 4 44, 12 40, 20 42 C 28 44, 30 52, 28 60 V 96 H 8 C 5 96, 4 94, 4 91 Z" fill="url(#arm)"/>
+    <path d="M96 54 C 96 44, 88 40, 80 42 C 72 44, 70 52, 72 60 V 96 H 92 C 95 96, 96 94, 96 91 Z" fill="url(#arm)"/>
+    <ellipse cx="16" cy="52" rx="10" ry="8.5" fill="#8ED8F7"/>
+    <ellipse cx="84" cy="52" rx="10" ry="8.5" fill="#8ED8F7"/>
+  </g>
+  <path d="M16 52 m-4 0 a4 3.5 0 1 1 4 3.5 M84 52 m4 0 a4 3.5 0 1 0 -4 3.5" fill="none" stroke="#2785B5" stroke-width="2" stroke-linecap="round"/>
+  <g fill="#B07A4A" stroke="#2a2350" stroke-width="2.6" stroke-linejoin="round">
+    <path d="M10 94 h10 l-2 10 h-6 z"/>
+    <path d="M80 94 h10 l-2 10 h-6 z"/>
+  </g>
+</svg>

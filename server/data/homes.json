@@ -1,0 +1,62 @@
+[
+  {
+    "id": "apartment",
+    "name": "Maple Court Apartment",
+    "description": "A snug little unit in the apartment building. Everyone starts here!",
+    "price": 0,
+    "art": "town-apartment",
+    "streetWidth": 300,
+    "rooms": [
+      { "roomTypeId": "living_room", "x": 0, "y": 0, "w": 4, "h": 3 },
+      { "roomTypeId": "bedroom", "x": 4, "y": 0, "w": 3, "h": 3 }
+    ]
+  },
+  {
+    "id": "cottage",
+    "name": "Sunny Cottage",
+    "description": "A cheerful little home with flower-box windows, a kitchen and its own garden.",
+    "price": 1500,
+    "art": "town-house",
+    "streetWidth": 300,
+    "rooms": [
+      { "roomTypeId": "living_room", "x": 0, "y": 0, "w": 4, "h": 3 },
+      { "roomTypeId": "bedroom", "x": 4, "y": 0, "w": 3, "h": 3 },
+      { "roomTypeId": "kitchen", "x": 0, "y": 3, "w": 3, "h": 2 },
+      { "roomTypeId": "garden", "x": 3, "y": 3, "w": 4, "h": 2 },
+      { "roomTypeId": "garage", "x": 7, "y": 0, "w": 3, "h": 3 }
+    ]
+  },
+  {
+    "id": "mushroom",
+    "name": "Mushroom House",
+    "description": "A cozy cap-roof home tucked into the woods, with a playroom for zoomies.",
+    "price": 2500,
+    "art": "town-house-mushroom",
+    "streetWidth": 375,
+    "rooms": [
+      { "roomTypeId": "living_room", "x": 0, "y": 0, "w": 4, "h": 3 },
+      { "roomTypeId": "bedroom", "x": 4, "y": 0, "w": 3, "h": 3 },
+      { "roomTypeId": "kitchen", "x": 0, "y": 3, "w": 3, "h": 2 },
+      { "roomTypeId": "playroom", "x": 3, "y": 3, "w": 4, "h": 2 },
+      { "roomTypeId": "garden", "x": 0, "y": 5, "w": 7, "h": 2 },
+      { "roomTypeId": "garage", "x": 7, "y": 0, "w": 3, "h": 5 }
+    ]
+  },
+  {
+    "id": "seaside",
+    "name": "Seaside Home",
+    "description": "A breezy blue home with every room there is, sunroom included.",
+    "price": 4000,
+    "art": "town-house-seaside",
+    "streetWidth": 450,
+    "rooms": [
+      { "roomTypeId": "living_room", "x": 0, "y": 0, "w": 4, "h": 3 },
+      { "roomTypeId": "bedroom", "x": 0, "y": 3, "w": 3, "h": 3 },
+      { "roomTypeId": "kitchen", "x": 4, "y": 0, "w": 3, "h": 3 },
+      { "roomTypeId": "playroom", "x": 3, "y": 3, "w": 4, "h": 3 },
+      { "roomTypeId": "sunroom", "x": 7, "y": 0, "w": 3, "h": 3 },
+      { "roomTypeId": "garden", "x": 7, "y": 3, "w": 3, "h": 3 },
+      { "roomTypeId": "garage", "x": 0, "y": 6, "w": 10, "h": 2 }
+    ]
+  }
+]

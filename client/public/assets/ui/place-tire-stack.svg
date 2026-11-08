@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 120">
+  <!-- A stack of spare tires. -->
+  <g stroke="#2a2350" stroke-width="3" fill="#5a547a">
+    <rect x="4" y="88" width="52" height="28" rx="12"/>
+    <rect x="6" y="62" width="48" height="28" rx="12"/>
+    <rect x="4" y="36" width="52" height="28" rx="12"/>
+  </g>
+  <path d="M14 102h32M16 76h28M14 50h32" stroke="#8a84a8" stroke-width="4" stroke-linecap="round"/>
+</svg>

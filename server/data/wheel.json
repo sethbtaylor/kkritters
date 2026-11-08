@@ -1,0 +1,13 @@
+{
+  "cooldownHours": 24,
+  "prizes": [
+    { "id": "plinks-10", "kind": "coins", "amount": 10, "weight": 26 },
+    { "id": "moonberries", "kind": "item", "itemId": "food.moonberry", "quantity": 2, "weight": 14 },
+    { "id": "plinks-25", "kind": "coins", "amount": 25, "weight": 20 },
+    { "id": "yarn-comet", "kind": "item", "itemId": "toy.yarn_comet", "quantity": 1, "weight": 10 },
+    { "id": "plinks-50", "kind": "coins", "amount": 50, "weight": 14 },
+    { "id": "carrot-puffs", "kind": "item", "itemId": "food.carrot_puff", "quantity": 3, "weight": 10 },
+    { "id": "plinks-100", "kind": "coins", "amount": 100, "weight": 5 },
+    { "id": "daisy-crown", "kind": "item", "itemId": "clothing.daisy_crown", "quantity": 1, "weight": 1 }
+  ]
+}

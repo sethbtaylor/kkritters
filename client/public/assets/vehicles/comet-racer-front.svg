@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC08F"/><stop offset=".5" stop-color="#FF8C42"/><stop offset="1" stop-color="#E0561A"/></linearGradient>
+    <radialGradient id="lamp" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFE27A"/></radialGradient>
+  </defs>
+  <!-- windscreen -->
+  <path d="M148 104 C 152 88, 160 80, 172 80 L 176 102 Z" fill="#CFEFFF" opacity=".55" stroke="#2a2350" stroke-width="3" stroke-linejoin="round"/>
+  <!-- body -->
+  <path d="M14 112 C 14 100, 22 94, 36 94 H 70 C 80 94, 84 100, 92 102 H 150 C 160 100, 170 96, 182 98 C 204 100, 224 108, 232 116 C 234 122, 230 126, 222 126 L 206 128 C 204 116, 196 106, 184 106 C 172 106, 164 116, 162 130 H 84 C 84 116, 74 106, 62 106 C 50 106, 42 116, 40 128 H 22 C 16 128, 14 122, 14 112 Z" fill="url(#body)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M24 102 C 40 100, 70 100, 90 106 H 150 C 170 102, 196 104, 218 112" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+  <!-- comet decal -->
+  <g stroke="#FFE27A" stroke-width="3" stroke-linecap="round"><path d="M104 112 H 124 M108 118 H 126 M112 124 H 128"/></g>
+  <circle cx="134" cy="118" r="7" fill="#FFE27A" stroke="#2a2350" stroke-width="2.4"/>
+  <circle cx="222" cy="116" r="5" fill="url(#lamp)" stroke="#2a2350" stroke-width="3"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8ECFC"/><stop offset=".55" stop-color="#8ED4F5"/><stop offset="1" stop-color="#3BA9DB"/></linearGradient>
+    <radialGradient id="lamp" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFE27A"/></radialGradient>
+  </defs>
+  <path d="M20 112 C 18 96, 30 90, 44 90 H 196 C 212 90, 222 98, 222 112 V 122 C 222 128, 218 132, 212 132 H 204 C 204 118, 194 108, 182 108 C 170 108, 160 118, 160 132 H 80 C 80 118, 70 108, 58 108 C 46 108, 36 118, 36 132 H 28 C 22 132, 20 128, 20 122 Z" fill="url(#body)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M40 98 H 200" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+  <path d="M100 104 C 100 98, 108 97, 110 100 C 112 95, 122 95, 122 101 C 126 100, 128 104, 126 106 H 100 Z" fill="#fff" stroke="#2a2350" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="212" cy="104" r="7" fill="url(#lamp)" stroke="#2a2350" stroke-width="3"/>
+  <rect x="16" y="110" width="10" height="10" rx="3" fill="#FF8C42" stroke="#2a2350" stroke-width="2.4"/>
+  <path d="M28 128 H 36 M204 128 H 214" stroke="#2a2350" stroke-width="4" stroke-linecap="round"/>
+</svg>

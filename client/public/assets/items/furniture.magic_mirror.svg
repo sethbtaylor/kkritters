@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 200">
+  <defs>
+    <linearGradient id="gold" x1="0" x2="1">
+      <stop offset="0" stop-color="#D9A93F"/>
+      <stop offset=".5" stop-color="#FBE29A"/>
+      <stop offset="1" stop-color="#C48A2A"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EEF9FF"/>
+      <stop offset=".55" stop-color="#B9E3FA"/>
+      <stop offset="1" stop-color="#DCCBFF"/>
+    </linearGradient>
+  </defs>
+  <!-- crown -->
+  <path d="M32 38 L29 16 L40 26 L50 9 L60 26 L71 16 L68 38 Z" fill="url(#gold)" stroke="#2a2350" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="50" cy="25" r="3.4" fill="#F15BB5" stroke="#2a2350" stroke-width="1.8"/>
+  <circle cx="29" cy="15" r="2.4" fill="#FFF1B8" stroke="#2a2350" stroke-width="1.5"/>
+  <circle cx="71" cy="15" r="2.4" fill="#FFF1B8" stroke="#2a2350" stroke-width="1.5"/>
+  <!-- golden frame -->
+  <ellipse cx="50" cy="110" rx="42" ry="74" fill="url(#gold)" stroke="#2a2350" stroke-width="4"/>
+  <ellipse cx="50" cy="110" rx="36.5" ry="68.5" fill="none" stroke="#FFF1B8" stroke-width="2.2" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <ellipse cx="50" cy="110" rx="31" ry="62" fill="url(#glass)" stroke="#2a2350" stroke-width="3"/>
+  <!-- shine and sparkles -->
+  <path d="M30 84 L52 58 M29 104 L60 68" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+  <path d="M64 128 l2 4.4 4.4 2 -4.4 2 -2 4.4 -2 -4.4 -4.4 -2 4.4 -2 z" fill="#fff"/>
+  <path d="M40 150 l1.4 3 3 1.4 -3 1.4 -1.4 3 -1.4 -3 -3 -1.4 3 -1.4 z" fill="#fff" opacity=".9"/>
+  <!-- gems on the frame -->
+  <circle cx="50" cy="184" r="5.5" fill="#F15BB5" stroke="#2a2350" stroke-width="2.5"/>
+  <circle cx="9" cy="110" r="4" fill="#5BC8F5" stroke="#2a2350" stroke-width="2.2"/>
+  <circle cx="91" cy="110" r="4" fill="#5BC8F5" stroke="#2a2350" stroke-width="2.2"/>
+</svg>

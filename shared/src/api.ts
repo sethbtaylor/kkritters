@@ -1,0 +1,665 @@
+// Request schemas (validated on the server, reused for client-side form hints)
+// and the response shapes both sides agree on.
+import { z } from 'zod';
+import type { SoccerClientEvents, SoccerServerEvents } from './soccer.ts';
+import {
+  CLOTHING_SLOTS,
+  type ClothingSlot,
+  type Color,
+  type GameConfig,
+  type HealthConfig,
+  type Home,
+  type Item,
+  type JobsConfig,
+  type Minigame,
+  type RoomType,
+  type Species,
+  type ThemePack,
+  type Vehicle,
+  type WheelPrize,
+} from './config-schema.ts';
+import type { Mood, PetStats } from './stats.ts';
+
+export const usernameSchema = z
+  .string()
+  .trim()
+  .min(3, 'Usernames need at least 3 characters')
+  .max(20, 'Usernames can be at most 20 characters')
+  .regex(/^[A-Za-z0-9_]+$/, 'Use letters, numbers and _ only');
+
+export const passwordSchema = z
+  .string()
+  .min(8, 'Passwords need at least 8 characters')
+  .max(72, 'Passwords can be at most 72 characters');
+
+export const registerSchema = z.object({
+  username: usernameSchema,
+  password: passwordSchema,
+  inviteCode: z.string().trim().min(1, 'An invite code is required').max(40),
+});
+
+export const loginSchema = z.object({
+  username: z.string().trim().min(1).max(40),
+  password: z.string().min(1).max(200),
+});
+
+export const petNameSchema = z
+  .string()
+  .trim()
+  .min(1, 'Give your pet a name')
+  .max(20, 'Names can be at most 20 characters')
+  .regex(/^[\p{L}\p{N} '-]+$/u, "Letters, numbers, spaces, ' and - only");
+
+export const adoptSchema = z.object({
+  name: petNameSchema,
+  speciesId: z.string().min(1).max(60),
+  colorId: z.string().min(1).max(60),
+});
+
+export const petActionSchema = z.object({ itemId: z.string().min(1).max(80) });
+
+export const buySchema = z.object({
+  itemId: z.string().min(1).max(80),
+  quantity: z.number().int().min(1).max(999),
+});
+
+export const wearSchema = z.object({ itemId: z.string().min(1).max(80) });
+export const petActivitySchema = z.object({ itemId: z.string().min(1).max(80) });
+export const takeOffSchema = z.object({ slot: z.enum(CLOTHING_SLOTS) });
+
+export const plantCropSchema = z.object({ x: z.number().int().min(0).max(64), y: z.number().int().min(0).max(64), seedId: z.string().min(1).max(80) });
+export const gardenSpotSchema = z.object({ x: z.number().int().min(0).max(64), y: z.number().int().min(0).max(64) });
+export const moveHomeSchema = z.object({ homeId: z.string().min(1).max(60) });
+export const startJobSchema = z.object({ jobId: z.string().min(1).max(60) });
+
+export const MAX_PLACEMENTS_PER_ROOM = 80;
+
+export const saveRoomSchema = z.object({
+  wallpaperId: z.string().min(1).max(80).nullable(),
+  floorId: z.string().min(1).max(80).nullable(),
+  placements: z
+    .array(
+      z.object({
+        itemId: z.string().min(1).max(80),
+        x: z.number().int().min(0).max(64),
+        y: z.number().int().min(0).max(64),
+        rotation: z.number().int(),
+      }),
+    )
+    .max(MAX_PLACEMENTS_PER_ROOM, `A room can hold at most ${MAX_PLACEMENTS_PER_ROOM} things.`),
+});
+
+export const finishGameSchema = z.object({
+  sessionId: z.string().min(1).max(60),
+  /** Points, or for soccer the goals you scored. */
+  score: z.number().int().min(0).max(10_000_000).optional(),
+  /** Soccer only: goals the computer scored. */
+  conceded: z.number().int().min(0).max(1000).optional(),
+});
+
+export const triviaAnswerSchema = z.object({
+  sessionId: z.string().min(1).max(60),
+  index: z.number().int().min(0).max(50),
+  /** -1 = ran out of time. */
+  choice: z.number().int().min(-1).max(10),
+});
+
+export type RegisterRequest = z.infer<typeof registerSchema>;
+export type LoginRequest = z.infer<typeof loginSchema>;
+export type AdoptRequest = z.infer<typeof adoptSchema>;
+export type PetActionRequest = z.infer<typeof petActionSchema>;
+export type BuyRequest = z.infer<typeof buySchema>;
+export type SaveRoomRequest = z.infer<typeof saveRoomSchema>;
+export type FinishGameRequest = z.infer<typeof finishGameSchema>;
+export type TriviaAnswerRequest = z.infer<typeof triviaAnswerSchema>;
+
+export interface UserDTO {
+  id: string;
+  username: string;
+  displayName: string;
+  coins: number;
+  isAdmin: boolean;
+}
+
+export interface PetDTO {
+  id: string;
+  name: string;
+  speciesId: string;
+  colorId: string;
+  /** Stats computed by the server at `asOf`. */
+  stats: PetStats;
+  mood: Mood;
+  /** Needs the doctor. Health drops faster until then. */
+  sick: boolean;
+  asOf: string;
+  playReadyAt: string | null;
+  restReadyAt: string | null;
+  /** Clothing item id worn in each slot. */
+  outfit: Partial<Record<ClothingSlot, string>>;
+  /** House activities still cooling down: furniture item id (or "cuddle") -> ready time. */
+  activityReadyAt: Record<string, string>;
+  /** The shift this pet is working (jobs.json), or null when it's home. */
+  job: PetJobDTO | null;
+  createdAt: string;
+}
+
+export interface PetJobDTO {
+  jobId: string;
+  startedAt: string;
+  endsAt: string;
+  pay: number;
+}
+
+/** The Job Office: how many shifts are left today (all pets together). */
+export interface JobsDTO {
+  shiftsUsed: number;
+  shiftsPerDay: number;
+}
+
+export interface CollectPayResponse {
+  pet: PetDTO;
+  earned: number;
+  coins: number;
+  jobs: JobsDTO;
+}
+
+export interface InventoryEntryDTO {
+  itemId: string;
+  /** Total owned. */
+  quantity: number;
+  /** How many are placed in rooms, applied as wallpaper/floor, or worn. */
+  inUse: number;
+}
+
+export interface CatalogDTO {
+  game: GameConfig;
+  species: Species[];
+  colors: Color[];
+  items: Item[];
+  rooms: RoomType[];
+  minigames: Minigame[];
+  vehicles: Vehicle[];
+  health: HealthConfig;
+  themes: ThemePack[];
+  homes: Home[];
+  jobs: JobsConfig;
+}
+
+export interface TreatResponse {
+  pet: PetDTO;
+  /** What the visit cost (0 when it was free). */
+  charged: number;
+  coins: number;
+}
+
+export interface PlacementDTO {
+  itemId: string;
+  x: number;
+  y: number;
+  rotation: number;
+}
+
+export interface RoomDTO {
+  id: string;
+  roomTypeId: string;
+  wallpaperId: string | null;
+  floorId: string | null;
+  placements: PlacementDTO[];
+  crops: GardenCropDTO[];
+}
+
+export interface GardenCropDTO { x: number; y: number; seedId: string; plantedAt: string; }
+
+export interface HouseDTO {
+  /** The home the player lives in (homes.json id). */
+  homeId: string;
+  /** Homes they can move into for free: the free ones plus the ones they bought. */
+  ownedHomes: string[];
+  /** The rooms of the current home, in homes.json order. */
+  rooms: RoomDTO[];
+}
+
+/** Everyone starts here (the User.homeId default); homes.json must keep it free. */
+export const STARTER_HOME = 'apartment';
+
+/** The room type (rooms.json) where you pick your ride. Homes without one use the parking spot on the street. */
+export const GARAGE_ROOM = 'garage';
+
+/** After buying a home or moving. Moving packs every room's furniture back into the bag. */
+export interface MoveHomeResponse {
+  homeId: string;
+  ownedHomes: string[];
+  coins: number;
+}
+
+export const sendMailSchema = z.object({
+  to: usernameSchema,
+  subject: z.string().trim().min(1, 'Add a subject').max(60, 'Subjects can be at most 60 characters'),
+  body: z.string().trim().min(1, 'Write a message').max(1000, 'Notes can be at most 1000 characters'),
+});
+export type SendMailRequest = z.infer<typeof sendMailSchema>;
+
+export interface MailDTO {
+  id: string;
+  direction: 'inbox' | 'sent';
+  from: string;
+  to: string;
+  subject: string;
+  body: string;
+  read: boolean;
+  createdAt: string;
+}
+
+export interface MailboxDTO {
+  messages: MailDTO[];
+  unread: number;
+}
+
+export const chooseVehicleSchema = z.object({ vehicleId: z.string().min(1).max(60).nullable() });
+
+export interface GarageDTO {
+  /** Vehicle ids the player owns. */
+  vehicles: string[];
+  activeVehicle: string | null;
+  coins: number;
+}
+
+export type WheelPrizeDTO = WheelPrize & {
+  /** Chance of landing on this slice, in percent. */
+  chance: number;
+};
+
+export interface WheelDTO {
+  /** In wheel order, clockwise from the top. */
+  prizes: WheelPrizeDTO[];
+  cooldownHours: number;
+  /** When the next spin is allowed; null = right now. */
+  nextSpinAt: string | null;
+  /** Server time when this was sent, for countdowns. */
+  asOf: string;
+  /** What the last spin won, if that prize is still on the wheel. */
+  lastPrizeId: string | null;
+}
+
+export interface SpinResponse extends WheelDTO {
+  /** The prize the server picked. The wheel animates to land on it. */
+  prizeId: string;
+  /** New balance. */
+  coins: number;
+}
+
+/** You and another player: 'sent' = you asked them, 'received' = they asked you. */
+export type FriendStatus = 'none' | 'sent' | 'received' | 'friends';
+
+export interface ParkPlayerDTO {
+  id: string;
+  displayName: string;
+  petCount: number;
+  vehicleId: string | null;
+  /** First pet, shown riding in the vehicle. */
+  pet: Pick<PetDTO, 'speciesId' | 'colorId' | 'outfit'> | null;
+  friend: FriendStatus;
+}
+
+/** One house on the neighborhood streets. Lots go in sign-up order, so everyone sees the same street. */
+export interface NeighborHomeDTO {
+  userId: string;
+  displayName: string;
+  /** data/homes.json id: which house picture stands on the lot. */
+  homeId: string;
+}
+
+export interface FriendsDTO {
+  friends: ParkPlayerDTO[];
+  /** Requests waiting for your answer. */
+  incoming: ParkPlayerDTO[];
+  /** Requests you sent that haven't been answered yet. */
+  outgoing: ParkPlayerDTO[];
+}
+
+export interface FriendActionResponse {
+  friend: FriendStatus;
+}
+
+export const sendGiftSchema = z
+  .object({
+    /** The friend's user id. */
+    to: z.string().min(1).max(60),
+    coins: z.number().int().min(0).default(0),
+    itemId: z.string().min(1).max(60).nullable().default(null),
+    quantity: z.number().int().min(0).default(0),
+    note: z.string().trim().max(200, 'Gift notes can be at most 200 characters').default(''),
+  })
+  .refine((g) => g.coins > 0 || (g.itemId !== null && g.quantity > 0), { message: 'Put some coins or an item in the gift' })
+  .refine((g) => (g.itemId === null) === (g.quantity === 0), { message: 'Pick how many of the item to give' });
+export type SendGiftRequest = z.input<typeof sendGiftSchema>;
+export type SendGiftInput = z.output<typeof sendGiftSchema>;
+
+export interface GiftDTO {
+  id: string;
+  direction: 'received' | 'sent';
+  /** The other player's display name. */
+  from: string;
+  to: string;
+  /** What's inside. Hidden (0 / null) on a received gift until it's opened. */
+  coins: number;
+  itemId: string | null;
+  quantity: number;
+  note: string;
+  opened: boolean;
+  createdAt: string;
+}
+
+export interface GiftsDTO {
+  gifts: GiftDTO[];
+  /** Received gifts still wrapped. */
+  unopened: number;
+  /** Gifts you can still send today. */
+  sendsLeftToday: number;
+  maxCoins: number;
+  maxQuantity: number;
+}
+
+/** After sending or opening a gift. */
+export interface GiftResponse {
+  gift: GiftDTO;
+  /** New balance. */
+  coins: number;
+}
+
+export const startTradeSchema = z.object({
+  /** The friend's user id. */
+  with: z.string().min(1).max(60),
+});
+export type StartTradeInput = z.infer<typeof startTradeSchema>;
+
+export const tradeOfferSchema = z.object({
+  coins: z.number().int().min(0).default(0),
+  items: z
+    .array(z.object({ itemId: z.string().min(1).max(60), quantity: z.number().int().min(1) }))
+    .max(50)
+    .default([])
+    .refine((items) => new Set(items.map((i) => i.itemId)).size === items.length, { message: 'List each item once' }),
+});
+export type TradeOfferRequest = z.input<typeof tradeOfferSchema>;
+export type TradeOfferInput = z.output<typeof tradeOfferSchema>;
+
+export const confirmTradeSchema = z.object({
+  /** The trade version you looked at. If either offer changed since, the confirm is refused. */
+  version: z.number().int().min(0),
+});
+export type ConfirmTradeInput = z.infer<typeof confirmTradeSchema>;
+
+export interface TradeSideDTO {
+  userId: string;
+  displayName: string;
+  coins: number;
+  items: { itemId: string; quantity: number }[];
+  confirmed: boolean;
+}
+
+export interface TradeDTO {
+  id: string;
+  status: 'open' | 'done' | 'cancelled';
+  /** Goes up every time either offer changes. Send it back when you confirm. */
+  version: number;
+  me: TradeSideDTO;
+  them: TradeSideDTO;
+  /** Open, you haven't confirmed, and they changed something or confirmed. */
+  waitingOnYou: boolean;
+  createdAt: string;
+  updatedAt: string;
+  closedAt: string | null;
+}
+
+export interface TradesDTO {
+  open: TradeDTO[];
+  /** Recently finished or cancelled trades. */
+  recent: TradeDTO[];
+  /** Open trades waiting on you (nav badge). */
+  waitingOnYou: number;
+  maxCoins: number;
+  maxItemKinds: number;
+  maxQuantity: number;
+}
+
+export interface TradeResponse {
+  trade: TradeDTO;
+  /** Your balance afterwards. */
+  coins: number;
+}
+
+export interface VisitHomeDTO extends HouseDTO {
+  player: ParkPlayerDTO;
+  pets: PetDTO[];
+}
+
+export interface GameProgressDTO {
+  id: string;
+  earnedToday: number;
+  dailyCap: number;
+}
+
+export interface GamesDTO {
+  games: GameProgressDTO[];
+}
+
+export interface TriviaQuestionDTO {
+  question: string;
+  choices: string[];
+}
+
+export interface StartGameResponse {
+  sessionId: string;
+  seed: number;
+  /** Trivia only. Answers are never sent ahead of time. */
+  questions?: TriviaQuestionDTO[];
+}
+
+export interface TriviaAnswerResponse {
+  correct: boolean;
+  correctChoice: number;
+  fact: string;
+}
+
+export interface FinishGameResponse {
+  /** Plinks added by this round (after the daily cap). */
+  earned: number;
+  /** New balance. */
+  coins: number;
+  earnedToday: number;
+  dailyCap: number;
+  /** True when the daily cap cut the reward short. */
+  capped: boolean;
+  score: number;
+}
+
+export interface BuyResponse {
+  coins: number;
+  itemId: string;
+  /** Total owned after the purchase. */
+  quantity: number;
+}
+
+export interface BuyPackResponse {
+  coins: number;
+  packId: string;
+  /** What the set cost. */
+  paid: number;
+  /** The pieces that were added, with the total owned of each after the purchase. */
+  items: { itemId: string; quantity: number }[];
+}
+
+export interface ApiErrorBody {
+  error: { code: string; message: string; details?: unknown };
+}
+
+// ---- Lobby chat (Socket.io) ----
+
+export interface ChatMessageDTO {
+  id: string;
+  userId: string;
+  displayName: string;
+  text: string;
+  /** ISO time the server got it. */
+  sentAt: string;
+}
+
+export interface ChatPersonDTO {
+  id: string;
+  displayName: string;
+}
+
+/** What the server tells you when you join: recent messages and who is here. */
+export interface ChatWelcomeDTO {
+  messages: ChatMessageDTO[];
+  online: ChatPersonDTO[];
+  maxLength: number;
+}
+
+export type ChatSendResult = { ok: true } | { ok: false; message: string };
+
+/** The town street, or a place's id (park, arcade, treats...). Players only see others in the same area. */
+export const STREET_AREA = 'street';
+
+/**
+ * Where your pet is, in cells: of the room inside a place, or of the town map (client
+ * town/map.ts) on the street, where `alt` is how high a flying ride is.
+ */
+export interface TownSpot {
+  x: number;
+  y: number;
+  facing: 1 | -1;
+  moving: boolean;
+  /** On the street: the ride you're driving, if any. */
+  rideId?: string | null;
+  alt?: number;
+  /** On the street: which Ferris wheel seat you're riding in, if any. */
+  seat?: number | null;
+}
+
+/** Someone walking (or driving) around town right now. Pet and ride come from the server, not the walker. */
+export interface TownWalkerDTO extends TownSpot {
+  userId: string;
+  displayName: string;
+  area: string;
+  pet: { speciesId: string; colorId: string; outfit: Partial<Record<ClothingSlot, string>> };
+  rideId: string | null;
+}
+
+export interface ChatServerEvents extends SoccerServerEvents {
+  'chat:welcome': (welcome: ChatWelcomeDTO) => void;
+  'chat:message': (message: ChatMessageDTO) => void;
+  'chat:online': (online: ChatPersonDTO[]) => void;
+  /** Everyone already in the area you just walked into. */
+  'town:walkers': (area: string, walkers: TownWalkerDTO[]) => void;
+  'town:walker': (walker: TownWalkerDTO) => void;
+  'town:gone': (userId: string) => void;
+}
+
+export interface ChatClientEvents extends SoccerClientEvents {
+  'chat:send': (text: unknown, reply: (result: ChatSendResult) => void) => void;
+  /** Your pet moved: { area, petId, x, y, facing, moving, rideId?, alt? }. */
+  'town:move': (move: unknown) => void;
+  /** You left town (went home, to a game...). */
+  'town:leave': () => void;
+}
+
+// ---- Park easel: group painting (Socket.io namespace /paint) ----
+
+/** One brush stroke: palette index, brush size index, and points as flat [x0, y0, x1, y1, ...]. */
+export interface PaintStroke {
+  c: number;
+  s: number;
+  p: number[];
+}
+
+export type PaintPhase = 'lobby' | 'painting' | 'voting' | 'results';
+
+export interface PaintPlayerDTO {
+  id: string;
+  displayName: string;
+  host: boolean;
+  /** Painting: pressed "I'm done". Voting: has voted. */
+  ready: boolean;
+}
+
+/** A painting in the voting gallery. Who painted it stays secret until the results. */
+export interface PaintEntryDTO {
+  id: string;
+  mine: boolean;
+  /** Results only. */
+  artist?: string;
+  votes?: number;
+  winner?: boolean;
+}
+
+export interface PaintRewardDTO {
+  earned: number;
+  /** Hit the daily cap, so you got less than the round was worth. */
+  capped: boolean;
+  coins: number;
+}
+
+export interface PaintStateDTO {
+  phase: PaintPhase;
+  roundId: string | null;
+  players: PaintPlayerDTO[];
+  /** You are in this round (or waiting in the lobby). */
+  joined: boolean;
+  prompt: string | null;
+  /** ISO time the current phase ends (painting, voting, results). */
+  endsAt: string | null;
+  /** The server's clock, so a timer on a computer with the wrong time still counts right. */
+  serverNow: string;
+  entries: PaintEntryDTO[];
+  myVote: string | null;
+  /** Painting only: your strokes so far, so a reload doesn't lose them. */
+  myStrokes?: PaintStroke[];
+  myReward: PaintRewardDTO | null;
+  /** Results: why nobody won, if so. */
+  note?: string;
+}
+
+/** Everything the easel game needs to know about the rules (from painting.json). */
+export interface PaintRulesDTO {
+  minPlayers: number;
+  maxPlayers: number;
+  paintSeconds: number;
+  voteSeconds: number;
+  canvasWidth: number;
+  canvasHeight: number;
+  palette: string[];
+  brushSizes: number[];
+  maxStrokes: number;
+  maxPointsPerStroke: number;
+  coinsForPainting: number;
+  winnerBonus: number;
+  dailyCap: number;
+  minStrokesForReward: number;
+}
+
+/** The paintings of this round, sent once when voting starts (and to anyone who joins later). */
+export interface PaintGalleryDTO {
+  roundId: string;
+  paintings: { id: string; strokes: PaintStroke[] }[];
+}
+
+export type PaintResult = { ok: true } | { ok: false; message: string };
+
+export interface PaintServerEvents {
+  'paint:rules': (rules: PaintRulesDTO) => void;
+  'paint:state': (state: PaintStateDTO) => void;
+  'paint:gallery': (gallery: PaintGalleryDTO) => void;
+}
+
+export interface PaintClientEvents {
+  'paint:join': (reply: (result: PaintResult) => void) => void;
+  'paint:leave': (reply: (result: PaintResult) => void) => void;
+  'paint:start': (reply: (result: PaintResult) => void) => void;
+  'paint:stroke': (stroke: unknown, reply: (result: PaintResult) => void) => void;
+  'paint:undo': (reply: (result: PaintResult) => void) => void;
+  'paint:clear': (reply: (result: PaintResult) => void) => void;
+  'paint:done': (reply: (result: PaintResult) => void) => void;
+  'paint:vote': (entryId: unknown, reply: (result: PaintResult) => void) => void;
+}

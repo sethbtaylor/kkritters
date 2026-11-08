@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E2B279"/>
+      <stop offset="1" stop-color="#A0714F"/>
+    </linearGradient>
+    <linearGradient id="potA" x1="0" x2="1"><stop offset="0" stop-color="#EDEAF6"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D3CEE6"/></linearGradient>
+    <linearGradient id="potB" x1="0" x2="1"><stop offset="0" stop-color="#D9683F"/><stop offset=".5" stop-color="#F49A70"/><stop offset="1" stop-color="#C2553A"/></linearGradient>
+    <linearGradient id="potC" x1="0" x2="1"><stop offset="0" stop-color="#3BA9DB"/><stop offset=".5" stop-color="#8ED8F7"/><stop offset="1" stop-color="#2785B5"/></linearGradient>
+  </defs>
+  <!-- brackets -->
+  <g fill="#8C5B3A" stroke="#2a2350" stroke-width="3" stroke-linejoin="round">
+    <path d="M30 68 H44 L30 90 Z"/>
+    <path d="M170 68 H156 L170 90 Z"/>
+  </g>
+  <!-- trailing vines (sway) -->
+  <g class="kk-dangle">
+    <path d="M38 56 C 30 66, 32 78, 26 92 M48 58 C 50 70, 46 82, 50 96" fill="none" stroke="#3E9B52" stroke-width="2.4"/>
+    <g fill="#6BCB77" stroke="#2a2350" stroke-width="1.6">
+      <path d="M30 70 C 24 68, 22 74, 26 76 C 30 76, 31 73, 30 70 Z"/>
+      <path d="M28 84 C 22 82, 20 88, 24 90 C 28 90, 29 87, 28 84 Z"/>
+      <path d="M48 72 C 54 70, 56 76, 52 78 C 48 78, 47 75, 48 72 Z"/>
+      <path d="M49 88 C 55 86, 57 92, 53 94 C 49 94, 48 91, 49 88 Z"/>
+    </g>
+  </g>
+  <!-- shelf -->
+  <rect x="6" y="56" width="188" height="13" rx="4" fill="url(#wood)" stroke="#2a2350" stroke-width="4"/>
+  <path d="M14 62 h40 M120 62 h50" stroke="#F3C99A" stroke-width="2" stroke-linecap="round"/>
+  <!-- pot A: pothos -->
+  <path d="M26 56 H60 L57 32 H29 Z" fill="url(#potA)" stroke="#2a2350" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M29 42 H57" stroke="#F15BB5" stroke-width="2.4"/>
+  <path d="M43 32 C 38 24, 30 22, 26 24 M43 32 C 46 22, 54 18, 60 20 M43 32 C 42 24, 42 18, 44 12" fill="none" stroke="#3E9B52" stroke-width="2.4"/>
+  <g fill="#7FD87A" stroke="#2a2350" stroke-width="1.6">
+    <path d="M26 24 C 18 22, 18 30, 24 30 C 28 30, 28 26, 26 24 Z"/>
+    <path d="M60 20 C 68 18, 68 26, 62 26 C 58 26, 58 22, 60 20 Z"/>
+    <path d="M44 12 C 40 4, 50 4, 48 12 C 46 15, 44 14, 44 12 Z"/>
+  </g>
+  <!-- pot B: little cactus -->
+  <path d="M88 56 H112 L109 40 H91 Z" fill="url(#potB)" stroke="#2a2350" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M95 40 V 22 C 95 14, 105 14, 105 22 V 40 Z" fill="#6BCB77" stroke="#2a2350" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M105 30 H110 V 24" fill="none" stroke="#2a2350" stroke-width="5" stroke-linecap="round"/>
+  <path d="M105 30 H110 V 24" fill="none" stroke="#6BCB77" stroke-width="2" stroke-linecap="round"/>
+  <path d="M98 26 l-2 -1 M102 32 l2 -1 M99 36 l-2 -1" stroke="#2a2350" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="100" cy="15" r="3" fill="#FF8FB8" stroke="#2a2350" stroke-width="1.4"/>
+  <!-- pot C: leafy plant -->
+  <path d="M132 56 H172 L168 30 H136 Z" fill="url(#potC)" stroke="#2a2350" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M136 40 H168" stroke="#fff" stroke-width="2" opacity=".6"/>
+  <g fill="#5EC46A" stroke="#2a2350" stroke-width="2" stroke-linejoin="round">
+    <path d="M152 30 C 138 26, 132 12, 136 6 C 146 10, 152 20, 152 30 Z"/>
+    <path d="M152 30 C 166 26, 172 14, 168 6 C 158 10, 152 20, 152 30 Z"/>
+    <path d="M152 30 C 148 18, 150 6, 154 2 C 158 8, 158 20, 152 30 Z"/>
+  </g>
+  <path d="M152 30 L140 12 M152 30 L164 12 M152 30 L154 6" stroke="#2F7F3A" stroke-width="1.4" opacity=".7"/>
+</svg>

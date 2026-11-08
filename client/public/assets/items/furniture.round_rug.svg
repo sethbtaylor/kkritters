@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <circle cx="100" cy="100" r="94" fill="#9C7BE0" stroke="#2a2350" stroke-width="4"/>
+  <g fill="none" stroke-linecap="round">
+    <circle cx="100" cy="100" r="84" stroke="#B18CF2" stroke-width="14"/>
+    <circle cx="100" cy="100" r="84" stroke="#D2BDF8" stroke-width="5" stroke-dasharray="8 6"/>
+    <circle cx="100" cy="100" r="68" stroke="#FF9AD3" stroke-width="14"/>
+    <circle cx="100" cy="100" r="68" stroke="#FFD0EA" stroke-width="5" stroke-dasharray="8 6"/>
+    <circle cx="100" cy="100" r="52" stroke="#7FD3F7" stroke-width="14"/>
+    <circle cx="100" cy="100" r="52" stroke="#C8EEFF" stroke-width="5" stroke-dasharray="8 6"/>
+    <circle cx="100" cy="100" r="36" stroke="#FFE27A" stroke-width="14"/>
+    <circle cx="100" cy="100" r="36" stroke="#FFF4C2" stroke-width="5" stroke-dasharray="7 5"/>
+    <circle cx="100" cy="100" r="20" stroke="#5EE6A8" stroke-width="14"/>
+    <circle cx="100" cy="100" r="20" stroke="#C3F7DE" stroke-width="5" stroke-dasharray="6 5"/>
+  </g>
+  <circle cx="100" cy="100" r="8" fill="#FF8C42" stroke="#2a2350" stroke-width="2.5"/>
+  <circle cx="100" cy="100" r="92" fill="none" stroke="#2a2350" stroke-width="2" opacity=".25"/>
+</svg>

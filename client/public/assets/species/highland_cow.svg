@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="cowfur" cx="40%" cy="30%" r="80%">
+      <stop offset="0" style="stop-color:var(--pet-main, #C8693A)"/>
+      <stop offset=".62" style="stop-color:var(--pet-main, #C8693A)"/>
+      <stop offset="1" style="stop-color:var(--pet-shade, #9A4A22)"/>
+    </radialGradient>
+    <radialGradient id="cowshine">
+      <stop offset="0" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="100" cy="193" rx="52" ry="6" fill="#2a2350" opacity=".12"/>
+  <!-- tail with a shaggy tuft -->
+  <path d="M130 176 C 150 178, 160 166, 160 150" fill="none" stroke="#2a2350" stroke-width="10" stroke-linecap="round"/>
+  <path d="M130 176 C 150 178, 160 166, 160 150" fill="none" style="stroke:var(--pet-main, #C8693A)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M160 152 l-9 -12 l7 2 l3 -9 l4 9 l7 -3 l-6 13 z" style="fill:var(--pet-shade, #9A4A22)" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- body: shaggy coat and hooves -->
+  <g stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="70" y="180" width="24" height="16" rx="7" fill="#4a3a33"/>
+    <rect x="106" y="180" width="24" height="16" rx="7" fill="#4a3a33"/>
+    <path d="M68 186 C 62 160, 72 132, 100 132 C 128 132, 138 160, 132 186 l-7 -5 -6 6 -6 -6 -6 6 -7 -6 -7 6 -6 -6 -6 6 -6 -6 z" fill="url(#cowfur)"/>
+  </g>
+  <ellipse cx="100" cy="166" rx="17" ry="17" fill="#fff" opacity=".35"/>
+  <path d="M80 150 q4 8 0 14 M120 150 q-4 8 0 14 M92 170 q3 6 0 10 M108 170 q-3 6 0 10" fill="none" style="stroke:var(--pet-shade, #9A4A22)" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#2a2350" stroke-width="4" stroke-linejoin="round">
+    <path d="M78 140 C 64 144, 56 156, 58 166 C 60 175, 71 175, 74 166 C 76 158, 80 152, 84 148 Z" fill="url(#cowfur)"/>
+    <path d="M122 140 C 136 144, 144 156, 142 166 C 140 175, 129 175, 126 166 C 124 158, 120 152, 116 148 Z" fill="url(#cowfur)"/>
+  </g>
+  <!-- long curved horns -->
+  <g stroke="#2a2350" stroke-width="4" stroke-linejoin="round">
+    <path d="M60 80 C 40 82, 22 74, 16 52 C 14 46, 22 44, 24 50 C 30 64, 44 68, 62 66 Z" fill="#F6E6C8"/>
+    <path d="M140 80 C 160 82, 178 74, 184 52 C 186 46, 178 44, 176 50 C 170 64, 156 68, 138 66 Z" fill="#F6E6C8"/>
+  </g>
+  <path d="M18 50 c2 -3 6 -3 7 1 M182 50 c-2 -3 -6 -3 -7 1" fill="none" stroke="#2a2350" stroke-width="2" opacity=".5"/>
+  <!-- floppy sideways ears -->
+  <g stroke="#2a2350" stroke-width="4" stroke-linejoin="round">
+    <path d="M58 88 C 44 84, 32 90, 30 98 C 40 104, 52 102, 60 98 Z" fill="url(#cowfur)"/>
+    <path d="M142 88 C 156 84, 168 90, 170 98 C 160 104, 148 102, 140 98 Z" fill="url(#cowfur)"/>
+  </g>
+  <path d="M38 96 q8 2 16 -1 M162 96 q-8 2 -16 -1" fill="none" stroke="#FFB8CC" stroke-width="3" stroke-linecap="round"/>
+  <!-- head -->
+  <path d="M100 52 C 128 52, 146 66, 146 92 C 146 112, 142 128, 128 134 C 116 139, 84 139, 72 134 C 58 128, 54 112, 54 92 C 54 66, 72 52, 100 52 Z" fill="url(#cowfur)" stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round"/>
+  <ellipse cx="82" cy="70" rx="20" ry="11" fill="url(#cowshine)"/>
+  <!-- muzzle -->
+  <path d="M100 108 C 122 108, 132 116, 130 126 C 128 136, 116 138, 100 138 C 84 138, 72 136, 70 126 C 68 116, 78 108, 100 108 Z" fill="#F5C7B0" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round"/>
+  <ellipse cx="88" cy="123" rx="4" ry="5" fill="#2a2350"/>
+  <ellipse cx="112" cy="123" rx="4" ry="5" fill="#2a2350"/>
+  <path d="M92 132 q8 5 16 0" fill="none" stroke="#2a2350" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- face: eyes peeking out from under the fringe -->
+  <g class="kk-eyes">
+    <ellipse cx="80" cy="96" rx="7.5" ry="8" fill="#2a2350"/>
+    <circle cx="82.5" cy="93" r="2.8" fill="#fff"/>
+    <ellipse cx="120" cy="96" rx="7.5" ry="8" fill="#2a2350"/>
+    <circle cx="122.5" cy="93" r="2.8" fill="#fff"/>
+  </g>
+  <g class="kk-eyes-closed" opacity="0" fill="none" stroke="#2a2350" stroke-width="3.4" stroke-linecap="round"><path d="M73 97 q7 5 14 0"/><path d="M113 97 q7 5 14 0"/></g>
+  <ellipse cx="66" cy="110" rx="7" ry="4.5" fill="#FF7AA8" opacity=".4"/>
+  <ellipse cx="134" cy="110" rx="7" ry="4.5" fill="#FF7AA8" opacity=".4"/>
+  <!-- shaggy fringe over the forehead -->
+  <path d="M58 82 C 56 60, 76 46, 100 46 C 124 46, 144 60, 142 82 l-8 8 -6 -7 -7 9 -7 -8 -7 9 -7 -9 -7 9 -7 -9 -7 8 -7 -9 -6 7 z" style="fill:var(--pet-shade, #9A4A22)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M74 60 q6 10 2 20 M92 54 q5 12 0 24 M110 54 q-5 12 0 24 M126 60 q-6 10 -2 20" fill="none" style="stroke:var(--pet-main, #C8693A)" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+</svg>

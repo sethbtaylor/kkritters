@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Park fountain. -->
+  <g stroke="#2a2350" stroke-width="3" stroke-linejoin="round">
+    <path d="M60 14c-10 8-14 18-12 26M60 14c10 8 14 18 12 26" fill="none" stroke="#5bc8f5"/>
+    <rect x="52" y="34" width="16" height="44" rx="4" fill="#d8d0e8"/>
+    <ellipse cx="60" cy="40" rx="22" ry="7" fill="#c2ecff"/>
+    <path d="M6 82h108v20a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z" fill="#d8d0e8"/>
+    <ellipse cx="60" cy="82" rx="54" ry="12" fill="#5bc8f5"/>
+  </g>
+  <path d="M36 80c6 3 12 3 18 0M66 84c6 3 12 3 18 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="60" cy="12" r="4" fill="#c2ecff" stroke="#2a2350" stroke-width="2"/>
+</svg>

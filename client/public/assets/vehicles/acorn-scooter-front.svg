@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9F2D6"/><stop offset=".5" stop-color="#7FDDB1"/><stop offset="1" stop-color="#3FB882"/></linearGradient>
+    <radialGradient id="lamp" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFE27A"/></radialGradient>
+  </defs>
+  <!-- body: rear fairing, footboard and front fairing -->
+  <path d="M28 104 C 26 94, 34 90, 44 92 L 140 96 C 146 96, 150 100, 152 106 L 158 112 L 168 70 C 170 62, 178 58, 186 60 C 196 62, 200 72, 198 80 L 190 118 C 188 124, 182 128, 176 128 H 82 C 82 116, 72 106, 60 106 C 48 106, 40 114, 38 124 C 32 122, 28 114, 28 104 Z" fill="url(#body)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M46 98 C 80 102, 120 104, 146 104" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <path d="M176 70 C 182 68, 188 72, 188 78" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <!-- leaf decal -->
+  <path d="M96 116 C 98 106, 112 104, 120 110 C 114 118, 102 122, 96 116 Z" fill="#3E9B52" stroke="#2a2350" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M98 115 C 104 112, 110 111, 117 111" fill="none" stroke="#B4F5D6" stroke-width="1.6"/>
+  <!-- headlight -->
+  <circle cx="192" cy="80" r="9" fill="url(#lamp)" stroke="#2a2350" stroke-width="3"/>
+  <!-- leaf bell on the handlebar -->
+  <path d="M206 34 C 214 22, 228 24, 230 30 C 222 36, 212 38, 206 34 Z" fill="#6BCB77" stroke="#2a2350" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="204" cy="48" r="6" fill="#FFD23F" stroke="#2a2350" stroke-width="2.4"/>
+  <circle cx="202.5" cy="46.5" r="1.6" fill="#fff"/>
+</svg>

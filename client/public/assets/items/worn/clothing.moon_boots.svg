@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 34">
+  <!-- Moon Boots -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g>
+    <path d="M10 3 H 36 V 13 C 44 13, 48 17, 48 23 H 6 V 13 C 6 7, 8 3, 10 3 Z" fill="#DADDEA"/>
+    <path d="M8 10 H 37 M8 17 H 45" fill="none" stroke="#A9AFC4" stroke-width="2.4"/>
+    <rect x="5" y="22" width="44" height="9" rx="4" fill="#9B5DE5"/>
+    <circle cx="22" cy="7" r="2.4" fill="#FFD23F" stroke-width="1.5"/></g>
+    <g transform="translate(50 0)">
+    <path d="M10 3 H 36 V 13 C 44 13, 48 17, 48 23 H 6 V 13 C 6 7, 8 3, 10 3 Z" fill="#DADDEA"/>
+    <path d="M8 10 H 37 M8 17 H 45" fill="none" stroke="#A9AFC4" stroke-width="2.4"/>
+    <rect x="5" y="22" width="44" height="9" rx="4" fill="#9B5DE5"/>
+    <circle cx="22" cy="7" r="2.4" fill="#FFD23F" stroke-width="1.5"/></g>
+  </g>
+</svg>

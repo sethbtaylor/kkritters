@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170">
+  <!-- Scenery: an open bandstand with a striped roof and bunting. -->
+  <g stroke="#2a2350" stroke-width="3" stroke-linejoin="round">
+    <rect x="14" y="146" width="172" height="22" rx="4" fill="#e8e4f0"/>
+    <rect x="26" y="70" width="10" height="76" fill="#fff"/><rect x="72" y="70" width="10" height="76" fill="#fff"/>
+    <rect x="118" y="70" width="10" height="76" fill="#fff"/><rect x="164" y="70" width="10" height="76" fill="#fff"/>
+    <path d="M8 74L100 14l92 60z" fill="#f15b5b"/>
+    <path d="M100 14l-46 60h30zM100 14l16 60h30z" fill="#fff"/>
+    <rect x="94" y="2" width="12" height="14" rx="6" fill="#ffd23f"/>
+    <!-- railing -->
+    <rect x="20" y="124" width="160" height="6" rx="2" fill="#fff"/>
+  </g>
+  <g stroke="#2a2350" stroke-width="2">
+    <path d="M44 130v16M56 130v16M90 130v16M102 130v16M136 130v16M148 130v16"/>
+  </g>
+  <!-- bunting -->
+  <path d="M14 80q86 26 172 0" fill="none" stroke="#2a2350" stroke-width="2"/>
+  <g stroke="#2a2350" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M30 85l6 12 6-10z" fill="#ffd23f"/><path d="M58 92l5 12 7-10z" fill="#5bc8f5"/><path d="M86 95l5 12 7-11z" fill="#3ddc97"/>
+    <path d="M114 95l5 12 7-12z" fill="#9b5de5"/><path d="M142 91l5 12 7-11z" fill="#ffd23f"/><path d="M168 85l4 12 7-11z" fill="#5bc8f5"/>
+  </g>
+  <!-- music notes -->
+  <g fill="#2a2350">
+    <circle cx="94" cy="62" r="4"/><path d="M97 62V46l10-3v14" stroke="#2a2350" stroke-width="2" fill="none"/><circle cx="104" cy="58" r="4"/>
+  </g>
+</svg>

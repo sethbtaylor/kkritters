@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="wood" cx="40%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#E8B07A"/>
+      <stop offset="1" stop-color="#9C6B43"/>
+    </radialGradient>
+    <radialGradient id="gold" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#FFF1B8"/>
+      <stop offset="1" stop-color="#E0A42A"/>
+    </radialGradient>
+  </defs>
+  <!-- spokes, end to end through the middle -->
+  <g stroke-linecap="round">
+    <path d="M20 100 H180 M100 20 V180 M43.4 43.4 L156.6 156.6 M156.6 43.4 L43.4 156.6" stroke="#2a2350" stroke-width="14"/>
+    <path d="M20 100 H180 M100 20 V180 M43.4 43.4 L156.6 156.6 M156.6 43.4 L43.4 156.6" stroke="#C98A5B" stroke-width="8"/>
+  </g>
+  <!-- handles -->
+  <g fill="url(#wood)" stroke="#2a2350" stroke-width="3">
+    <circle cx="186" cy="100" r="9"/>
+    <circle cx="160.8" cy="160.8" r="9"/>
+    <circle cx="100" cy="186" r="9"/>
+    <circle cx="39.2" cy="160.8" r="9"/>
+    <circle cx="14" cy="100" r="9"/>
+    <circle cx="39.2" cy="39.2" r="9"/>
+    <circle cx="100" cy="14" r="9"/>
+    <circle cx="160.8" cy="39.2" r="9"/>
+  </g>
+  <!-- the ring -->
+  <circle cx="100" cy="100" r="62" fill="none" stroke="#2a2350" stroke-width="20"/>
+  <circle cx="100" cy="100" r="62" fill="none" stroke="url(#wood)" stroke-width="13"/>
+  <circle cx="100" cy="100" r="62" fill="none" stroke="#F3C99A" stroke-width="2" stroke-dasharray="10 8" opacity=".8"/>
+  <!-- brass studs where the spokes cross the ring -->
+  <g fill="url(#gold)" stroke="#2a2350" stroke-width="1.8">
+    <circle cx="162" cy="100" r="3.6"/><circle cx="143.8" cy="143.8" r="3.6"/><circle cx="100" cy="162" r="3.6"/><circle cx="56.2" cy="143.8" r="3.6"/>
+    <circle cx="38" cy="100" r="3.6"/><circle cx="56.2" cy="56.2" r="3.6"/><circle cx="100" cy="38" r="3.6"/><circle cx="143.8" cy="56.2" r="3.6"/>
+  </g>
+  <!-- hub -->
+  <circle cx="100" cy="100" r="20" fill="url(#wood)" stroke="#2a2350" stroke-width="4"/>
+  <circle cx="100" cy="100" r="9" fill="url(#gold)" stroke="#2a2350" stroke-width="2.5"/>
+  <ellipse cx="94" cy="94" rx="4" ry="2.5" fill="#fff" opacity=".6"/>
+</svg>

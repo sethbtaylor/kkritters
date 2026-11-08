@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 66">
+  <!-- The road, with a dashed middle line; repeats along the street. -->
+  <rect width="160" height="66" fill="#6b6488"/>
+  <rect width="160" height="8" fill="#d8d0e8"/>
+  <path d="M0 9h160" stroke="#2a2350" stroke-width="3"/>
+  <rect x="30" y="40" width="64" height="6" rx="3" fill="#ffd23f"/>
+  <circle cx="128" cy="24" r="1.5" fill="#7f78a0"/>
+  <circle cx="12" cy="56" r="1.5" fill="#7f78a0"/>
+</svg>

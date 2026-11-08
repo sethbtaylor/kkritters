@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E7D6FF"/>
+      <stop offset="1" stop-color="#C6AEF2"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF6FB"/>
+      <stop offset="1" stop-color="#FFDDF0"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="100" cy="194" rx="92" ry="6" fill="#2a2350" opacity=".14"/>
+  <!-- curly feet -->
+  <path d="M18 178 C 18 192, 34 192, 34 182 Z" fill="#9B5DE5" stroke="#2a2350" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M166 182 C 166 192, 182 192, 182 178 Z" fill="#9B5DE5" stroke="#2a2350" stroke-width="3" stroke-linejoin="round"/>
+  <!-- body -->
+  <rect x="10" y="30" width="180" height="152" rx="10" fill="url(#paint)" stroke="#2a2350" stroke-width="4"/>
+  <!-- arched crown with a flower -->
+  <path d="M4 36 C 40 30, 60 6, 100 6 C 140 6, 160 30, 196 36 L 190 42 H 10 Z" fill="#B18CF2" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <g transform="translate(100 22)" stroke="#2a2350" stroke-width="2.5">
+    <circle cx="0" cy="-8" r="6" fill="#FFB3DF"/><circle cx="8" cy="-2" r="6" fill="#FFB3DF"/><circle cx="5" cy="7" r="6" fill="#FFB3DF"/>
+    <circle cx="-5" cy="7" r="6" fill="#FFB3DF"/><circle cx="-8" cy="-2" r="6" fill="#FFB3DF"/>
+    <circle cx="0" cy="0" r="5" fill="#FFD23F"/>
+  </g>
+  <!-- two doors -->
+  <rect x="20" y="48" width="78" height="128" rx="7" fill="url(#panel)" stroke="#2a2350" stroke-width="3.5"/>
+  <rect x="102" y="48" width="78" height="128" rx="7" fill="url(#panel)" stroke="#2a2350" stroke-width="3.5"/>
+  <!-- oval mirror on the right door -->
+  <ellipse cx="141" cy="100" rx="24" ry="34" fill="#C2ECFF" stroke="#2a2350" stroke-width="3"/>
+  <path d="M130 82 C 128 92, 129 104, 133 112" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+  <!-- painted blossoms on the left door -->
+  <path d="M40 168 C 44 140, 52 116, 70 92" fill="none" stroke="#3E9B52" stroke-width="4" stroke-linecap="round"/>
+  <path d="M50 134 C 40 128, 34 132, 32 138 C 40 142, 46 140, 50 134 Z M58 114 C 66 104, 74 106, 76 110 C 70 118, 64 118, 58 114 Z" fill="#7FD87A" stroke="#2a2350" stroke-width="2"/>
+  <g stroke="#2a2350" stroke-width="2">
+    <g transform="translate(70 88)"><circle cx="0" cy="-6" r="5" fill="#F15BB5"/><circle cx="6" cy="0" r="5" fill="#F15BB5"/><circle cx="0" cy="6" r="5" fill="#F15BB5"/><circle cx="-6" cy="0" r="5" fill="#F15BB5"/><circle r="3.5" fill="#FFD23F"/></g>
+    <g transform="translate(42 66)"><circle cx="0" cy="-5" r="4" fill="#FFB3DF"/><circle cx="5" cy="0" r="4" fill="#FFB3DF"/><circle cx="0" cy="5" r="4" fill="#FFB3DF"/><circle cx="-5" cy="0" r="4" fill="#FFB3DF"/><circle r="3" fill="#FFD23F"/></g>
+    <g transform="translate(36 120)"><circle cx="0" cy="-4" r="3.5" fill="#5BC8F5"/><circle cx="4" cy="0" r="3.5" fill="#5BC8F5"/><circle cx="0" cy="4" r="3.5" fill="#5BC8F5"/><circle cx="-4" cy="0" r="3.5" fill="#5BC8F5"/><circle r="2.4" fill="#fff"/></g>
+  </g>
+  <!-- small blossoms under the mirror -->
+  <g stroke="#2a2350" stroke-width="2">
+    <g transform="translate(128 152)"><circle cx="0" cy="-4" r="3.5" fill="#FFB3DF"/><circle cx="4" cy="0" r="3.5" fill="#FFB3DF"/><circle cx="0" cy="4" r="3.5" fill="#FFB3DF"/><circle cx="-4" cy="0" r="3.5" fill="#FFB3DF"/><circle r="2.4" fill="#FFD23F"/></g>
+    <g transform="translate(154 156)"><circle cx="0" cy="-4" r="3.5" fill="#F15BB5"/><circle cx="4" cy="0" r="3.5" fill="#F15BB5"/><circle cx="0" cy="4" r="3.5" fill="#F15BB5"/><circle cx="-4" cy="0" r="3.5" fill="#F15BB5"/><circle r="2.4" fill="#FFD23F"/></g>
+  </g>
+  <!-- knobs -->
+  <circle cx="90" cy="114" r="5" fill="#FFD23F" stroke="#2a2350" stroke-width="3"/>
+  <circle cx="110" cy="114" r="5" fill="#FFD23F" stroke="#2a2350" stroke-width="3"/>
+  <ellipse cx="46" cy="40" rx="24" ry="3" fill="#fff" opacity=".45"/>
+</svg>

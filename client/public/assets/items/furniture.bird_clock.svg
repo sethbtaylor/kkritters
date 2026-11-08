@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 200">
+  <defs>
+    <linearGradient id="wood" x1="0" x2="1">
+      <stop offset="0" stop-color="#9C6B43"/>
+      <stop offset=".5" stop-color="#D19463"/>
+      <stop offset="1" stop-color="#8C5B3A"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A0714F"/>
+      <stop offset="1" stop-color="#5E3B22"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" x2="1">
+      <stop offset="0" stop-color="#C9973F"/>
+      <stop offset=".5" stop-color="#F6DA88"/>
+      <stop offset="1" stop-color="#B07A2A"/>
+    </linearGradient>
+  </defs>
+  <!-- chains and pinecone weights -->
+  <path d="M34 122 V 172 M66 122 V 158" stroke="#8C88A3" stroke-width="2.2" stroke-dasharray="3 2"/>
+  <g stroke="#2a2350" stroke-width="2.4">
+    <path d="M34 168 C 26 172, 26 188, 34 194 C 42 188, 42 172, 34 168 Z" fill="#8C5B3A"/>
+    <path d="M66 154 C 58 158, 58 174, 66 180 C 74 174, 74 158, 66 154 Z" fill="#8C5B3A"/>
+  </g>
+  <path d="M30 176 l8 4 M30 184 l8 4 M62 162 l8 4 M62 170 l8 4" stroke="#C99558" stroke-width="1.6"/>
+  <!-- pendulum -->
+  <g class="kk-pendulum">
+    <path d="M50 120 V 172" stroke="#2a2350" stroke-width="5"/>
+    <path d="M50 120 V 172" stroke="#E8B54A" stroke-width="2.2"/>
+    <circle cx="50" cy="178" r="9" fill="url(#brass)" stroke="#2a2350" stroke-width="3"/>
+    <circle cx="47" cy="175" r="2.4" fill="#fff" opacity=".7"/>
+  </g>
+  <!-- house body -->
+  <path d="M14 58 L50 22 L86 58 V 126 H14 Z" fill="url(#wood)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M14 112 H86" stroke="#73452A" stroke-width="2.4"/>
+  <path d="M20 118 C 24 114, 28 114, 32 118 M68 118 C 72 114, 76 114, 80 118" fill="none" stroke="#F3C99A" stroke-width="2" stroke-linecap="round"/>
+  <!-- roof with shingles -->
+  <path d="M5 62 L50 12 L95 62 L85 66 L50 28 L15 66 Z" fill="url(#roof)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M18 54 L26 58 M30 40 L38 46 M70 40 L62 46 M82 54 L74 58 M44 22 L50 28 L56 22" fill="none" stroke="#C99558" stroke-width="2" stroke-linecap="round"/>
+  <path d="M50 12 C 44 4, 36 6, 34 10 C 40 12, 46 12, 50 12 Z M50 12 C 56 4, 64 6, 66 10 C 60 12, 54 12, 50 12 Z" fill="#6BCB77" stroke="#2a2350" stroke-width="2"/>
+  <!-- bird door + bird -->
+  <rect x="39" y="36" width="22" height="18" rx="3" fill="#4E301B" stroke="#2a2350" stroke-width="3"/>
+  <g class="kk-bird" opacity="0">
+    <ellipse cx="50" cy="40" rx="9" ry="7" fill="#FFD23F" stroke="#2a2350" stroke-width="2.4"/>
+    <path d="M58 39 L64 41 L58 43 Z" fill="#FF8C42" stroke="#2a2350" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="53" cy="38" r="1.6" fill="#2a2350"/>
+    <path d="M44 41 C 46 44, 49 44, 50 42" fill="none" stroke="#E8A317" stroke-width="1.6"/>
+  </g>
+  <!-- clock face -->
+  <circle cx="50" cy="86" r="22" fill="#FFF8EC" stroke="#2a2350" stroke-width="3.5"/>
+  <circle cx="50" cy="86" r="17" fill="none" stroke="#E2CDA8" stroke-width="1.6"/>
+  <path d="M50 67 v4 M50 101 v4 M31 86 h4 M65 86 h4 M37 73 l2.5 2.5 M63 73 l-2.5 2.5 M37 99 l2.5 -2.5 M63 99 l-2.5 -2.5" stroke="#2a2350" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M50 86 L50 74 M50 86 L59 90" stroke="#2a2350" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="50" cy="86" r="2.6" fill="#E5484D" stroke="#2a2350" stroke-width="1.4"/>
+  <ellipse cx="26" cy="72" rx="4" ry="10" fill="#fff" opacity=".2"/>
+</svg>

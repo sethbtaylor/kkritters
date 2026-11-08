@@ -1,0 +1,44 @@
+[
+  {
+    "id": "princess",
+    "name": "Princess Palace",
+    "description": "A royal room with a canopy bed, a little throne and a magic mirror.",
+    "discountPercent": 25,
+    "itemIds": [
+      "furniture.little_throne",
+      "furniture.royal_canopy_bed",
+      "furniture.magic_mirror",
+      "furniture.star_wand_lamp",
+      "decor.wall_royal_hearts",
+      "decor.floor_rose_tiles"
+    ]
+  },
+  {
+    "id": "jungle",
+    "name": "Jungle Adventure",
+    "description": "Leafy walls, bamboo floors, bongo drums and a parrot friend.",
+    "discountPercent": 25,
+    "itemIds": [
+      "furniture.bongo_drums",
+      "furniture.mossy_log_bed",
+      "furniture.parrot_perch",
+      "furniture.waterfall_painting",
+      "decor.wall_jungle_leaves",
+      "decor.floor_bamboo"
+    ]
+  },
+  {
+    "id": "pirate",
+    "name": "Pirate Cove",
+    "description": "A ship bed, a treasure chest and a ship's wheel. Ahoy!",
+    "discountPercent": 25,
+    "itemIds": [
+      "furniture.treasure_chest",
+      "furniture.pirate_ship_bed",
+      "furniture.barrel_seat",
+      "furniture.ships_wheel",
+      "decor.wall_little_anchors",
+      "decor.floor_ship_deck"
+    ]
+  }
+]

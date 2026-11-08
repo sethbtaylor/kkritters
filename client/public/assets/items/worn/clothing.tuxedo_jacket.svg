@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 56">
+  <!-- Tuxedo Jacket -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 3 L12 11 L3 27 L17 33 L23 25 V 54 H 77 V 25 L83 33 L97 27 L88 11 L70 3 C 64 10, 36 10, 30 3 Z" fill="#3b3350"/>
+    <path d="M36 6 C 42 12, 58 12, 64 6 L 56 54 H 44 Z" fill="#fff"/>
+    <path d="M34 5 L46 36 L29 20 Z" fill="#4a4266"/><path d="M66 5 L54 36 L71 20 Z" fill="#4a4266"/>
+    <path d="M50 15 L40 10 V 20 Z M50 15 L60 10 V 20 Z" fill="#F15B5B" stroke-width="2.5"/>
+    <circle cx="50" cy="15" r="2.8" fill="#F15B5B" stroke-width="2"/>
+    <g fill="#2a2350" stroke="none"><circle cx="50" cy="30" r="2"/><circle cx="50" cy="40" r="2"/></g>
+    <g stroke-width="2"><circle cx="68" cy="28" r="3" fill="#FFB3DF"/><circle cx="72" cy="31" r="3" fill="#FFB3DF"/><circle cx="70" cy="30" r="2" fill="#FFD23F"/></g>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200">
+  <!-- Park entrance: a leafy arch in the hedge. -->
+  <g stroke="#2a2350" stroke-width="3" stroke-linejoin="round">
+    <path d="M4 120Q20 96 40 120Q60 96 80 120V200H4zM160 120Q180 96 200 120Q220 96 236 120V200H160z" fill="#5ecf8c"/>
+    <path d="M70 200V96a50 50 0 0 1 100 0v104h-20V98a30 30 0 0 0-60 0v102z" fill="#3e9b52"/>
+    <rect x="80" y="30" width="80" height="32" rx="10" fill="#ffd23f"/>
+  </g>
+  <g stroke="#2a2350" stroke-width="2">
+    <circle cx="78" cy="110" r="6" fill="#f15bb5"/><circle cx="162" cy="96" r="6" fill="#ffd23f"/>
+    <circle cx="120" cy="50" r="0" fill="none"/><circle cx="96" cy="76" r="5" fill="#fff"/><circle cx="148" cy="130" r="5" fill="#f15bb5"/>
+  </g>
+  <text x="120" y="52" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="#2a2350">PARK</text>
+</svg>

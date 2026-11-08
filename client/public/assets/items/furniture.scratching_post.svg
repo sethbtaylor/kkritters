@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 190">
+  <defs>
+    <linearGradient id="carpet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B99AF5"/>
+      <stop offset="1" stop-color="#7F5EC8"/>
+    </linearGradient>
+    <linearGradient id="rope" x1="0" x2="1">
+      <stop offset="0" stop-color="#C9A040"/>
+      <stop offset=".45" stop-color="#F1D486"/>
+      <stop offset="1" stop-color="#B48A2E"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="50" cy="183" rx="42" ry="6" fill="#2a2350" opacity=".14"/>
+  <!-- base -->
+  <path d="M8 162 L18 148 H82 L92 162 Z" fill="#D2BDF8" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="8" y="160" width="84" height="18" rx="5" fill="url(#carpet)" stroke="#2a2350" stroke-width="4"/>
+  <!-- rope post -->
+  <rect x="36" y="44" width="28" height="112" fill="url(#rope)" stroke="#2a2350" stroke-width="4"/>
+  <path d="M36 52 L64 56 M36 60 L64 64 M36 68 L64 72 M36 76 L64 80 M36 84 L64 88 M36 92 L64 96 M36 100 L64 104 M36 108 L64 112 M36 116 L64 120 M36 124 L64 128 M36 132 L64 136 M36 140 L64 144 M36 148 L64 152" stroke="#A47C26" stroke-width="2"/>
+  <path d="M46 98 l3 10 M52 96 l3 11 M58 98 l2 8" stroke="#FFF1C2" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- top platform -->
+  <path d="M14 42 L22 30 H78 L86 42 Z" fill="#D2BDF8" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="14" y="40" width="72" height="14" rx="5" fill="url(#carpet)" stroke="#2a2350" stroke-width="4"/>
+  <ellipse cx="34" cy="35" rx="10" ry="2.5" fill="#fff" opacity=".5"/>
+  <!-- dangling pom-pom -->
+  <g class="kk-dangle">
+    <path d="M78 54 V 86" stroke="#2a2350" stroke-width="2"/>
+    <circle cx="78" cy="93" r="8.5" fill="#F15BB5" stroke="#2a2350" stroke-width="3"/>
+    <path d="M73 89 l-3 -2 M83 89 l3 -2 M73 98 l-3 2 M83 98 l3 2" stroke="#2a2350" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="75.5" cy="90" r="2.4" fill="#fff" opacity=".6"/>
+  </g>
+</svg>

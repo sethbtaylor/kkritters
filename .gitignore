@@ -1,0 +1,19 @@
+node_modules/
+dist/
+*.log
+
+# local environment + databases
+.env
+server/.env
+server/prisma/*.db
+server/prisma/*.db-journal
+server/prisma/*.db-wal
+server/prisma/*.db-shm
+server/test/*.db*
+
+# generated prisma client
+server/src/generated/
+
+.vscode/*
+!.vscode/extensions.json
+.DS_Store

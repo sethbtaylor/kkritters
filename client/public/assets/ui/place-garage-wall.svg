@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">
+  <!-- Garage wall tile: painted blocks. -->
+  <rect width="60" height="60" fill="#dfe8f5"/>
+  <path d="M0 0.75h60M0 30h60M30 0v30M15 30v30M45 30v30" stroke="#b7c4dc" stroke-width="2.5"/>
+</svg>

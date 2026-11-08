@@ -1,0 +1,15 @@
+[
+  { "id": "ginger", "name": "Ginger", "hex": "#F2A65A", "shade": "#D57F35" },
+  { "id": "golden", "name": "Golden", "hex": "#F3CB74", "shade": "#D6A443" },
+  { "id": "cream", "name": "Cream", "hex": "#F6E6C8", "shade": "#DAC197" },
+  { "id": "chocolate", "name": "Chocolate", "hex": "#A0714F", "shade": "#764C31" },
+  { "id": "charcoal", "name": "Charcoal", "hex": "#5F5A6E", "shade": "#433E52" },
+  { "id": "silver", "name": "Silver", "hex": "#C8CBD6", "shade": "#9EA2B2" },
+  { "id": "snow", "name": "Snow", "hex": "#FBFAFD", "shade": "#D8D4E4" },
+  { "id": "berry", "name": "Berry Pink", "hex": "#F6A3CD", "shade": "#E070A9" },
+  { "id": "sky", "name": "Sky Blue", "hex": "#94D4F4", "shade": "#5DAED8" },
+  { "id": "lilac", "name": "Lilac", "hex": "#C9B2F3", "shade": "#A086D8" },
+  { "id": "mint", "name": "Mint", "hex": "#A2E8C8", "shade": "#67C79C" },
+  { "id": "leaf", "name": "Leaf", "hex": "#7BC96F", "shade": "#4E9A45" },
+  { "id": "russet", "name": "Russet", "hex": "#C8693A", "shade": "#9A4A22" }
+]

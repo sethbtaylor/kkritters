@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 180">
+  <!-- Faraway hills and clouds; repeats sideways behind the street. -->
+  <g fill="#fff" stroke="#c9c1e6" stroke-width="2">
+    <path d="M70 46a14 14 0 0 1 24-10a18 18 0 0 1 32 6a12 12 0 0 1 4 22H74a12 12 0 0 1-4-18z"/>
+    <path d="M300 28a11 11 0 0 1 19-8a15 15 0 0 1 26 5a10 10 0 0 1 3 18h-45a10 10 0 0 1-3-15z"/>
+  </g>
+  <path d="M0 110C80 60 160 60 240 100S400 160 480 110V180H0z" fill="#d6f7e6" stroke="#9fd9bb" stroke-width="2"/>
+  <path d="M0 140C60 112 120 108 200 128S360 160 480 140V180H0z" fill="#b4f5d6" stroke="#8ccfae" stroke-width="2"/>
+</svg>

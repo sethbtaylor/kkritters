@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 76">
+  <!-- Daily spin wheel pointer: a chunky drop that points down at the winning slice. -->
+  <path d="M30 71C22 57 6 45 6 29a24 24 0 0 1 48 0c0 16-16 28-24 42z" fill="#ff5a6e" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M15 22a17 17 0 0 1 12-10" fill="none" stroke="#ffb3bd" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="30" cy="29" r="8.5" fill="#fff8ec" stroke="#2a2350" stroke-width="3.5"/>
+  <circle cx="30" cy="29" r="3" fill="#ffd23f"/>
+</svg>

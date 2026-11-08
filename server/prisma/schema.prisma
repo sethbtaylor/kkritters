@@ -1,0 +1,323 @@
+// Player state only. Game definitions (species, items, prices...) live in server/data/*.json
+// and are referenced here by their string ids.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  username     String   @unique // lowercased; displayName keeps the original casing
+  displayName  String
+  passwordHash String
+  coins        Int      @default(0) // only ever changed through services/wallet.ts
+  isAdmin      Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  sessions       Session[]
+  pets           Pet[]
+  inventory      InventoryItem[]
+  ledger         CoinLedger[]
+  rooms          Room[]
+  dailyCounters  DailyCounter[]
+  minigameRounds MinigameSession[]
+  vehicles       UserVehicle[]
+  activeVehicleId String?
+  homeId       String @default("apartment") // data/homes.json id; only changed by services/homes.ts
+  sentMail         MailMessage[] @relation("MailSender")
+  receivedMail     MailMessage[] @relation("MailRecipient")
+  lastWheelSpinAt  DateTime? // gates the daily wheel; only set by services/wheel.ts
+  wheelSpins       WheelSpin[]
+  homes            UserHome[]
+  friendshipsA     Friendship[] @relation("FriendA")
+  friendshipsB     Friendship[] @relation("FriendB")
+  sentGifts        Gift[] @relation("GiftSender")
+  receivedGifts    Gift[] @relation("GiftRecipient")
+  tradesA          Trade[] @relation("TradeA")
+  tradesB          Trade[] @relation("TradeB")
+}
+
+/// One row per pair of players, stored with the smaller user id as userAId so a pair can only
+/// ever have one row (two players asking each other at the same moment can't make two).
+/// Only changed by services/friends.ts.
+model Friendship {
+  userAId     String
+  userA       User      @relation("FriendA", fields: [userAId], references: [id], onDelete: Cascade)
+  userBId     String
+  userB       User      @relation("FriendB", fields: [userBId], references: [id], onDelete: Cascade)
+  requesterId String // who sent the request (userAId or userBId)
+  acceptedAt  DateTime? // null while the request is waiting for an answer
+  createdAt   DateTime
+
+  @@id([userAId, userBId])
+  @@index([userBId])
+}
+
+/// A wrapped present from one friend to another. Sending takes the coins and items out of the
+/// sender's account straight away; they sit here (owned by nobody) until the recipient opens it.
+/// Only changed by services/gifts.ts.
+model Gift {
+  id          String    @id @default(cuid())
+  senderId    String
+  sender      User      @relation("GiftSender", fields: [senderId], references: [id], onDelete: Cascade)
+  recipientId String
+  recipient   User      @relation("GiftRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+  coins       Int       @default(0)
+  itemId      String? // data/items.json id
+  quantity    Int       @default(0)
+  note        String    @default("")
+  createdAt   DateTime
+  openedAt    DateTime? // null while still wrapped
+
+  @@index([recipientId, createdAt])
+  @@index([senderId, createdAt])
+}
+
+/// One spin of the daily wheel and what it paid. Plinks prizes are also in the coin ledger.
+model WheelSpin {
+  id       String   @id @default(cuid())
+  userId   String
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  prizeId  String // prize id in data/wheel.json
+  coins    Int      @default(0)
+  itemId   String?
+  quantity Int      @default(0)
+  spunAt   DateTime
+
+  @@index([userId, spunAt])
+}
+
+model MailMessage {
+  id          String   @id @default(cuid())
+  senderId    String
+  sender      User     @relation("MailSender", fields: [senderId], references: [id], onDelete: Cascade)
+  recipientId String
+  recipient   User     @relation("MailRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+  subject     String
+  body        String
+  readAt      DateTime?
+  createdAt   DateTime @default(now())
+
+  @@index([recipientId, createdAt])
+  @@index([senderId, createdAt])
+}
+
+model UserVehicle {
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vehicleId  String
+  purchasedAt DateTime @default(now())
+
+  @@id([userId, vehicleId])
+}
+
+/// A home bought at the Real Estate Office. Free homes (the starter apartment) have no row.
+model UserHome {
+  userId   String
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  homeId   String // data/homes.json id
+  boughtAt DateTime @default(now())
+
+  @@id([userId, homeId])
+}
+
+model Session {
+  id        String   @id // sha256 of the cookie token; the raw token is never stored
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model InviteCode {
+  code      String    @id
+  maxUses   Int
+  uses      Int       @default(0)
+  note      String?
+  expiresAt DateTime?
+  createdAt DateTime  @default(now())
+}
+
+model Pet {
+  id             String    @id @default(cuid())
+  ownerId        String
+  owner          User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name           String
+  speciesId      String
+  colorId        String
+  // Stats as of statsUpdatedAt. Current values are computed from elapsed time (shared/src/stats.ts).
+  hunger         Float
+  happiness      Float
+  health         Float
+  statsUpdatedAt DateTime
+  lastPlayedAt   DateTime?
+  lastRestedAt   DateTime?
+  // Sickness (data/health.json): when it started, and the last day the server rolled for it.
+  sickSince      DateTime?
+  sickCheckedDay String? // "2026-11-03" in the game's reset timezone
+  // A shift at the Job Office (data/jobs.json). Set while the pet is at work; only services/jobs.ts changes these.
+  jobId          String?
+  jobStartedAt   DateTime?
+  jobEndsAt      DateTime?
+  jobPay         Int? // Plinks promised when the shift started
+  createdAt      DateTime  @default(now())
+
+  equipment  PetEquipment[]
+  activities PetActivity[]
+
+  @@index([ownerId])
+}
+
+/// When a pet last did a house activity (watch the fish, cuddle...), for per-pet cooldowns.
+model PetActivity {
+  petId  String
+  pet    Pet      @relation(fields: [petId], references: [id], onDelete: Cascade)
+  key    String // furniture item id, or "cuddle"
+  lastAt DateTime
+
+  @@id([petId, key])
+}
+
+/// Clothing a pet is wearing. Worn items still belong to the inventory but count as "in use".
+model PetEquipment {
+  petId  String
+  pet    Pet    @relation(fields: [petId], references: [id], onDelete: Cascade)
+  slot   String // "hat" | "shirt" | "shoes"
+  itemId String
+
+  @@id([petId, slot])
+}
+
+/// A room in the player's current home (homes.json lists which). Room sizes live in data/rooms.json.
+/// Moving to another home deletes these, which puts their furniture back in the bag.
+model Room {
+  id          String          @id @default(cuid())
+  userId      String
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  roomTypeId  String
+  wallpaperId String? // decor item id, null = the room's default look
+  floorId     String?
+  createdAt   DateTime        @default(now())
+  placements  RoomPlacement[]
+  crops       GardenCrop[]
+
+  @@unique([userId, roomTypeId])
+}
+
+/// A piece of furniture placed in a room. Placed items count as "in use", not removed from inventory.
+model RoomPlacement {
+  id       String @id @default(cuid())
+  roomId   String
+  room     Room   @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  itemId   String
+  x        Int
+  y        Int // row on the wall grid for wall items, on the floor grid otherwise
+  rotation Int
+
+  @@index([roomId])
+}
+
+model GardenCrop {
+  id        String   @id @default(cuid())
+  roomId    String
+  room      Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  x         Int
+  y         Int
+  seedId    String
+  plantedAt DateTime @default(now())
+
+  @@unique([roomId, x, y])
+}
+
+/// Per-player, per-day running totals (e.g. Plinks earned from a minigame), for daily caps.
+model DailyCounter {
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  dayKey String // "2026-11-02" in the game's reset timezone
+  key    String // e.g. "minigame:treat_match"
+  amount Int
+
+  @@id([userId, dayKey, key])
+}
+
+/// One round of a minigame. Started by the server so finish requests can be checked.
+model MinigameSession {
+  id           String    @id @default(cuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gameId       String
+  seed         Int
+  payload      String? // JSON, e.g. trivia questions + answers so far
+  startedAt    DateTime
+  finishedAt   DateTime?
+  score        Int?
+  coinsAwarded Int?
+
+  @@index([userId, gameId])
+}
+
+model InventoryItem {
+  userId   String
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  itemId   String
+  quantity Int
+
+  @@id([userId, itemId])
+}
+
+model CoinLedger {
+  id           Int      @id @default(autoincrement())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  delta        Int
+  balanceAfter Int
+  reason       String // e.g. "signup:bonus", "shop:buy"
+  refId        String?
+  createdAt    DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+// A swap between two friends. Each side's offer is coins (aCoins/bCoins) plus TradeItem rows.
+// Any change to an offer bumps `version` and clears both confirmations; a confirm names the
+// version the player looked at, so nobody can agree to something that changed under them.
+// The second confirm does the whole swap in one transaction (services/trades.ts).
+model Trade {
+  id          String      @id @default(cuid())
+  userAId     String // who started it
+  userA       User        @relation("TradeA", fields: [userAId], references: [id], onDelete: Cascade)
+  userBId     String
+  userB       User        @relation("TradeB", fields: [userBId], references: [id], onDelete: Cascade)
+  status      String      @default("open") // open | done | cancelled
+  version     Int         @default(0)
+  aCoins      Int         @default(0)
+  bCoins      Int         @default(0)
+  aConfirmed  Boolean     @default(false)
+  bConfirmed  Boolean     @default(false)
+  changedById String? // who last changed an offer (or started the trade)
+  openKey     String?     @unique // "<lower id>:<higher id>" while open, null once closed: one open trade per pair
+  createdAt   DateTime
+  updatedAt   DateTime
+  closedAt    DateTime?
+  items       TradeItem[]
+
+  @@index([userAId, status])
+  @@index([userBId, status])
+}
+
+model TradeItem {
+  tradeId  String
+  trade    Trade  @relation(fields: [tradeId], references: [id], onDelete: Cascade)
+  ownerId  String // the side offering it (userAId or userBId)
+  itemId   String // data/items.json id
+  quantity Int
+
+  @@id([tradeId, ownerId, itemId])
+}

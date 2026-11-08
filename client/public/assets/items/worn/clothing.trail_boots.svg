@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 34">
+  <!-- Trail Boots: sturdy brown boots with yellow laces. -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M12 3 H 34 V 16 C 42 16, 47 20, 47 26 H 8 V 18 C 8 14, 10 12, 12 12 Z" fill="#9C6B43"/>
+    <path d="M62 3 H 84 V 16 C 92 16, 97 20, 97 26 H 58 V 18 C 58 14, 60 12, 62 12 Z" fill="#9C6B43"/>
+    <rect x="6" y="25" width="43" height="7" rx="3" fill="#4a3a33"/><rect x="56" y="25" width="43" height="7" rx="3" fill="#4a3a33"/>
+    <path d="M18 8 h12 M18 13 h12 M68 8 h12 M68 13 h12" fill="none" stroke="#FFD23F" stroke-width="2.4"/>
+    <path d="M12 3 H 34 M62 3 H 84" fill="none" stroke="#F15B5B" stroke-width="4"/>
+  </g>
+</svg>

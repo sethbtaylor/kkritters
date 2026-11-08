@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+  <defs>
+    <linearGradient id="boom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#F2B705"/></linearGradient>
+    <linearGradient id="inside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6D8"/><stop offset="1" stop-color="#F6D77C"/></linearGradient>
+    <linearGradient id="chrome" x1="0" x2="1"><stop offset="0" stop-color="#9F9AB8"/><stop offset=".5" stop-color="#F1EEF8"/><stop offset="1" stop-color="#8C88A3"/></linearGradient>
+    <clipPath id="boomClip"><path d="M92 74 L 28 66 C 20 66, 18 78, 26 80 L 92 94 Z"/></clipPath>
+  </defs>
+  <!-- tail fin -->
+  <path d="M34 70 L 20 36 C 18 30, 28 27, 32 33 L 50 68 Z" fill="url(#boom)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <!-- tail boom with bee stripes -->
+  <path d="M92 74 L 28 66 C 20 66, 18 78, 26 80 L 92 94 Z" fill="url(#boom)"/>
+  <g clip-path="url(#boomClip)" fill="#2a2350"><rect x="40" y="60" width="9" height="40"/><rect x="58" y="60" width="9" height="40"/><rect x="76" y="60" width="9" height="40"/></g>
+  <path d="M92 74 L 28 66 C 20 66, 18 78, 26 80 L 92 94" fill="none" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <!-- tail rotor, drawn as a blur -->
+  <circle cx="30" cy="48" r="15" fill="#fff" opacity=".5" stroke="#2a2350" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <circle cx="30" cy="48" r="4" fill="#FFD23F" stroke="#2a2350" stroke-width="2.4"/>
+  <!-- rotor mast -->
+  <rect x="131" y="14" width="10" height="20" rx="3" fill="url(#chrome)" stroke="#2a2350" stroke-width="3"/>
+  <!-- skids -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M112 128 L 104 148 M176 128 L 184 148" stroke="#2a2350" stroke-width="7"/>
+    <path d="M84 149 H 204 C 212 149, 217 143, 214 136" stroke="#2a2350" stroke-width="8"/>
+    <path d="M84 149 H 204 C 212 149, 217 143, 214 136" stroke="url(#chrome)" stroke-width="3"/>
+  </g>
+  <!-- cabin inside and seat back -->
+  <path d="M92 132 C 82 132, 78 120, 80 104 C 82 60, 104 30, 140 30 C 178 30, 204 62, 206 100 C 207 120, 198 132, 184 132 Z" fill="url(#inside)"/>
+  <rect x="96" y="62" width="22" height="56" rx="9" fill="#8C5B3A" stroke="#2a2350" stroke-width="3"/>
+</svg>

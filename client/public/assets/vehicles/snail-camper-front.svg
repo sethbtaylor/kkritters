@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9F5B8"/><stop offset=".55" stop-color="#A7DE76"/><stop offset="1" stop-color="#6FB84A"/></linearGradient>
+    <radialGradient id="shell" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#FFE0C2"/><stop offset=".6" stop-color="#F7A26B"/><stop offset="1" stop-color="#D9733F"/></radialGradient>
+    <radialGradient id="lamp" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFE27A"/></radialGradient>
+  </defs>
+  <!-- cab frame around the window -->
+  <path fill-rule="evenodd" d="M126 106 V 52 C 126 34, 140 24, 156 24 H 188 C 206 24, 218 38, 222 58 L 230 106 Z M138 102 V 56 C 138 44, 146 38, 156 38 H 186 C 196 38, 204 46, 208 60 L 214 102 Z" fill="url(#body)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M138 102 V 56 C 138 44, 146 38, 156 38 H 186 C 196 38, 204 46, 208 60 L 214 102 Z" fill="#CFEFFF" opacity=".25"/>
+  <path d="M146 54 C 148 46, 154 44, 162 44" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+  <!-- van body -->
+  <path d="M24 112 C 22 104, 28 98, 36 98 H 216 C 224 98, 230 104, 230 112 V 122 C 230 128, 226 132, 220 132 H 208 C 208 118, 198 108, 186 108 C 174 108, 164 118, 164 132 H 84 C 84 118, 74 108, 62 108 C 50 108, 40 118, 40 132 H 32 C 26 132, 24 128, 24 122 Z" fill="url(#body)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M132 104 H 222" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <!-- the curly shell -->
+  <circle cx="78" cy="68" r="46" fill="url(#shell)" stroke="#2a2350" stroke-width="4"/>
+  <path d="M80 70 C 80 62, 92 62, 92 72 C 92 86, 70 88, 66 72 C 62 54, 94 48, 102 70 C 110 94, 76 110, 56 94 C 38 80, 44 42, 76 36" fill="none" stroke="#2a2350" stroke-width="4" stroke-linecap="round"/>
+  <path d="M52 50 C 58 42, 66 38, 74 36" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <circle cx="222" cy="114" r="6" fill="url(#lamp)" stroke="#2a2350" stroke-width="3"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 170">
+  <!-- Street lamp. -->
+  <g stroke="#2a2350" stroke-width="3" stroke-linejoin="round">
+    <rect x="20" y="40" width="8" height="122" rx="3" fill="#5a547a"/>
+    <rect x="12" y="156" width="24" height="12" rx="4" fill="#5a547a"/>
+    <path d="M10 40l4-20h20l4 20z" fill="#fff1b8"/>
+    <path d="M12 20h24l-4-10H16z" fill="#5a547a"/>
+  </g>
+  <circle cx="24" cy="30" r="5" fill="#ffd23f"/>
+</svg>

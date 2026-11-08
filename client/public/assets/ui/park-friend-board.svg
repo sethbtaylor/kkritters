@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120">
+  <!-- The park's friend board: a painted wooden board with snapshots of pals pinned up. -->
+  <rect x="4" y="4" width="172" height="112" rx="10" fill="#7BC67E" stroke="#2a2350" stroke-width="3.5"/>
+  <rect x="14" y="26" width="152" height="80" rx="5" fill="#FFF6E0" stroke="#2a2350" stroke-width="2.5"/>
+  <!-- heart on the top rail -->
+  <path d="M90 22 C84 16 76 12 76 7.5 C76 3 83 2 90 8 C97 2 104 3 104 7.5 C104 12 96 16 90 22 Z" fill="#FF6FA8" stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round" transform="translate(0 2)"/>
+  <!-- snapshots -->
+  <g stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="24" y="36" width="34" height="40" rx="3" fill="#FFF" transform="rotate(-5 41 56)"/>
+    <rect x="66" y="34" width="34" height="40" rx="3" fill="#FFF" transform="rotate(4 83 54)"/>
+    <rect x="108" y="36" width="34" height="40" rx="3" fill="#FFF" transform="rotate(-3 125 56)"/>
+  </g>
+  <g stroke="#2a2350" stroke-width="2">
+    <rect x="28" y="40" width="26" height="24" rx="2" fill="#C2ECFF" transform="rotate(-5 41 56)"/>
+    <rect x="70" y="38" width="26" height="24" rx="2" fill="#FFF1B8" transform="rotate(4 83 54)"/>
+    <rect x="112" y="40" width="26" height="24" rx="2" fill="#FFD6EC" transform="rotate(-3 125 56)"/>
+  </g>
+  <!-- little round pet faces in each snapshot -->
+  <g stroke="#2a2350" stroke-width="2">
+    <g transform="rotate(-5 41 56)"><circle cx="41" cy="54" r="7" fill="#E9B98A"/><circle cx="35" cy="48" r="3" fill="#E9B98A"/><circle cx="47" cy="48" r="3" fill="#E9B98A"/></g>
+    <g transform="rotate(4 83 54)"><circle cx="83" cy="52" r="7" fill="#B0B0C8"/><path d="M77 47 L78 41 L82 46 M89 47 L88 41 L84 46" fill="#B0B0C8" stroke-linejoin="round"/></g>
+    <g transform="rotate(-3 125 56)"><circle cx="125" cy="54" r="7" fill="#F7F1E6"/><ellipse cx="120" cy="45" rx="2.4" ry="5" fill="#F7F1E6"/><ellipse cx="130" cy="45" rx="2.4" ry="5" fill="#F7F1E6"/></g>
+  </g>
+  <!-- pins -->
+  <g fill="#E5484D" stroke="#2a2350" stroke-width="1.6">
+    <circle cx="41" cy="37" r="3.4"/><circle cx="83" cy="35" r="3.4"/><circle cx="125" cy="37" r="3.4"/>
+  </g>
+  <!-- small hearts along the bottom -->
+  <g fill="#FF6FA8" stroke="#2a2350" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M52 96 C49 93 45 91 45 88.5 C45 86 49 85.5 52 88.5 C55 85.5 59 86 59 88.5 C59 91 55 93 52 96 Z"/>
+    <path d="M90 98 C87 95 83 93 83 90.5 C83 88 87 87.5 90 90.5 C93 87.5 97 88 97 90.5 C97 93 93 95 90 98 Z"/>
+    <path d="M128 96 C125 93 121 91 121 88.5 C121 86 125 85.5 128 88.5 C131 85.5 135 86 135 88.5 C135 91 131 93 128 96 Z"/>
+  </g>
+</svg>

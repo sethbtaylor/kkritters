@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Small spin wheel for the Games page card. -->
+  <g stroke="#2a2350" stroke-width="2" stroke-linejoin="round">
+    <path d="M32 36V12a24 24 0 0 1 20.78 12z" fill="#ffd23f"/>
+    <path d="M32 36l20.78-12a24 24 0 0 1 0 24z" fill="#5bc8f5"/>
+    <path d="M32 36l20.78 12A24 24 0 0 1 32 60z" fill="#f15bb5"/>
+    <path d="M32 36v24a24 24 0 0 1-20.78-12z" fill="#3ddc97"/>
+    <path d="M32 36L11.22 48a24 24 0 0 1 0-24z" fill="#ff8c42"/>
+    <path d="M32 36L11.22 24A24 24 0 0 1 32 12z" fill="#9b5de5"/>
+  </g>
+  <circle cx="32" cy="36" r="24" fill="none" stroke="#2a2350" stroke-width="3.5"/>
+  <circle cx="32" cy="36" r="5.5" fill="#fff8ec" stroke="#2a2350" stroke-width="3"/>
+  <path d="M25 3h14l-7 13z" fill="#ff5a6e" stroke="#2a2350" stroke-width="3" stroke-linejoin="round"/>
+</svg>

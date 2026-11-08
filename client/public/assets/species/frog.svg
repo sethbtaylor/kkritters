@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="frogskin" cx="40%" cy="30%" r="80%">
+      <stop offset="0" style="stop-color:var(--pet-main, #7BC96F)"/>
+      <stop offset=".62" style="stop-color:var(--pet-main, #7BC96F)"/>
+      <stop offset="1" style="stop-color:var(--pet-shade, #4E9A45)"/>
+    </radialGradient>
+    <radialGradient id="frogshine">
+      <stop offset="0" stop-color="#fff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="100" cy="193" rx="58" ry="6" fill="#2a2350" opacity=".12"/>
+  <!-- back legs folded at the sides -->
+  <g stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round">
+    <path d="M70 150 C 44 146, 34 166, 42 182 C 48 190, 62 190, 74 186 Z" fill="url(#frogskin)"/>
+    <path d="M130 150 C 156 146, 166 166, 158 182 C 152 190, 138 190, 126 186 Z" fill="url(#frogskin)"/>
+  </g>
+  <!-- body -->
+  <path d="M64 188 C 56 160, 70 128, 100 128 C 130 128, 144 160, 136 188 Z" fill="url(#frogskin)" stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round"/>
+  <ellipse cx="100" cy="166" rx="24" ry="20" fill="#FFF7D6" opacity=".85"/>
+  <!-- webbed feet -->
+  <g style="fill:var(--pet-main, #7BC96F)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round">
+    <path d="M66 196 C 62 190, 70 182, 82 182 C 94 182, 100 190, 96 196 l-5 -3 -5 3 -5 -3 -5 3 -5 -3 z"/>
+    <path d="M104 196 C 100 190, 106 182, 118 182 C 130 182, 138 190, 134 196 l-5 -3 -5 3 -5 -3 -5 3 -5 -3 z"/>
+  </g>
+  <!-- front arms -->
+  <g stroke="#2a2350" stroke-width="4" stroke-linejoin="round">
+    <path d="M78 140 C 66 146, 60 158, 62 168 C 64 176, 74 176, 76 168 C 78 160, 82 152, 86 148 Z" fill="url(#frogskin)"/>
+    <path d="M122 140 C 134 146, 140 158, 138 168 C 136 176, 126 176, 124 168 C 122 160, 118 152, 114 148 Z" fill="url(#frogskin)"/>
+  </g>
+  <!-- wide head with bulging eyes on top -->
+  <path d="M100 66 C 140 66, 166 82, 166 104 C 166 124, 140 136, 100 136 C 60 136, 34 124, 34 104 C 34 82, 60 66, 100 66 Z" fill="url(#frogskin)" stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round"/>
+  <g stroke="#2a2350" stroke-width="4.5">
+    <circle cx="68" cy="66" r="23" fill="url(#frogskin)"/>
+    <circle cx="132" cy="66" r="23" fill="url(#frogskin)"/>
+  </g>
+  <ellipse cx="100" cy="92" rx="20" ry="7" fill="url(#frogshine)"/>
+  <!-- spots -->
+  <g style="fill:var(--pet-shade, #4E9A45)" opacity=".7">
+    <circle cx="100" cy="80" r="5"/><circle cx="88" cy="74" r="3"/><circle cx="114" cy="76" r="3.5"/>
+    <circle cx="46" cy="104" r="4"/><circle cx="154" cy="106" r="4"/><circle cx="84" cy="144" r="3.5"/><circle cx="118" cy="146" r="3"/>
+  </g>
+  <!-- face -->
+  <g class="kk-eyes">
+    <circle cx="68" cy="65" r="15" fill="#fff" stroke="#2a2350" stroke-width="3"/>
+    <ellipse cx="68" cy="66" rx="9" ry="10" fill="#2a2350"/>
+    <circle cx="72" cy="61" r="3.6" fill="#fff"/>
+    <circle cx="132" cy="65" r="15" fill="#fff" stroke="#2a2350" stroke-width="3"/>
+    <ellipse cx="132" cy="66" rx="9" ry="10" fill="#2a2350"/>
+    <circle cx="136" cy="61" r="3.6" fill="#fff"/>
+  </g>
+  <g class="kk-eyes-closed" opacity="0" fill="none" stroke="#2a2350" stroke-width="3.4" stroke-linecap="round"><path d="M57 66 q11 8 22 0"/><path d="M121 66 q11 8 22 0"/></g>
+  <ellipse cx="54" cy="114" rx="9" ry="5" fill="#FF7AA8" opacity=".45"/>
+  <ellipse cx="146" cy="114" rx="9" ry="5" fill="#FF7AA8" opacity=".45"/>
+  <circle cx="93" cy="98" r="2" fill="#2a2350"/><circle cx="107" cy="98" r="2" fill="#2a2350"/>
+  <path d="M62 110 C 80 126, 120 126, 138 110" fill="none" stroke="#2a2350" stroke-width="3.4" stroke-linecap="round"/>
+</svg>

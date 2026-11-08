@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160">
+  <defs>
+    <radialGradient id="tire" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#5A547A"/><stop offset="1" stop-color="#2E2948"/></radialGradient>
+    <linearGradient id="inside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3E2"/><stop offset="1" stop-color="#F3CFA6"/></linearGradient>
+  </defs>
+  <ellipse cx="122" cy="152" rx="106" ry="7" fill="#2a2350" opacity=".14"/>
+  <!-- eye stalks on the roof -->
+  <g fill="none" stroke="#2a2350" stroke-width="5" stroke-linecap="round">
+    <path d="M168 30 C 166 22, 162 16, 160 12"/>
+    <path d="M190 30 C 192 22, 196 16, 200 12"/>
+  </g>
+  <g fill="none" stroke="#B9E58A" stroke-width="2" stroke-linecap="round">
+    <path d="M168 30 C 166 22, 162 16, 160 12"/>
+    <path d="M190 30 C 192 22, 196 16, 200 12"/>
+  </g>
+  <g stroke="#2a2350" stroke-width="3"><circle cx="159" cy="10" r="7" fill="#fff"/><circle cx="201" cy="10" r="7" fill="#fff"/></g>
+  <circle cx="161" cy="10" r="3" fill="#2a2350"/>
+  <circle cx="203" cy="10" r="3" fill="#2a2350"/>
+  <!-- inside the cab -->
+  <path d="M134 104 V 54 C 134 40, 144 32, 156 32 H 186 C 200 32, 210 44, 214 60 L 222 104 Z" fill="url(#inside)"/>
+  <!-- wheels -->
+  <g stroke="#2a2350" stroke-width="4">
+    <circle cx="62" cy="130" r="20" fill="url(#tire)"/>
+    <circle cx="186" cy="130" r="20" fill="url(#tire)"/>
+    <circle cx="62" cy="130" r="8" fill="#B9E58A"/>
+    <circle cx="186" cy="130" r="8" fill="#B9E58A"/>
+  </g>
+  <circle cx="59" cy="127" r="2.6" fill="#fff" opacity=".8"/>
+  <circle cx="183" cy="127" r="2.6" fill="#fff" opacity=".8"/>
+</svg>

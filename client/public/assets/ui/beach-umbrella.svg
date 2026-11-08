@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 170">
+  <!-- Beach umbrella over a striped towel. -->
+  <ellipse cx="100" cy="160" rx="84" ry="8" fill="#2a2350" opacity=".12"/>
+  <g stroke="#2a2350" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 138 L 170 138 L 158 160 L 18 160 Z" fill="#5BC8F5"/>
+    <path d="M50 138 L 40 160 M 78 138 L 70 160 M 106 138 L 100 160 M 134 138 L 128 160" fill="none" stroke="#fff" stroke-width="7"/>
+    <path d="M30 138 L 170 138 L 158 160 L 18 160 Z" fill="none"/>
+    <path d="M100 150 L 104 30" fill="none" stroke-width="5"/>
+    <path d="M22 62 C 40 14, 166 14, 184 62 C 166 54, 150 54, 136 62 C 122 54, 108 54, 103 62 C 96 54, 82 54, 70 62 C 56 54, 40 54, 22 62 Z" fill="#F15B5B"/>
+    <path d="M70 62 C 72 34, 88 20, 103 18 C 94 30, 100 50, 103 62 C 96 54, 82 54, 70 62 Z M136 62 C 134 34, 120 22, 103 18 C 116 30, 114 50, 103 62 C 108 54, 122 54, 136 62 Z" fill="#fff"/>
+    <circle cx="103" cy="16" r="5" fill="#FFD23F"/>
+  </g>
+</svg>
