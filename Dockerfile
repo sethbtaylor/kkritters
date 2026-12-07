@@ -65,7 +65,6 @@ COPY --from=build /app/client/dist client/dist
 
 RUN mkdir -p /data && chown node:node /data
 USER node
-VOLUME /data
 WORKDIR /app/server
 EXPOSE 3001
 
