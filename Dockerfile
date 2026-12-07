@@ -63,8 +63,7 @@ COPY --from=build /app/server/data server/data
 COPY --from=build /app/server/dist server/dist
 COPY --from=build /app/client/dist client/dist
 
-RUN mkdir -p /data && chown node:node /data
-USER node
+RUN mkdir -p /data
 WORKDIR /app/server
 EXPOSE 3001
 
