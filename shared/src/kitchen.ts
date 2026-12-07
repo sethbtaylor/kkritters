@@ -42,7 +42,7 @@ export function sameOrder(order: string[][], made: readonly string[]) {
   return have.size === made.length && want.every((id) => have.has(id));
 }
 
-/** How many of the served orders were right. */
-export function countRightOrders(game: Pick<KitchenMinigame, 'steps'>, seed: number, served: readonly (readonly string[])[]) {
-  return served.filter((made, i) => sameOrder(kitchenOrder(game, seed, i), made)).length;
+/** How many of the served orders were right. `served[i]` is what customer i got (null = nothing). */
+export function countRightOrders(game: Pick<KitchenMinigame, 'steps'>, seed: number, served: readonly (readonly string[] | null)[]) {
+  return served.filter((made, i) => made !== null && sameOrder(kitchenOrder(game, seed, i), made)).length;
 }

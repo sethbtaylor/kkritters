@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 34">
+  <!-- Flower Flip-Flops -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g>
+    <path d="M4 26 C 4 22, 10 20, 26 20 C 42 20, 48 22, 48 26 C 48 30, 42 31, 26 31 C 10 31, 4 30, 4 26 Z" fill="#5BC8F5"/>
+    <path d="M14 22 L 26 11 L 38 22" fill="none" stroke-width="6"/>
+    <path d="M14 22 L 26 11 L 38 22" fill="none" stroke="#FFD23F" stroke-width="2.5"/>
+    <g fill="#FF7EB0" stroke-width="1.5"><circle cx="22" cy="10" r="3"/><circle cx="30" cy="10" r="3"/><circle cx="26" cy="6" r="3"/><circle cx="26" cy="14" r="3"/></g>
+    <circle cx="26" cy="10" r="2.2" fill="#FFD23F" stroke-width="1.5"/></g>
+    <g transform="translate(50 0)">
+    <path d="M4 26 C 4 22, 10 20, 26 20 C 42 20, 48 22, 48 26 C 48 30, 42 31, 26 31 C 10 31, 4 30, 4 26 Z" fill="#5BC8F5"/>
+    <path d="M14 22 L 26 11 L 38 22" fill="none" stroke-width="6"/>
+    <path d="M14 22 L 26 11 L 38 22" fill="none" stroke="#FFD23F" stroke-width="2.5"/>
+    <g fill="#FF7EB0" stroke-width="1.5"><circle cx="22" cy="10" r="3"/><circle cx="30" cy="10" r="3"/><circle cx="26" cy="6" r="3"/><circle cx="26" cy="14" r="3"/></g>
+    <circle cx="26" cy="10" r="2.2" fill="#FFD23F" stroke-width="1.5"/></g>
+  </g>
+</svg>

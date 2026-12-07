@@ -16,9 +16,9 @@ const priceOf = (id: string) => getGameData().itemsById.get(id)!.price;
 const setPrice = (ids: string[]) => Math.round((ids.reduce((s, id) => s + priceOf(id), 0) * (100 - pack().discountPercent)) / 100);
 
 describe('theme sets', () => {
-  it('ships three sets that are cheaper together than one piece at a time', () => {
+  it('ships five sets that are cheaper together than one piece at a time', () => {
     const { themes } = getGameData();
-    expect(themes.map((t) => t.id)).toEqual(['princess', 'jungle', 'pirate']);
+    expect(themes.map((t) => t.id)).toEqual(['princess', 'jungle', 'pirate', 'kitchen', 'backyard']);
     for (const t of themes) {
       const separate = t.itemIds.reduce((s, id) => s + priceOf(id), 0);
       expect(t.discountPercent).toBeGreaterThan(0);

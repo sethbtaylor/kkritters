@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 200">
+  <!-- Frosty Fridge: a rounded mint fridge with a freezer door, chrome handles and magnets. -->
+  <defs>
+    <linearGradient id="mint" x1="0" x2="1"><stop offset="0" stop-color="#8FDDBF"/><stop offset=".5" stop-color="#C6F3E0"/><stop offset="1" stop-color="#7FD0B1"/></linearGradient>
+  </defs>
+  <ellipse cx="50" cy="194" rx="44" ry="5" fill="#2a2350" opacity=".13"/>
+  <rect x="14" y="182" width="12" height="10" rx="3" fill="#6E688C" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="74" y="182" width="12" height="10" rx="3" fill="#6E688C" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="8" y="12" width="84" height="174" rx="18" fill="url(#mint)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M8 66 H 92" fill="none" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="16" y="22" width="8" height="34" rx="4" fill="#fff" opacity=".55"/>
+  <rect x="16" y="76" width="8" height="96" rx="4" fill="#fff" opacity=".45"/>
+  <rect x="74" y="28" width="7" height="28" rx="3.5" fill="#E9ECF5" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="74" y="78" width="7" height="46" rx="3.5" fill="#E9ECF5" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <g transform="rotate(-6 40 120)"><rect x="28" y="104" width="28" height="32" rx="2" fill="#FFFDF5" stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M33 114 h18 M33 121 h14 M33 128 h17" stroke="#C9C3DD" stroke-width="2"/></g>
+  <circle cx="42" cy="104" r="4" fill="#E5484D" stroke="#2a2350" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M58 92 l2.4 5 5.4.6 -4 3.7 1.1 5.4 -4.9 -2.7 -4.9 2.7 1.1 -5.4 -4 -3.7 5.4 -.6 Z" fill="#FFD23F" stroke="#2a2350" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M60 150 c -6 -6 -12 0 -6 6 l 6 6 6 -6 c 6 -6 0 -12 -6 -6 Z" fill="#FF7EB0" stroke="#2a2350" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="34" cy="40" r="4.5" fill="#5BC8F5" stroke="#2a2350" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

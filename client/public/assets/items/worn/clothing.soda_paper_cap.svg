@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60">
+  <!-- Soda Fountain Cap -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M10 52 L 22 24 C 38 14, 62 14, 78 24 L 90 52 C 64 46, 36 46, 10 52 Z" fill="#fff"/>
+    <path d="M14 44 C 38 38, 62 38, 86 44 L 88 50 C 62 44, 38 44, 12 50 Z" fill="#FF7EB0" stroke-width="2.5"/>
+    <path d="M50 18 V 40" fill="none" stroke-width="2"/>
+    <circle cx="38" cy="30" r="5" fill="#5BC8F5" stroke-width="2"/><circle cx="46" cy="25" r="2.5" fill="#5BC8F5" stroke-width="1.5"/>
+  </g>
+</svg>

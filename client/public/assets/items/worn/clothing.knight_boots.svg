@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 34">
+  <!-- Knight's Boots -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g>
+    <path d="M10 3 H 34 V 13 C 42 13, 48 17, 48 23 H 6 V 13 C 6 7, 8 3, 10 3 Z" fill="#C9CEDA"/>
+    <path d="M7 9 H 35 M7 15 H 42" fill="none" stroke="#8A91A8" stroke-width="2.4"/>
+    <path d="M12 5 h 10" stroke="#fff" stroke-width="2.5" opacity=".8"/>
+    <rect x="5" y="22" width="44" height="9" rx="4" fill="#6E688C"/>
+    <g fill="#FFD23F" stroke-width="1.4"><circle cx="31" cy="6" r="2"/><circle cx="40" cy="18" r="2"/></g></g>
+    <g transform="translate(50 0)">
+    <path d="M10 3 H 34 V 13 C 42 13, 48 17, 48 23 H 6 V 13 C 6 7, 8 3, 10 3 Z" fill="#C9CEDA"/>
+    <path d="M7 9 H 35 M7 15 H 42" fill="none" stroke="#8A91A8" stroke-width="2.4"/>
+    <path d="M12 5 h 10" stroke="#fff" stroke-width="2.5" opacity=".8"/>
+    <rect x="5" y="22" width="44" height="9" rx="4" fill="#6E688C"/>
+    <g fill="#FFD23F" stroke-width="1.4"><circle cx="31" cy="6" r="2"/><circle cx="40" cy="18" r="2"/></g></g>
+  </g>
+</svg>

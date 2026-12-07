@@ -40,5 +40,39 @@
       "decor.wall_little_anchors",
       "decor.floor_ship_deck"
     ]
+  },
+  {
+    "id": "kitchen",
+    "name": "Cozy Kitchen",
+    "description": "A homey kitchen with a fridge full of snacks, a bubbling stove, a big sink and a checkered table.",
+    "discountPercent": 25,
+    "itemIds": [
+      "furniture.bubbling_stove",
+      "furniture.frosty_fridge",
+      "furniture.splashy_sink",
+      "furniture.butcher_block",
+      "furniture.checkered_table",
+      "furniture.ladderback_chair",
+      "furniture.spice_rack",
+      "furniture.hanging_pots",
+      "decor.floor_checker"
+    ]
+  },
+  {
+    "id": "backyard",
+    "name": "Backyard Fun",
+    "description": "Everything for a sunny garden: a swing, a paddling pool, a picnic table and a bird bath.",
+    "discountPercent": 25,
+    "itemIds": [
+      "furniture.rope_swing",
+      "furniture.paddling_pool",
+      "furniture.picnic_table",
+      "furniture.bird_bath",
+      "furniture.deck_chair",
+      "furniture.garden_gnome",
+      "furniture.picket_fence",
+      "furniture.birdhouse",
+      "decor.floor_grass"
+    ]
   }
 ]

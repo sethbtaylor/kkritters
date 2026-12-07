@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 56">
+  <!-- Pizza Apron -->
+  <defs>
+    <clipPath id="body"><path d="M30 3 L12 11 L3 27 L17 33 L23 25 V 54 H 77 V 25 L83 33 L97 27 L88 11 L70 3 C 64 10, 36 10, 30 3 Z"/></clipPath>
+  </defs>
+  <path d="M30 3 L12 11 L3 27 L17 33 L23 25 V 54 H 77 V 25 L83 33 L97 27 L88 11 L70 3 C 64 10, 36 10, 30 3 Z" fill="#FFFFFF"/>
+  <g clip-path="url(#body)" stroke="none"></g>
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 3 L12 11 L3 27 L17 33 L23 25 V 54 H 77 V 25 L83 33 L97 27 L88 11 L70 3 C 64 10, 36 10, 30 3 Z" fill="none"/>
+    <path d="M36 7 C 42 13, 58 13, 64 7" fill="none" stroke-width="2.5"/>
+    <path d="M38 10 L 34 20 M62 10 L 66 20" fill="none" stroke="#E5484D" stroke-width="3"/>
+    <path d="M32 20 H 68 V 54 H 32 Z" fill="#E5484D"/>
+    <rect x="40" y="34" width="20" height="13" rx="2" fill="#F27076" stroke-width="2.5"/>
+    <path d="M43 37 H 57 L 50 46 Z" fill="#FFD23F" stroke-width="2"/><circle cx="48" cy="39.5" r="1.4" fill="#C2362B" stroke="none"/><circle cx="52.5" cy="40" r="1.4" fill="#C2362B" stroke="none"/>
+  </g>
+</svg>

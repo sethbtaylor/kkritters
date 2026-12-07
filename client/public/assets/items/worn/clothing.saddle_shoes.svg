@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 34">
+  <!-- Saddle Shoes -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <g>
+    <path d="M8 14 C 8 9, 12 7, 18 7 H 30 C 40 7, 46 13, 47 22 H 6 Z" fill="#fff"/>
+    <path d="M18 7 H 30 C 33 11, 33 18, 31 22 H 17 C 15 18, 15 11, 18 7 Z" fill="#3A3450"/>
+    <path d="M20 12 h 8 M20 16 h 8" stroke="#fff" stroke-width="1.8"/>
+    <rect x="5" y="21" width="44" height="9" rx="4" fill="#E5484D"/></g>
+    <g transform="translate(50 0)">
+    <path d="M8 14 C 8 9, 12 7, 18 7 H 30 C 40 7, 46 13, 47 22 H 6 Z" fill="#fff"/>
+    <path d="M18 7 H 30 C 33 11, 33 18, 31 22 H 17 C 15 18, 15 11, 18 7 Z" fill="#3A3450"/>
+    <path d="M20 12 h 8 M20 16 h 8" stroke="#fff" stroke-width="1.8"/>
+    <rect x="5" y="21" width="44" height="9" rx="4" fill="#E5484D"/></g>
+  </g>
+</svg>

@@ -36,6 +36,7 @@ import { collectPay, getJobs, quitJob, startJob } from '../services/jobs.ts';
 import { listInventory } from '../services/inventory.ts';
 import { getMail, markMailRead, sendMail } from '../services/mail.ts';
 import { answerTrivia, finishGame, listGameProgress, startGame } from '../services/minigames.ts';
+import { getSeason } from '../services/season.ts';
 import { listNeighborhood, listParkPlayers, visitHome } from '../services/park.ts';
 import { adoptPet, careForPet, cuddlePet, getPet, listPets, treatPet, useFurniture, type CareAction } from '../services/pets.ts';
 import { buyItem, buyThemePack } from '../services/shop.ts';
@@ -273,6 +274,11 @@ export function gameRoutes() {
 
   router.post('/wheel/spin', async (req, res) => {
     res.json(await spinWheel(currentUser(req).id));
+  });
+
+  // ---- the town's season (calendar, or set with npm run season) ----
+  router.get('/season', async (_req, res) => {
+    res.json(await getSeason());
   });
 
   // ---- minigames ----

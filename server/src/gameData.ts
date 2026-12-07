@@ -188,6 +188,9 @@ export function loadGameData(dir = DATA_DIR): GameData {
           problems.push(`minigames.json: "${game.id}" step "${step.id}" needs min <= max <= its number of options`);
         }
       }
+      if (game.ovens && game.ovens.burnSeconds <= game.ovens.bakeSeconds) {
+        problems.push(`minigames.json: "${game.id}" ovens.burnSeconds must be more than bakeSeconds`);
+      }
     }
   }
 

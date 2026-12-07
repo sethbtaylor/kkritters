@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 150">
+  <!-- Ladderback Chair: a wooden chair with three back slats and a red dotted cushion. -->
+  <defs>
+    <linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#9C6B43"/><stop offset=".5" stop-color="#D9A06A"/><stop offset="1" stop-color="#8C5B3A"/></linearGradient>
+  </defs>
+  <ellipse cx="50" cy="144" rx="40" ry="5" fill="#2a2350" opacity=".13"/>
+  <rect x="18" y="8" width="10" height="134" rx="4" fill="url(#wood)" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="72" y="8" width="10" height="134" rx="4" fill="url(#wood)" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="23" cy="8" r="5" fill="#D9A06A" stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="77" cy="8" r="5" fill="#D9A06A" stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="24" y="22" width="52" height="9" rx="4" fill="#C98A52" stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="24" y="40" width="52" height="9" rx="4" fill="#C98A52" stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="24" y="58" width="52" height="9" rx="4" fill="#C98A52" stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M8 88 H 92 L 86 102 H 14 Z" fill="#B9784A" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="10" y="76" width="80" height="16" rx="8" fill="#F15B5B" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#fff"><circle cx="24" cy="84" r="2"/><circle cx="38" cy="82" r="2"/><circle cx="52" cy="85" r="2"/><circle cx="66" cy="82" r="2"/><circle cx="78" cy="85" r="2"/></g>
+  <rect x="16" y="100" width="10" height="44" rx="4" fill="url(#wood)" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="74" y="100" width="10" height="44" rx="4" fill="url(#wood)" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="24" y="124" width="52" height="7" rx="3" fill="#C98A52" stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

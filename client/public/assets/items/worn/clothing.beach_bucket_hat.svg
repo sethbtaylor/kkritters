@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60">
+  <!-- Daisy Bucket Hat -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M26 40 C 26 18, 36 10, 50 10 C 64 10, 74 18, 74 40 Z" fill="#4FC3C9"/>
+    <path d="M26 34 C 40 38, 60 38, 74 34 L 74 40 C 60 43, 40 43, 26 40 Z" fill="#fff" stroke-width="2.5"/>
+    <path d="M6 52 C 14 40, 30 37, 50 37 C 70 37, 86 40, 94 52 C 76 57, 24 57, 6 52 Z" fill="#3AA9B0"/>
+    <g stroke-width="1.5"><circle cx="36" cy="22" r="3" fill="#fff"/><circle cx="44" cy="22" r="3" fill="#fff"/><circle cx="40" cy="18" r="3" fill="#fff"/><circle cx="40" cy="26" r="3" fill="#fff"/><circle cx="40" cy="22" r="2.4" fill="#FFD23F"/></g>
+    <g stroke-width="1.5"><circle cx="56" cy="25" r="3" fill="#fff"/><circle cx="64" cy="25" r="3" fill="#fff"/><circle cx="60" cy="21" r="3" fill="#fff"/><circle cx="60" cy="29" r="3" fill="#fff"/><circle cx="60" cy="25" r="2.4" fill="#FFD23F"/></g>
+  </g>
+</svg>

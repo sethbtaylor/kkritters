@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import type { LoginRequest, RegisterRequest, UserDTO } from '@kk/shared';
+import { passwordSchema, type LoginRequest, type RegisterRequest, type UserDTO } from '@kk/shared';
 import { Prisma, prisma, type User } from '../db.ts';
 import { getGameData } from '../gameData.ts';
 import { clock } from '../lib/clock.ts';
@@ -70,6 +70,23 @@ export async function registerUser(input: RegisterRequest) {
     if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') throw usernameTaken();
     throw err;
   }
+}
+
+/**
+ * Gives a player a new password (for a grown-up helping someone who forgot theirs) and signs
+ * them out everywhere, so the old password and any old logins stop working.
+ */
+export async function setPassword(username: string, password: string) {
+  const parsed = passwordSchema.safeParse(password);
+  if (!parsed.success) throw badRequest(parsed.error.issues[0]!.message);
+  const user = await prisma.user.findUnique({ where: { username: username.toLowerCase() } });
+  if (!user) throw new AppError(404, 'not_found', `No player named "${username}".`);
+  const passwordHash = await bcrypt.hash(password, bcryptRounds());
+  const [, signedOut] = await prisma.$transaction([
+    prisma.user.update({ where: { id: user.id }, data: { passwordHash } }),
+    prisma.session.deleteMany({ where: { userId: user.id } }),
+  ]);
+  return { user, signedOut: signedOut.count };
 }
 
 export async function loginUser(input: LoginRequest) {

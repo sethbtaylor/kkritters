@@ -56,7 +56,7 @@
     "kind": "kitchen",
     "look": "pizza",
     "name": "Pizza Shift",
-    "description": "Work the counter at Toasty Paws Pizza! Each customer wants a different pizza. Pick the sauce, cheese and toppings on their ticket, then bake it. Every pizza made just right pays.",
+    "description": "Work the counter at Toasty Paws Pizza! Customers line up and order. Drag sauce, cheese and toppings onto the dough, slide the pizza into an oven, and hand it over when it is golden. Leave it in too long and it burns!",
     "art": "place-pizza-oven",
     "serveLabel": "Bake & serve",
     "steps": [
@@ -150,13 +150,19 @@
         ]
       }
     ],
-    "roundSeconds": 90,
-    "coinsPerOrder": 5,
+    "maxTickets": 3,
+    "ovens": {
+      "count": 3,
+      "bakeSeconds": 8,
+      "burnSeconds": 16
+    },
+    "roundSeconds": 120,
+    "coinsPerOrder": 6,
     "maxCoinsPerRound": 60,
     "dailyCap": 200,
     "minSeconds": 15,
-    "maxSeconds": 240,
-    "maxOrdersPerMinute": 20
+    "maxSeconds": 300,
+    "maxOrdersPerMinute": 30
   },
   {
     "id": "soda_shift",

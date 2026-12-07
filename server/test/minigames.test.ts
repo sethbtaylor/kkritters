@@ -226,6 +226,18 @@ describe('shop shifts (kitchen games)', () => {
     expect(await ledgerTotal(player.id)).toBe(result.coins);
   });
 
+  it('pays pizzas served out of order and skips orders never served (null)', async () => {
+    const player = await createPlayer();
+    const game = getGameData().minigames.find((g): g is KitchenMinigame => g.kind === 'kitchen' && !!g.ovens)!;
+    const round = await playFor(player.id, game.id, 90);
+    const right = madeRight(game, round.seed, 4);
+    // Customer 1 got nothing (burnt pizza), customer 2 a pizza nobody ordered.
+    const served = [right[0]!, null, ['not_on_the_menu'], right[3]!];
+    const result = await finishGame(player.id, game.id, round.sessionId, undefined, undefined, served);
+    expect(result.score).toBe(2);
+    expect(result.earned).toBe(2 * game.coinsPerOrder);
+  });
+
   it('rejects shifts that are too short or have too many orders', async () => {
     const player = await createPlayer();
     const game = kitchen();

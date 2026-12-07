@@ -16,7 +16,9 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "invite": "tsx scripts/create-invite.ts",
-    "grant": "tsx scripts/grant-coins.ts"
+    "grant": "tsx scripts/grant-coins.ts",
+    "season": "tsx scripts/set-season.ts",
+    "reset-password": "tsx scripts/reset-password.ts"
   },
   "dependencies": {
     "@kk/shared": "*",

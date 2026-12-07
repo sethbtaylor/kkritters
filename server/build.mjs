@@ -1,5 +1,5 @@
 // Bundles the server (plus the TypeScript-only @kk/shared package) into dist/index.js,
-// and the admin scripts into dist/create-invite.js + dist/grant-coins.js (used in Docker).
+// and the admin scripts into dist/create-invite.js, dist/grant-coins.js, dist/set-season.js and dist/reset-password.js (used in Docker).
 // Real npm dependencies stay external and are loaded from node_modules at runtime.
 import { readFileSync } from 'node:fs';
 import { build } from 'esbuild';
@@ -12,6 +12,8 @@ await build({
     index: 'src/index.ts',
     'create-invite': 'scripts/create-invite.ts',
     'grant-coins': 'scripts/grant-coins.ts',
+    'set-season': 'scripts/set-season.ts',
+    'reset-password': 'scripts/reset-password.ts',
   },
   outdir: 'dist',
   bundle: true,

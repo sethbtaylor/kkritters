@@ -228,6 +228,16 @@ export const minigameSchema = z.discriminatedUnion('kind', [
     /** The button that hands the order over, e.g. "Bake & serve". */
     serveLabel: z.string().min(1),
     steps: z.array(kitchenStepSchema).min(1).max(5),
+    /** How many customers can have an order open at once (they wait at the pickup spot). */
+    maxTickets: z.number().int().min(1).max(4).default(1),
+    /** Pizza: what you make goes into an oven. Ready after bakeSeconds, burnt after burnSeconds. */
+    ovens: z
+      .strictObject({
+        count: z.number().int().min(1).max(4),
+        bakeSeconds: z.number().positive(),
+        burnSeconds: z.number().positive(),
+      })
+      .optional(),
     roundSeconds: z.number().positive(),
     /** Coins for each order made exactly right. Wrong orders pay nothing. */
     coinsPerOrder: z.number().int().min(0),

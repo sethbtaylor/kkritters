@@ -72,7 +72,7 @@ function GameRunner({ game }: { game: Minigame }) {
     }
   };
 
-  const end = (round: StartGameResponse, score?: number, conceded?: number, served?: string[][]) => {
+  const end = (round: StartGameResponse, score?: number, conceded?: number, served?: (string[] | null)[]) => {
     const match = score !== undefined && conceded !== undefined ? { scored: score, conceded } : undefined;
     finish.mutate(
       { sessionId: round.sessionId, score, conceded, served },

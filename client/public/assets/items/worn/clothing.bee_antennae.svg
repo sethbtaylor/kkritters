@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60">
+  <!-- Buzzy Antennae -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M36 40 C 32 26, 26 16, 20 11 M64 40 C 68 26, 74 16, 80 11" fill="none"/>
+    <path d="M14 56 C 16 32, 84 32, 86 56" fill="none" stroke-width="9"/>
+    <path d="M14 56 C 16 32, 84 32, 86 56" fill="none" stroke="#3A3450" stroke-width="4"/>
+    <circle cx="20" cy="11" r="7.5" fill="#FFD23F"/><circle cx="80" cy="11" r="7.5" fill="#FFD23F"/>
+    <circle cx="17.5" cy="8.5" r="2" fill="#fff" stroke="none"/><circle cx="77.5" cy="8.5" r="2" fill="#fff" stroke="none"/>
+  </g>
+</svg>

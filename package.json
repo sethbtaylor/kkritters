@@ -17,6 +17,8 @@
     "typecheck": "npm run typecheck -w shared && npm run typecheck -w server && npm run typecheck -w client",
     "invite": "npm run invite -w server --",
     "grant": "npm run grant -w server --",
+    "season": "npm run season -w server --",
+    "reset-password": "npm run reset-password -w server --",
     "gen:art": "node scripts/gen-placeholders.mjs"
   },
   "devDependencies": {

@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import type {
+  SeasonDTO,
   AdoptRequest,
   BuyPackResponse,
   BuyResponse,
@@ -65,6 +66,7 @@ export const queryKeys = {
   garage: ['garage'] as const,
   mail: ['mail'] as const,
   wheel: ['wheel'] as const,
+  season: ['season'] as const,
   jobs: ['jobs'] as const,
   friends: ['friends'] as const,
   gifts: ['gifts'] as const,
@@ -599,6 +601,16 @@ export function useHarvestCrop(roomId: string) {
 }
 
 // ---- daily wheel ----
+
+/** The town's season. Checked every couple of minutes, so a change made with `npm run season` shows up without a reload. */
+export function useSeason() {
+  return useQuery({
+    queryKey: queryKeys.season,
+    queryFn: () => api.get<SeasonDTO>('/api/season'),
+    staleTime: 60_000,
+    refetchInterval: 120_000,
+  });
+}
 
 export function useWheel() {
   return useQuery({ queryKey: queryKeys.wheel, queryFn: () => api.get<WheelDTO>('/api/wheel') });

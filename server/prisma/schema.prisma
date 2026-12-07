@@ -321,3 +321,10 @@ model TradeItem {
 
   @@id([tradeId, ownerId, itemId])
 }
+
+/// Town-wide settings a grown-up can change with an admin command (e.g. key "season").
+model GameSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120">
+  <!-- Paddling Pool: a round inflatable pool with pink and white stripy sides, blue water and a rubber duck. -->
+  <defs>
+    <pattern id="tube" width="200" height="12" patternUnits="userSpaceOnUse"><rect width="200" height="12" fill="#fff"/><rect width="200" height="6" fill="#5BC8F5"/></pattern>
+  </defs>
+  <ellipse cx="100" cy="112" rx="94" ry="5" fill="#2a2350" opacity=".13"/>
+  <path d="M6 62 V 84 C 6 112, 194 112, 194 84 V 62 Z" fill="url(#tube)" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="100" cy="62" rx="94" ry="30" fill="#FF7EB0" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="100" cy="62" rx="80" ry="21" fill="#7FD0F5" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 60 q 8 -4 16 0 M110 70 q 8 -4 16 0 M70 72 q 6 -3 12 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <ellipse cx="140" cy="60" rx="13" ry="8" fill="#FFD23F" stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="148" cy="50" r="7" fill="#FFD23F" stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M154 50 l 7 1 -7 3 Z" fill="#FF8C42" stroke="#2a2350" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="150" cy="48" r="1.4" fill="#2a2350"/>
+</svg>

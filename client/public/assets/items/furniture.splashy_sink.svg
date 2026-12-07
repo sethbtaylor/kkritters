@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140">
+  <!-- Splashy Sink: a wooden cabinet with a stone counter, a sink, a tall faucet, bubbles, a plant and a dish towel. -->
+  <defs>
+    <linearGradient id="cab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0CB93"/><stop offset="1" stop-color="#D9A06A"/></linearGradient>
+    <linearGradient id="chrome" x1="0" x2="1"><stop offset="0" stop-color="#9EA6BB"/><stop offset=".5" stop-color="#F2F4FA"/><stop offset="1" stop-color="#8A91A8"/></linearGradient>
+  </defs>
+  <ellipse cx="100" cy="134" rx="94" ry="5" fill="#2a2350" opacity=".13"/>
+  <rect x="8" y="58" width="184" height="74" rx="6" fill="url(#cab)" stroke="#2a2350" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="18" y="68" width="78" height="56" rx="4" fill="none" stroke="#B4874E" stroke-width="3"/>
+  <rect x="104" y="68" width="78" height="56" rx="4" fill="none" stroke="#B4874E" stroke-width="3"/>
+  <g fill="#FFD23F" stroke="#2a2350" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="88" cy="96" r="3.5"/><circle cx="112" cy="96" r="3.5"/></g>
+  <rect x="34" y="62" width="18" height="30" rx="2" fill="#fff" stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M34 70 h18 M34 78 h18 M34 86 h18 M40 62 v30 M46 62 v30" stroke="#F15B5B" stroke-width="2"/>
+  <path d="M100 48 V 22 C 100 12, 118 12, 118 22 V 30" fill="none" stroke="#2a2350" stroke-width="10" stroke-linecap="round"/>
+  <path d="M100 48 V 22 C 100 12, 118 12, 118 22 V 30" fill="none" stroke="url(#chrome)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M118 36 c -3 4 -3 7 0 8 c 3 -1 3 -4 0 -8 Z" fill="#5BC8F5" stroke="#2a2350" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#E9ECF5" stroke="#2a2350" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="88" cy="44" r="4"/><circle cx="112" cy="44" r="4"/></g>
+  <rect x="2" y="46" width="196" height="14" rx="5" fill="#F3EFE6" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="58" y="47" width="84" height="6" rx="3" fill="#9FB7C9" stroke="#2a2350" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#DDF3FF" stroke="#2a2350" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="66" cy="42" r="5"/><circle cx="75" cy="38" r="3.5"/><circle cx="134" cy="41" r="4.5"/></g>
+  <path d="M152 46 h22 l-3 -16 h-16 Z" fill="#C8704A" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#4FAE5E" stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="156" cy="22" rx="5" ry="10" transform="rotate(-25 156 22)"/><ellipse cx="170" cy="22" rx="5" ry="10" transform="rotate(25 170 22)"/><ellipse cx="163" cy="17" rx="5" ry="12"/></g>
+</svg>

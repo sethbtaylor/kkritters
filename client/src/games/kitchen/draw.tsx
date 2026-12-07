@@ -214,7 +214,10 @@ export function OptionSwatch({ option, size = 34 }: { option: Option; size?: num
         {art === 'noice' && <path d="M8 32 L32 8" stroke="#E0243A" strokeWidth={3} strokeLinecap="round" />}
       </>
     );
-  } else body = piece(art, color, 20, art === 'cherry' ? 24 : 20, art === 'strips' ? 0 : -15, art === 'cream' ? 0.8 : 1.3);
+  } else {
+    const scale = art === 'cream' ? 0.85 : art === 'slice' || art === 'cherry' ? 1.5 : art === 'strips' ? 1.6 : 1.9;
+    body = piece(art, color, 20, art === 'cherry' ? 25 : 20, art === 'strips' ? 0 : -15, scale);
+  }
   return (
     <svg className="kitchen__swatch" width={size} height={size} viewBox="0 0 40 40" aria-hidden>
       {body}

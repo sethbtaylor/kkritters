@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 90">
+  <!-- Picket Fence: a white picket fence section with two rails and flowers at its feet. -->
+  <ellipse cx="100" cy="85" rx="96" ry="5" fill="#2a2350" opacity=".13"/>
+  <rect x="2" y="34" width="196" height="8" rx="3" fill="#F3EFE6" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="2" y="60" width="196" height="8" rx="3" fill="#F3EFE6" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M8 84 V 22 L 16 10 L 24 22 V 84 Z" fill="#fff" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M32 84 V 22 L 40 10 L 48 22 V 84 Z" fill="#fff" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M56 84 V 22 L 64 10 L 72 22 V 84 Z" fill="#fff" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M80 84 V 22 L 88 10 L 96 22 V 84 Z" fill="#fff" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M104 84 V 22 L 112 10 L 120 22 V 84 Z" fill="#fff" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M128 84 V 22 L 136 10 L 144 22 V 84 Z" fill="#fff" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M152 84 V 22 L 160 10 L 168 22 V 84 Z" fill="#fff" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M176 84 V 22 L 184 10 L 192 22 V 84 Z" fill="#fff" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M28 84 V 77" stroke="#3FA34D" stroke-width="2.5"/><g fill="#FF7EB0" stroke="#2a2350" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="25" cy="74" r="3"/><circle cx="31" cy="74" r="3"/><circle cx="28" cy="71" r="3"/></g><circle cx="28" cy="74" r="1.8" fill="#FFD23F"/><path d="M76 84 V 77" stroke="#3FA34D" stroke-width="2.5"/><g fill="#FFD23F" stroke="#2a2350" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="73" cy="74" r="3"/><circle cx="79" cy="74" r="3"/><circle cx="76" cy="71" r="3"/></g><circle cx="76" cy="74" r="1.8" fill="#FFD23F"/><path d="M124 84 V 77" stroke="#3FA34D" stroke-width="2.5"/><g fill="#B18CF2" stroke="#2a2350" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="121" cy="74" r="3"/><circle cx="127" cy="74" r="3"/><circle cx="124" cy="71" r="3"/></g><circle cx="124" cy="74" r="1.8" fill="#FFD23F"/><path d="M172 84 V 77" stroke="#3FA34D" stroke-width="2.5"/><g fill="#FF8C42" stroke="#2a2350" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="169" cy="74" r="3"/><circle cx="175" cy="74" r="3"/><circle cx="172" cy="71" r="3"/></g><circle cx="172" cy="74" r="1.8" fill="#FFD23F"/>
+</svg>

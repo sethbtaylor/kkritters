@@ -137,7 +137,7 @@ export async function finishGame(
   sessionId: string,
   score: number | undefined,
   conceded?: number,
-  served?: string[][],
+  served?: (string[] | null)[],
 ): Promise<FinishGameResponse> {
   const game = findGame(gameId);
 
@@ -257,9 +257,10 @@ function soccerReward(game: SoccerMinigame, scored: number, conceded: number) {
 }
 
 /** Shop shifts: the server makes the orders again from the seed and pays for each one made right. */
-function scoreKitchen(game: KitchenMinigame, seed: number, served: string[][] | undefined, elapsedSeconds: number) {
+function scoreKitchen(game: KitchenMinigame, seed: number, served: (string[] | null)[] | undefined, elapsedSeconds: number) {
   if (!served) throw badRequest('Missing orders.', 'invalid_score');
   if (elapsedSeconds < game.minSeconds) throw badRequest('That shift was too short to count.', 'too_fast');
+  // served.length = how many customers ordered, served or not.
   if (served.length > Math.ceil((game.maxOrdersPerMinute * elapsedSeconds) / 60)) {
     throw badRequest("That's more orders than anyone could make. Try another shift!", 'implausible_score');
   }

@@ -64,6 +64,8 @@ Run these from the project root.
 | `npm start` | Runs the production build on one port (default 3001) |
 | `npm run invite -- ...` | Create or list invite codes (see above) |
 | `npm run grant -- <user> <amount>` | Give (or with a negative number, take) Plinks, for testing |
+| `npm run season` / `npm run season -- winter` / `npm run season -- auto` | Show the town's season, set it (spring, summer, autumn, winter), or go back to following the calendar. Players see it within a couple of minutes. |
+| `npm run reset-password -- <user> [password]` | Give a player a new password (made up for you if you leave it out) and sign them out everywhere. Passwords are stored scrambled, so this is the only way to help someone who forgot theirs. |
 | `npm run gen:art` | Create placeholder art and manifest entries for anything that has none |
 | `npm run setup` | Just the setup steps from `npm run dev` (env file, migrations, invite) |
 
@@ -239,6 +241,8 @@ Admin commands run inside the container:
 docker exec kkritters node dist/create-invite.js --uses 10 --note "for Sam"
 docker exec kkritters node dist/create-invite.js --list
 docker exec kkritters node dist/grant-coins.js sam 500
+docker exec kkritters node dist/set-season.js winter
+docker exec kkritters node dist/reset-password.js sam
 ```
 
 **Back up** with `docker stop kkritters`, then copy `kkritters.db` out of the volume (`docker cp kkritters:/data/kkritters.db .`), then `docker start kkritters`. Editing `server\data\*.json` means rebuilding the image.

@@ -865,6 +865,134 @@
     "price": 190
   },
   {
+    "id": "clothing.soda_paper_cap",
+    "category": "clothing",
+    "slot": "hat",
+    "name": "Soda Fountain Cap",
+    "description": "A crisp paper cap with a pink stripe, just like the ones at Fizz Burrow.",
+    "price": 100
+  },
+  {
+    "id": "clothing.bee_antennae",
+    "category": "clothing",
+    "slot": "hat",
+    "name": "Buzzy Antennae",
+    "description": "A headband with two bouncy antennae. Bzzz!",
+    "price": 90
+  },
+  {
+    "id": "clothing.beach_bucket_hat",
+    "category": "clothing",
+    "slot": "hat",
+    "name": "Daisy Bucket Hat",
+    "description": "A floppy teal sun hat with daisies. Made for sandcastle days.",
+    "price": 130
+  },
+  {
+    "id": "clothing.pompom_earmuffs",
+    "category": "clothing",
+    "slot": "hat",
+    "name": "Pom-Pom Earmuffs",
+    "description": "Fluffy pink earmuffs on a lilac band. Toasty ears guaranteed.",
+    "price": 110
+  },
+  {
+    "id": "clothing.knight_helmet",
+    "category": "clothing",
+    "slot": "hat",
+    "name": "Knight's Helmet",
+    "description": "A shiny silver helmet with a red plume, for brave and noble pets.",
+    "price": 210
+  },
+  {
+    "id": "clothing.candy_stripe_shirt",
+    "category": "clothing",
+    "slot": "shirt",
+    "name": "Candy-Stripe Shirt",
+    "description": "Pink-and-white stripes with a little red bow tie. Ready to pour sodas!",
+    "price": 150
+  },
+  {
+    "id": "clothing.bee_sweater",
+    "category": "clothing",
+    "slot": "shirt",
+    "name": "Bumblebee Sweater",
+    "description": "Fuzzy yellow and black stripes with two tiny wings on the shoulders.",
+    "price": 160
+  },
+  {
+    "id": "clothing.tropical_shirt",
+    "category": "clothing",
+    "slot": "shirt",
+    "name": "Tropical Shirt",
+    "description": "A breezy orange shirt covered in palm leaves and pink flowers.",
+    "price": 150
+  },
+  {
+    "id": "clothing.puffy_snow_jacket",
+    "category": "clothing",
+    "slot": "shirt",
+    "name": "Puffy Snow Jacket",
+    "description": "A quilted sky-blue jacket with a fluffy collar. Snowball fights welcome.",
+    "price": 200
+  },
+  {
+    "id": "clothing.knight_tunic",
+    "category": "clothing",
+    "slot": "shirt",
+    "name": "Knight's Tunic",
+    "description": "Chain mail under a royal blue tabard with a golden star.",
+    "price": 220
+  },
+  {
+    "id": "clothing.pizza_apron",
+    "category": "clothing",
+    "slot": "shirt",
+    "name": "Pizza Apron",
+    "description": "A red apron with a pizza-slice pocket, as worn by the cooks at Toasty Paws.",
+    "price": 140
+  },
+  {
+    "id": "clothing.saddle_shoes",
+    "category": "clothing",
+    "slot": "shoes",
+    "name": "Saddle Shoes",
+    "description": "Classic white shoes with a black saddle and bright red soles.",
+    "price": 130
+  },
+  {
+    "id": "clothing.bee_booties",
+    "category": "clothing",
+    "slot": "shoes",
+    "name": "Bumblebee Booties",
+    "description": "Fuzzy yellow booties with a black stripe. They buzz when you run.",
+    "price": 120
+  },
+  {
+    "id": "clothing.flip_flops",
+    "category": "clothing",
+    "slot": "shoes",
+    "name": "Flower Flip-Flops",
+    "description": "Sky-blue flip-flops with a yellow strap and a pink flower.",
+    "price": 80
+  },
+  {
+    "id": "clothing.snow_boots",
+    "category": "clothing",
+    "slot": "shoes",
+    "name": "Snow Boots",
+    "description": "Warm blue boots with fluffy white cuffs and grippy soles.",
+    "price": 160
+  },
+  {
+    "id": "clothing.knight_boots",
+    "category": "clothing",
+    "slot": "shoes",
+    "name": "Knight's Boots",
+    "description": "Silver armored boots that clank in the most heroic way.",
+    "price": 190
+  },
+  {
     "id": "furniture.royal_canopy_bed",
     "category": "furniture",
     "name": "Royal Canopy Bed",
@@ -1135,6 +1263,276 @@
       "h": 1
     },
     "closet": true
+  },
+  {
+    "id": "furniture.frosty_fridge",
+    "category": "furniture",
+    "name": "Frosty Fridge",
+    "description": "A mint fridge covered in magnets. There is always a snack inside.",
+    "price": 260,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    },
+    "activity": {
+      "kind": "feed",
+      "label": "Raid the fridge"
+    }
+  },
+  {
+    "id": "furniture.bubbling_stove",
+    "category": "furniture",
+    "name": "Bubbling Stove",
+    "description": "A cream stove with a pot of soup that never stops bubbling.",
+    "price": 240,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    },
+    "activity": {
+      "kind": "boost",
+      "label": "Stir the soup",
+      "effects": {
+        "happiness": 4,
+        "hunger": 2
+      },
+      "cooldownMinutes": 45,
+      "pose": "watch"
+    }
+  },
+  {
+    "id": "furniture.splashy_sink",
+    "category": "furniture",
+    "name": "Splashy Sink",
+    "description": "A big sink with a tall faucet and a dish towel. Bubbles included.",
+    "price": 220,
+    "footprint": {
+      "w": 2,
+      "h": 1
+    },
+    "activity": {
+      "kind": "boost",
+      "label": "Splash and wash up",
+      "effects": {
+        "health": 3,
+        "happiness": 1
+      },
+      "cooldownMinutes": 40,
+      "pose": "play"
+    }
+  },
+  {
+    "id": "furniture.butcher_block",
+    "category": "furniture",
+    "name": "Butcher-Block Counter",
+    "description": "A sturdy wooden counter with drawers, a loaf of bread and a rolling pin.",
+    "price": 160,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    }
+  },
+  {
+    "id": "furniture.checkered_table",
+    "category": "furniture",
+    "name": "Checkered Kitchen Table",
+    "description": "A table with a red-and-white checkered cloth, a fruit bowl and a sunny teapot.",
+    "price": 200,
+    "footprint": {
+      "w": 2,
+      "h": 2
+    },
+    "activity": {
+      "kind": "boost",
+      "label": "Have a snack at the table",
+      "effects": {
+        "hunger": 4,
+        "happiness": 2
+      },
+      "cooldownMinutes": 60,
+      "pose": "eat"
+    }
+  },
+  {
+    "id": "furniture.ladderback_chair",
+    "category": "furniture",
+    "name": "Ladderback Chair",
+    "description": "A wooden kitchen chair with a squishy dotted cushion.",
+    "price": 90,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    },
+    "activity": {
+      "kind": "boost",
+      "label": "Sit at the table",
+      "effects": {
+        "happiness": 2
+      },
+      "cooldownMinutes": 20,
+      "pose": "sit"
+    }
+  },
+  {
+    "id": "furniture.spice_rack",
+    "category": "furniture",
+    "name": "Spice Rack",
+    "description": "Two shelves of little jars in every color. Smells amazing.",
+    "price": 120,
+    "placement": "wall",
+    "footprint": {
+      "w": 2,
+      "h": 1
+    }
+  },
+  {
+    "id": "furniture.hanging_pots",
+    "category": "furniture",
+    "name": "Hanging Pots",
+    "description": "A shiny rail with copper pots, a frying pan, a ladle and a whisk.",
+    "price": 140,
+    "placement": "wall",
+    "footprint": {
+      "w": 2,
+      "h": 1
+    }
+  },
+  {
+    "id": "furniture.picnic_table",
+    "category": "furniture",
+    "name": "Picnic Table",
+    "description": "A wooden picnic table with benches, a basket of goodies and a jug of lemonade.",
+    "price": 230,
+    "footprint": {
+      "w": 2,
+      "h": 2
+    },
+    "activity": {
+      "kind": "boost",
+      "label": "Have a picnic",
+      "effects": {
+        "hunger": 4,
+        "happiness": 3
+      },
+      "cooldownMinutes": 60,
+      "pose": "eat"
+    }
+  },
+  {
+    "id": "furniture.rope_swing",
+    "category": "furniture",
+    "name": "Rope Swing",
+    "description": "A wooden swing set with a red seat. Whee!",
+    "price": 280,
+    "footprint": {
+      "w": 2,
+      "h": 1
+    },
+    "activity": {
+      "kind": "boost",
+      "label": "Swing up high",
+      "effects": {
+        "happiness": 5
+      },
+      "cooldownMinutes": 30,
+      "pose": "play"
+    }
+  },
+  {
+    "id": "furniture.bird_bath",
+    "category": "furniture",
+    "name": "Bird Bath",
+    "description": "A stone bird bath with a little bluebird having a splash.",
+    "price": 150,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    },
+    "activity": {
+      "kind": "boost",
+      "label": "Watch the birds splash",
+      "effects": {
+        "happiness": 3
+      },
+      "cooldownMinutes": 30,
+      "pose": "watch"
+    }
+  },
+  {
+    "id": "furniture.garden_gnome",
+    "category": "furniture",
+    "name": "Garden Gnome",
+    "description": "A cheerful little gnome with a red hat and a tiny shovel. Guards the flowers.",
+    "price": 90,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    }
+  },
+  {
+    "id": "furniture.picket_fence",
+    "category": "furniture",
+    "name": "Picket Fence",
+    "description": "A little white picket fence with flowers growing along the bottom.",
+    "price": 70,
+    "footprint": {
+      "w": 2,
+      "h": 1
+    }
+  },
+  {
+    "id": "furniture.paddling_pool",
+    "category": "furniture",
+    "name": "Paddling Pool",
+    "description": "A blow-up pool with stripy sides and a rubber duck floating in it.",
+    "price": 240,
+    "footprint": {
+      "w": 2,
+      "h": 2
+    },
+    "activity": {
+      "kind": "boost",
+      "label": "Splash in the pool",
+      "effects": {
+        "happiness": 4,
+        "health": 2
+      },
+      "cooldownMinutes": 40,
+      "pose": "play"
+    }
+  },
+  {
+    "id": "furniture.deck_chair",
+    "category": "furniture",
+    "name": "Deck Chair",
+    "description": "A folding chair with a stripy seat, for lazy sunny afternoons.",
+    "price": 110,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    },
+    "activity": {
+      "kind": "boost",
+      "label": "Lounge in the sun",
+      "effects": {
+        "happiness": 3,
+        "health": 1
+      },
+      "cooldownMinutes": 30,
+      "pose": "sit"
+    }
+  },
+  {
+    "id": "furniture.birdhouse",
+    "category": "furniture",
+    "name": "Birdhouse",
+    "description": "A little wooden birdhouse with a red roof. Someone is peeking out!",
+    "price": 80,
+    "placement": "wall",
+    "footprint": {
+      "w": 1,
+      "h": 1
+    }
   },
   {
     "id": "food.carrot_seeds",

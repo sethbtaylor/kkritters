@@ -95,8 +95,11 @@ export const finishGameSchema = z.object({
   score: z.number().int().min(0).max(10_000_000).optional(),
   /** Soccer only: goals the computer scored. */
   conceded: z.number().int().min(0).max(1000).optional(),
-  /** Kitchen only: what you made for each customer, in order (option ids). The server re-makes the orders from the seed and checks them. */
-  served: z.array(z.array(z.string().max(40)).max(20)).max(300).optional(),
+  /**
+   * Kitchen only: what you handed customer N (option ids), at position N; null = never served
+   * (or burnt / not baked). The server re-makes the orders from the seed and checks them.
+   */
+  served: z.array(z.array(z.string().max(40)).max(20).nullable()).max(300).optional(),
 });
 
 export const triviaAnswerSchema = z.object({

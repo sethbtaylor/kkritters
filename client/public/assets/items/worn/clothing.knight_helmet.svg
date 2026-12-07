@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60">
+  <!-- Knight's Helmet -->
+  <g stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M50 12 C 56 2, 76 0, 90 12 C 76 9, 64 11, 56 18 Z" fill="#E5484D"/>
+    <path d="M18 50 C 16 22, 32 9, 50 9 C 68 9, 84 22, 82 50 Z" fill="#C9CEDA"/>
+    <path d="M50 10 V 46" fill="none" stroke-width="2.5"/>
+    <path d="M28 20 C 32 14, 38 12, 42 12" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>
+    <path d="M15 44 C 38 50, 62 50, 85 44 L 85 53 C 62 59, 38 59, 15 53 Z" fill="#9AA1B5"/>
+    <g fill="#FFD23F" stroke-width="1.5"><circle cx="24" cy="49" r="2.2"/><circle cx="40" cy="52" r="2.2"/><circle cx="60" cy="52" r="2.2"/><circle cx="76" cy="49" r="2.2"/></g>
+  </g>
+</svg>

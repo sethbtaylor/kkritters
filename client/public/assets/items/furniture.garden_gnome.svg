@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120">
+  <!-- Garden Gnome: a little gnome with a tall red hat, white beard, blue coat and a tiny shovel. -->
+  <ellipse cx="50" cy="114" rx="30" ry="5" fill="#2a2350" opacity=".13"/>
+  <g fill="#8A5A3B" stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="40" cy="108" rx="10" ry="5"/><ellipse cx="60" cy="108" rx="10" ry="5"/></g>
+  <path d="M28 106 C 26 82, 34 66, 50 66 C 66 66, 74 82, 72 106 Z" fill="#3F6FD8" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="29" y="88" width="42" height="6" fill="#3A3450"/><rect x="45" y="86" width="10" height="10" rx="2" fill="#FFD23F" stroke="#2a2350" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M78 66 L 86 104" stroke="#2a2350" stroke-width="6" stroke-linecap="round"/><path d="M78 66 L 86 104" stroke="#C98A52" stroke-width="3" stroke-linecap="round"/>
+  <path d="M80 100 L 92 98 L 92 112 C 88 116, 84 116, 82 112 Z" fill="#B8BDCC" stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="74" cy="80" r="5" fill="#FFD9B8" stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M34 58 C 34 76, 42 88, 50 92 C 58 88, 66 76, 66 58 Z" fill="#fff" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="50" cy="52" r="12" fill="#FFD9B8" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="50" cy="57" r="4.5" fill="#FFAA92" stroke="#2a2350" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="44" cy="50" r="1.8" fill="#2a2350"/><circle cx="56" cy="50" r="1.8" fill="#2a2350"/>
+  <path d="M33 46 C 38 30, 44 10, 58 3 C 60 20, 64 34, 67 46 Z" fill="#E5484D" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M31 46 C 42 50, 58 50, 69 46" fill="none" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

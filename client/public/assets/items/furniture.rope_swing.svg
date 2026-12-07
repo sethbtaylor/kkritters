@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Rope Swing: a wooden A-frame swing set with two ropes and a red plank seat. -->
+  <ellipse cx="100" cy="194" rx="94" ry="5" fill="#2a2350" opacity=".13"/>
+  <path d="M32 16 L 10 188" fill="none" stroke="#2a2350" stroke-width="12" stroke-linecap="round"/><path d="M32 16 L 10 188" fill="none" stroke="#C98A52" stroke-width="7" stroke-linecap="round"/>
+  <path d="M32 16 L 50 188" fill="none" stroke="#2a2350" stroke-width="12" stroke-linecap="round"/><path d="M32 16 L 50 188" fill="none" stroke="#B9784A" stroke-width="7" stroke-linecap="round"/>
+  <path d="M168 16 L 150 188" fill="none" stroke="#2a2350" stroke-width="12" stroke-linecap="round"/><path d="M168 16 L 150 188" fill="none" stroke="#B9784A" stroke-width="7" stroke-linecap="round"/>
+  <path d="M168 16 L 190 188" fill="none" stroke="#2a2350" stroke-width="12" stroke-linecap="round"/><path d="M168 16 L 190 188" fill="none" stroke="#C98A52" stroke-width="7" stroke-linecap="round"/>
+  <rect x="18" y="8" width="164" height="13" rx="6" fill="#D99A5E" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M80 21 V 140 M120 21 V 140" stroke="#2a2350" stroke-width="5"/><path d="M80 21 V 140 M120 21 V 140" stroke="#E8D3A8" stroke-width="2.5"/>
+  <rect x="66" y="136" width="68" height="11" rx="5" fill="#E5484D" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#4FAE5E" stroke="#2a2350" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 192 l4 -10 4 10 4 -8 4 8 Z"/><path d="M184 192 l4 -10 4 10 4 -8 4 8 Z"/></g>
+</svg>

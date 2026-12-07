@@ -5,7 +5,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject, type PointerEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { GARAGE_ROOM, STARTER_HOME, STREET_AREA, type NeighborHomeDTO, type PetDTO } from '@kk/shared';
-import { useCatalogLookup, useGarage, useHouse, useMe, useNeighborhood, useParkPlayers, usePets, type CatalogLookup } from '../api/hooks.ts';
+import { useCatalogLookup, useGarage, useHouse, useMe, useNeighborhood, useParkPlayers, usePets, useSeason, type CatalogLookup } from '../api/hooks.ts';
 import { assetUrl, useManifest } from '../art/manifest.ts';
 import { PetAvatar } from '../art/PetAvatar.tsx';
 import { RideAvatar } from '../art/RideAvatar.tsx';
@@ -16,6 +16,7 @@ import { ArrowIcon } from '../components/Icons.tsx';
 import { Modal } from '../components/Modal.tsx';
 import { PaintEasel } from '../components/PaintEasel.tsx';
 import { RideChooser } from '../components/RideChooser.tsx';
+import { SeasonBadge, SeasonSky } from '../components/Season.tsx';
 import { depth, ParkStanding, PET_CELLS, RIDE_CELLS, StreetWalkers } from '../components/StreetWalkers.tsx';
 import { TownNpcs } from '../components/TownNpcs.tsx';
 import { ErrorBox, Loading } from '../components/ui.tsx';
@@ -120,6 +121,8 @@ function startingMotion(map: TownMap, rideId: string | null): TownMotion {
 
 /** The shadow under a flying ride. */
 const SHADOW_CELLS = 1.8;
+/** Map art that changes color with the seasons (leaves turn orange, frost in winter). */
+const PLANTS = new Set(['park-tree', 'town-hedge']);
 /** Feet sit this far into a cell when walking a path. */
 const FEET = 0.75;
 
@@ -196,6 +199,7 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
   const chat = useLobbyChat(true);
   useLeaveAreaOnClose(STREET_AREA);
   const players = useParkPlayers();
+  const season = useSeason().data?.season;
   const friendIds = useMemo(() => new Set((players.data ?? []).filter((p) => p.friend === 'friends').map((p) => p.id)), [players.data]);
   const [cardFor, setCardFor] = useState<string | null>(null);
   const cardPlayer = cardFor ? players.data?.find((p) => p.id === cardFor) : undefined;
@@ -529,7 +533,7 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
     <div className="town">
       <section className="page-head town__head">
         <div>
-          <h1>Town</h1>
+          <h1>Town {season && <SeasonBadge season={season} />}</h1>
           <p>Walk or drive down any street to the shops, the clinic, the park and everyone's homes in the neighborhood.</p>
         </div>
         {pets.length > 1 && (
@@ -553,7 +557,8 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
         )}
       </section>
 
-      <div className="tmap" ref={sceneRef}>
+      <div className={`tmap ${season ? `tmap--${season}` : ''}`} ref={sceneRef}>
+        {season && <SeasonSky season={season} />}
         <div className="tmap__world" ref={worldRef} style={{ width: map.cols * cell, height: map.rows * cell }} onPointerDown={onMapPointer}>
           {map.sidewalks.map((r, i) => (
             <div key={`w${i}`} className="tmap__walk" style={{ left: r.x * cell, top: r.y * cell, width: r.w * cell, height: r.h * cell }} />
@@ -582,7 +587,7 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
             return (
               <img
                 key={sp.key}
-                className={`tmap__sprite ${door ? 'is-door' : ''}`}
+                className={`tmap__sprite ${door ? 'is-door' : ''} ${PLANTS.has(sp.art) ? 'tmap__sprite--plant' : ''}`}
                 src={src}
                 alt=""
                 draggable={false}

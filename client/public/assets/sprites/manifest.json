@@ -698,6 +698,118 @@
     "clothing.moon_boots": {
       "src": "items/worn/clothing.moon_boots.svg",
       "worn": "items/worn/clothing.moon_boots.svg"
+    },
+    "furniture.frosty_fridge": {
+      "src": "items/furniture.frosty_fridge.svg"
+    },
+    "furniture.bubbling_stove": {
+      "src": "items/furniture.bubbling_stove.svg"
+    },
+    "furniture.splashy_sink": {
+      "src": "items/furniture.splashy_sink.svg"
+    },
+    "furniture.butcher_block": {
+      "src": "items/furniture.butcher_block.svg"
+    },
+    "furniture.checkered_table": {
+      "src": "items/furniture.checkered_table.svg"
+    },
+    "furniture.ladderback_chair": {
+      "src": "items/furniture.ladderback_chair.svg"
+    },
+    "furniture.spice_rack": {
+      "src": "items/furniture.spice_rack.svg"
+    },
+    "furniture.hanging_pots": {
+      "src": "items/furniture.hanging_pots.svg"
+    },
+    "clothing.soda_paper_cap": {
+      "src": "items/worn/clothing.soda_paper_cap.svg",
+      "worn": "items/worn/clothing.soda_paper_cap.svg"
+    },
+    "clothing.bee_antennae": {
+      "src": "items/worn/clothing.bee_antennae.svg",
+      "worn": "items/worn/clothing.bee_antennae.svg"
+    },
+    "clothing.beach_bucket_hat": {
+      "src": "items/worn/clothing.beach_bucket_hat.svg",
+      "worn": "items/worn/clothing.beach_bucket_hat.svg"
+    },
+    "clothing.pompom_earmuffs": {
+      "src": "items/worn/clothing.pompom_earmuffs.svg",
+      "worn": "items/worn/clothing.pompom_earmuffs.svg"
+    },
+    "clothing.knight_helmet": {
+      "src": "items/worn/clothing.knight_helmet.svg",
+      "worn": "items/worn/clothing.knight_helmet.svg"
+    },
+    "clothing.candy_stripe_shirt": {
+      "src": "items/worn/clothing.candy_stripe_shirt.svg",
+      "worn": "items/worn/clothing.candy_stripe_shirt.svg"
+    },
+    "clothing.bee_sweater": {
+      "src": "items/worn/clothing.bee_sweater.svg",
+      "worn": "items/worn/clothing.bee_sweater.svg"
+    },
+    "clothing.tropical_shirt": {
+      "src": "items/worn/clothing.tropical_shirt.svg",
+      "worn": "items/worn/clothing.tropical_shirt.svg"
+    },
+    "clothing.puffy_snow_jacket": {
+      "src": "items/worn/clothing.puffy_snow_jacket.svg",
+      "worn": "items/worn/clothing.puffy_snow_jacket.svg"
+    },
+    "clothing.knight_tunic": {
+      "src": "items/worn/clothing.knight_tunic.svg",
+      "worn": "items/worn/clothing.knight_tunic.svg"
+    },
+    "clothing.pizza_apron": {
+      "src": "items/worn/clothing.pizza_apron.svg",
+      "worn": "items/worn/clothing.pizza_apron.svg"
+    },
+    "clothing.saddle_shoes": {
+      "src": "items/worn/clothing.saddle_shoes.svg",
+      "worn": "items/worn/clothing.saddle_shoes.svg"
+    },
+    "clothing.bee_booties": {
+      "src": "items/worn/clothing.bee_booties.svg",
+      "worn": "items/worn/clothing.bee_booties.svg"
+    },
+    "clothing.flip_flops": {
+      "src": "items/worn/clothing.flip_flops.svg",
+      "worn": "items/worn/clothing.flip_flops.svg"
+    },
+    "clothing.snow_boots": {
+      "src": "items/worn/clothing.snow_boots.svg",
+      "worn": "items/worn/clothing.snow_boots.svg"
+    },
+    "clothing.knight_boots": {
+      "src": "items/worn/clothing.knight_boots.svg",
+      "worn": "items/worn/clothing.knight_boots.svg"
+    },
+    "furniture.picnic_table": {
+      "src": "items/furniture.picnic_table.svg"
+    },
+    "furniture.rope_swing": {
+      "src": "items/furniture.rope_swing.svg"
+    },
+    "furniture.bird_bath": {
+      "src": "items/furniture.bird_bath.svg"
+    },
+    "furniture.garden_gnome": {
+      "src": "items/furniture.garden_gnome.svg"
+    },
+    "furniture.picket_fence": {
+      "src": "items/furniture.picket_fence.svg"
+    },
+    "furniture.paddling_pool": {
+      "src": "items/furniture.paddling_pool.svg"
+    },
+    "furniture.deck_chair": {
+      "src": "items/furniture.deck_chair.svg"
+    },
+    "furniture.birdhouse": {
+      "src": "items/furniture.birdhouse.svg"
     }
   },
   "rooms": {

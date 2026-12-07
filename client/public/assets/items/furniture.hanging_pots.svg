@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100">
+  <!-- Hanging Pots: a chrome rail with a copper pot, a frying pan, a ladle and a whisk on hooks. -->
+  <defs>
+    <linearGradient id="copper" x1="0" x2="1"><stop offset="0" stop-color="#B4643A"/><stop offset=".5" stop-color="#F0A272"/><stop offset="1" stop-color="#A0532C"/></linearGradient>
+    <linearGradient id="chrome" x1="0" x2="1"><stop offset="0" stop-color="#9EA6BB"/><stop offset=".5" stop-color="#F2F4FA"/><stop offset="1" stop-color="#8A91A8"/></linearGradient>
+  </defs>
+  <rect x="8" y="10" width="184" height="9" rx="4.5" fill="url(#chrome)" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="12" y="4" width="8" height="10" rx="2" fill="#6E688C" stroke="#2a2350" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><rect x="180" y="4" width="8" height="10" rx="2" fill="#6E688C" stroke="#2a2350" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M42 18 v 6 a 4 4 0 1 1 -4 4" fill="none" stroke="#2a2350" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M100 18 v 6 a 4 4 0 1 1 -4 4" fill="none" stroke="#2a2350" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M148 18 v 6 a 4 4 0 1 1 -4 4" fill="none" stroke="#2a2350" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M176 18 v 6 a 4 4 0 1 1 -4 4" fill="none" stroke="#2a2350" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M30 40 C 30 36, 54 36, 54 40" fill="none" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 28 L 42 40 L 46 28" fill="none" stroke="#2a2350" stroke-width="2.5"/>
+  <path d="M18 44 H 66 C 66 70, 60 84, 42 84 C 24 84, 18 70, 18 44 Z" fill="url(#copper)" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="14" y="40" width="56" height="7" rx="3.5" fill="#C9764A" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 54 v 20" stroke="#fff" stroke-width="3" opacity=".4" stroke-linecap="round"/>
+  <rect x="96" y="28" width="8" height="30" rx="4" fill="#3A3450" stroke="#2a2350" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="100" cy="74" r="20" fill="#4A4560" stroke="#2a2350" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="100" cy="74" r="13" fill="#5D5878"/>
+  <path d="M148 30 V 70" stroke="#2a2350" stroke-width="6" stroke-linecap="round"/><path d="M148 30 V 70" stroke="url(#chrome)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M138 70 A 10 9 0 0 0 158 70 Z" fill="url(#chrome)" stroke="#2a2350" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M176 30 V 52" stroke="#2a2350" stroke-width="5" stroke-linecap="round"/>
+  <path d="M176 52 C 166 62, 168 86, 176 88 C 184 86, 186 62, 176 52 Z M176 52 C 171 64, 172 82, 176 88 C 180 82, 181 64, 176 52 Z" fill="none" stroke="#8A91A8" stroke-width="2.4"/>
+</svg>

@@ -2,6 +2,7 @@ import request from 'supertest';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app.ts';
 import { createInviteCode } from '../src/auth/invites.ts';
+import { loginUser, setPassword } from '../src/auth/service.ts';
 import { prisma } from '../src/db.ts';
 import { getGameData } from '../src/gameData.ts';
 
@@ -90,5 +91,25 @@ describe('login and sessions', () => {
     expect((await request(app).get('/api/pets')).status).toBe(401);
     const form = await request(app).post('/api/auth/login').type('form').send('username=kit&password=x');
     expect(form.status).toBe(415);
+  });
+});
+
+describe('password reset (admin command)', () => {
+  it('sets a new password, retires the old one and signs the player out', async () => {
+    const { code } = await createInviteCode(prisma, { maxUses: 1 });
+    const res = await signup({ username: 'Forgetful', password: 'old-password-1', inviteCode: code });
+    expect(res.status).toBe(201);
+    const { user, signedOut } = await setPassword('forgetful', 'brand-new-pass');
+    expect(user.displayName).toBe('Forgetful');
+    expect(signedOut).toBe(1);
+    await expect(loginUser({ username: 'forgetful', password: 'old-password-1' })).rejects.toMatchObject({ status: 401 });
+    expect((await loginUser({ username: 'Forgetful', password: 'brand-new-pass' })).user.id).toBe(user.id);
+  });
+
+  it('refuses short passwords and unknown players', async () => {
+    await expect(setPassword('nobody-here', 'long-enough-1')).rejects.toMatchObject({ status: 404 });
+    const { code } = await createInviteCode(prisma, { maxUses: 1 });
+    await signup({ username: 'shorty', password: 'password123', inviteCode: code });
+    await expect(setPassword('shorty', 'short')).rejects.toMatchObject({ status: 400 });
   });
 });
