@@ -1143,6 +1143,9 @@
     "place-pizza-oven": {
       "src": "ui/place-pizza-oven.svg"
     },
+    "place-pizza-bike": {
+      "src": "ui/place-pizza-bike.svg"
+    },
     "place-soda-fountain": {
       "src": "ui/place-soda-fountain.svg"
     }

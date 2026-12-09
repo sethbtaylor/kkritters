@@ -21,12 +21,15 @@ export const townMemory: {
   lastPlaceId: string | null;
   /** Where your pet stood when it left a place for a game or another page, to stand there again on return. */
   placeSpot: { placeId: string; x: number; y: number; facing: 1 | -1 } | null;
+  /** A Pizza Delivery round the shop's bike fixture just started, picked up once the street loads. */
+  pendingDelivery: { sessionId: string } | null;
 } = {
   petId: null,
   rideId: null,
   motion: null,
   lastPlaceId: null,
   placeSpot: null,
+  pendingDelivery: null,
 };
 
 // Places' doors don't depend on the neighborhood, so a map without homes finds them.

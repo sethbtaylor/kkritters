@@ -25,6 +25,19 @@
     "maxPointsPerSecond": 40
   },
   {
+    "id": "pizza_delivery",
+    "kind": "delivery",
+    "name": "Pizza Delivery",
+    "description": "Hop on the delivery bike and ride around town! Follow the marker to whoever ordered a pizza, then zoom off to the next order before time's up.",
+    "roundSeconds": 90,
+    "coinsPerPoint": 4,
+    "maxCoinsPerRound": 60,
+    "dailyCap": 200,
+    "minSeconds": 15,
+    "maxSeconds": 150,
+    "maxPointsPerSecond": 0.3
+  },
+  {
     "id": "animal_trivia",
     "kind": "trivia",
     "name": "Animal Trivia",

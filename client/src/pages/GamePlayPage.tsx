@@ -152,7 +152,9 @@ function GameRunner({ game }: { game: Minigame }) {
                 </>
               ) : (
                 <>
-                  <p className="result__label">{game.kind === 'trivia' ? 'Correct answers' : game.kind === 'kitchen' ? 'Happy customers' : 'Your score'}</p>
+                  <p className="result__label">
+                    {game.kind === 'trivia' ? 'Correct answers' : game.kind === 'kitchen' ? 'Happy customers' : 'Your score'}
+                  </p>
                   <p className="result__score">{phase.result.score.toLocaleString()}</p>
                 </>
               )}

@@ -4,8 +4,9 @@
 // touches Plinks; it's just a way to get around.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject, type PointerEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { GARAGE_ROOM, STARTER_HOME, STREET_AREA, type NeighborHomeDTO, type PetDTO } from '@kk/shared';
-import { useCatalogLookup, useGarage, useHouse, useMe, useNeighborhood, useParkPlayers, usePets, useSeason, type CatalogLookup } from '../api/hooks.ts';
+import { GARAGE_ROOM, STARTER_HOME, STREET_AREA, type FinishGameResponse, type NeighborHomeDTO, type PetDTO } from '@kk/shared';
+import { ApiError } from '../api/client.ts';
+import { useCatalogLookup, useFinishGame, useGarage, useHouse, useMe, useNeighborhood, useParkPlayers, usePets, useSeason, type CatalogLookup } from '../api/hooks.ts';
 import { assetUrl, useManifest } from '../art/manifest.ts';
 import { PetAvatar } from '../art/PetAvatar.tsx';
 import { RideAvatar } from '../art/RideAvatar.tsx';
@@ -18,8 +19,9 @@ import { PaintEasel } from '../components/PaintEasel.tsx';
 import { RideChooser } from '../components/RideChooser.tsx';
 import { SeasonBadge, SeasonSky } from '../components/Season.tsx';
 import { depth, ParkStanding, PET_CELLS, RIDE_CELLS, StreetWalkers } from '../components/StreetWalkers.tsx';
+import { useToast } from '../components/Toast.tsx';
 import { TownNpcs } from '../components/TownNpcs.tsx';
-import { ErrorBox, Loading } from '../components/ui.tsx';
+import { Coins, ErrorBox, Loading } from '../components/ui.tsx';
 import { useLeaveAreaOnClose, useLobbyChat } from '../lib/chat.ts';
 import { usePaintStudio } from '../lib/painting.ts';
 import {
@@ -36,6 +38,7 @@ import {
   type Door,
   type TownMap,
 } from '../town/map.ts';
+import { DELIVERY_SPEED_MULT, DELIVERY_TARGETS, useDeliveryMode, type DeliveryTopping } from '../town/delivery.ts';
 import { leftPlaces, townMemory as memory, type TownMotion } from '../town/memory.ts';
 import { NPCS, npcAt, type Npc } from '../town/npcs.ts';
 import { cellKey, findPath, type Cell } from '../town/places.ts';
@@ -158,6 +161,42 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
     const src = manifest?.ui[key]?.src ?? manifest?.items[key]?.src;
     return src ? assetUrl(src) : undefined;
   };
+
+  // Pizza Delivery: ride the real street to whoever ordered a pizza. The Pizza shop's bike
+  // fixture starts the round (townMemory.pendingDelivery); this hook runs it on the map itself.
+  const toast = useToast();
+  const deliveryToppings = useMemo<DeliveryTopping[]>(() => {
+    const shift = catalog.minigame('pizza_shift');
+    const step = shift?.kind === 'kitchen' ? shift.steps.find((s) => s.id === 'toppings') : undefined;
+    return step?.options.map((o) => ({ id: o.id, name: o.name, color: o.color })) ?? [];
+  }, [catalog]);
+  const deliveryGame = catalog.minigame('pizza_delivery');
+  const deliveryRoundSeconds = deliveryGame && deliveryGame.kind === 'delivery' ? deliveryGame.roundSeconds ?? 90 : 90;
+  const [deliveryResult, setDeliveryResult] = useState<FinishGameResponse | null>(null);
+  const [deliveryNote, setDeliveryNote] = useState<string | undefined>(undefined);
+  const finishDelivery = useFinishGame('pizza_delivery');
+  const delivery = useDeliveryMode({
+    map,
+    toppings: deliveryToppings,
+    roundSeconds: deliveryRoundSeconds,
+    onFinish: (sessionId, score) => {
+      finishDelivery.mutate(
+        { sessionId, score },
+        {
+          onSuccess: (result) => setDeliveryResult(result),
+          onError: (err) => {
+            const note = err instanceof ApiError && err.status === 400 ? err.message : undefined;
+            if (!note) toast(err.message, 'error');
+            setDeliveryNote(note ?? 'That run did not count.');
+          },
+        },
+      );
+    },
+  });
+  const deliveryTickRef = useRef(delivery.tick);
+  deliveryTickRef.current = delivery.tick;
+  const bikeRef = useRef<HTMLImageElement>(null);
+
   // The friend board and the easel open right here on the map now.
   const [open, setOpen] = useState<'friends' | 'easel' | null>(null);
   const studio = usePaintStudio(true);
@@ -350,6 +389,8 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
       }
       const flying = m.driving && flies;
       const open = (x: number, y: number) => (flying ? x > 0.3 && y > 0.3 && x < map.cols - 0.3 && y < map.rows - 0.05 : isOpen(map, x, y));
+      // Riding the delivery bike is faster than walking, for the length of the round.
+      const walkSpeed = delivery.activeRef.current ? WALK_SPEED * DELIVERY_SPEED_MULT : WALK_SPEED;
 
       // Which way to go: the keys, or the next step of a tapped path.
       let wantX = dx;
@@ -360,7 +401,7 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
         const tx = next.x + 0.5 - (m.driving ? m.rideX : m.x);
         const ty = next.y + FEET - (m.driving ? m.rideY : m.y);
         const dist = Math.hypot(tx, ty);
-        const step = (m.driving ? rideSpeed : WALK_SPEED) * dt;
+        const step = (m.driving ? rideSpeed : walkSpeed) * dt;
         if (dist <= Math.max(step, 0.05)) {
           s.path.shift();
           if (m.driving) {
@@ -394,7 +435,7 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
         m.y = m.rideY;
         moving = Math.hypot(s.vx, s.vy) > 0.4;
       } else if (wantX || wantY) {
-        const step = (WALK_SPEED * dt) / len;
+        const step = (walkSpeed * dt) / len;
         const nx = m.x + wantX * step;
         if (open(nx, m.y)) m.x = nx;
         const ny = m.y + wantY * step;
@@ -411,6 +452,8 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
       const targetAlt = flying ? HOVER_CELLS : 0;
       s.alt += (targetAlt - s.alt) * Math.min(1, dt * 4);
       if (Math.abs(targetAlt - s.alt) < 0.01) s.alt = targetAlt;
+
+      deliveryTickRef.current(dt, m.x, m.y);
 
       // Camera: follow the pet, but don't show past the edges of town.
       const c = cellRef.current;
@@ -430,6 +473,11 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
         petRef.current.style.zIndex = String(depth(m.y) + 1);
       }
       if (petFlipRef.current) petFlipRef.current.style.transform = m.facing < 0 ? 'scaleX(-1)' : '';
+      if (bikeRef.current) {
+        bikeRef.current.style.left = `${m.x * c - petSize * 0.65}px`;
+        bikeRef.current.style.top = `${m.y * c - petSize * 0.6}px`;
+        bikeRef.current.style.zIndex = String(depth(m.y));
+      }
       const rideW = RIDE_CELLS * c;
       if (rideRef.current) {
         rideRef.current.style.left = `${m.rideX * c - rideW / 2}px`;
@@ -559,6 +607,21 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
 
       <div className={`tmap ${season ? `tmap--${season}` : ''}`} ref={sceneRef}>
         {season && <SeasonSky season={season} />}
+        {delivery.hud.active && (
+          <div className="tmap__delivery-hud arcade__hud">
+            <span className="hud-pill">{delivery.hud.secondsLeft}s left</span>
+            <span className="hud-pill hud-pill--sun">Delivered {delivery.hud.score}</span>
+            {delivery.hud.topping && delivery.hud.targetId && (
+              <span className="hud-pill hud-pill--mint">
+                <span className="delivery__dot" style={{ background: delivery.hud.topping.color }} /> To{' '}
+                {DELIVERY_TARGETS.find((t) => t.id === delivery.hud.targetId)?.name}
+              </span>
+            )}
+            <button className="btn btn--small btn--plain" onClick={delivery.endEarly}>
+              End run
+            </button>
+          </div>
+        )}
         <div className="tmap__world" ref={worldRef} style={{ width: map.cols * cell, height: map.rows * cell }} onPointerDown={onMapPointer}>
           {map.sidewalks.map((r, i) => (
             <div key={`w${i}`} className="tmap__walk" style={{ left: r.x * cell, top: r.y * cell, width: r.w * cell, height: r.h * cell }} />
@@ -606,12 +669,32 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
               <ArrowIcon size={36} />
             </span>
           )}
+          {delivery.hud.active && delivery.hud.targetId && (() => {
+            const targetDoor = doorById(delivery.hud.targetId);
+            const c = targetDoor?.cells.at(-1);
+            if (!c) return null;
+            return (
+              <span className="tmap__marker tmap__marker--delivery" style={{ left: c.x * cell + cell / 2 - 11, top: (c.y - 2) * cell, zIndex: 900 }} aria-hidden>
+                <span className="delivery__target-dot" style={{ background: delivery.hud.topping?.color }} />
+              </span>
+            );
+          })()}
 
           <FerrisWheel cell={cell} store={chat.walkers} meId={meId} me={meOnWheel} />
           <ParkStanding players={players.data ?? []} store={chat.walkers} spots={map.parkSpots} cell={cell} friendIds={friendIds} onPick={pickPlayer} />
           <TownNpcs cell={cell} saying={saying} onTalk={talkTo} />
           <StreetWalkers store={chat.walkers} meId={meId} cell={cell} bubbles={chat.bubbles} friendIds={friendIds} onPick={pickPlayer} />
 
+          {!ui.driving && !riding && delivery.hud.active && art('place-pizza-bike') && (
+            <img
+              className="tmap__delivery-bike"
+              ref={bikeRef}
+              src={art('place-pizza-bike')}
+              alt=""
+              draggable={false}
+              style={{ width: PET_CELLS * cell * 1.4, left: m0.x * cell - PET_CELLS * cell * 0.65, top: m0.y * cell - PET_CELLS * cell * 0.6 }}
+            />
+          )}
           {!ui.driving && !riding && (
             <div className="tmap__me" ref={petRef} style={{ width: PET_CELLS * cell, left: m0.x * cell - (PET_CELLS * cell) / 2, top: m0.y * cell - PET_CELLS * cell * 0.965 }}>
               <div ref={petFlipRef}>
@@ -699,6 +782,34 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
       {cardPlayer && (
         <Modal title={cardPlayer.displayName} onClose={() => setCardFor(null)}>
           <PlayerCard player={cardPlayer} />
+        </Modal>
+      )}
+      {(deliveryResult || deliveryNote) && (
+        <Modal
+          title="Delivery run!"
+          onClose={() => {
+            setDeliveryResult(null);
+            setDeliveryNote(undefined);
+          }}
+        >
+          {deliveryResult ? (
+            <>
+              <p className="result__label">Pizzas delivered</p>
+              <p className="result__score">{deliveryResult.score}</p>
+              <p className="result__earned">
+                {deliveryResult.earned > 0 ? (
+                  <>
+                    You earned <Coins amount={deliveryResult.earned} size={26} />
+                  </>
+                ) : (
+                  'No coins this time.'
+                )}
+              </p>
+              {deliveryResult.capped && <p className="muted">You've reached today's limit for this game. Come back tomorrow for more!</p>}
+            </>
+          ) : (
+            <p className="result__earned">{deliveryNote}</p>
+          )}
         </Modal>
       )}
     </div>

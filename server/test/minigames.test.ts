@@ -94,6 +94,19 @@ describe('arcade minigames', () => {
     const round = await playFor(player.id, game.id, 60);
     await expect(finishGame(stranger.id, game.id, round.sessionId, 100)).rejects.toMatchObject({ status: 404 });
   });
+
+  it('pays the pizza delivery game through the same generic scoring path', async () => {
+    const player = await createPlayer();
+    const game = getGameData().minigames.find((g): g is ArcadeMinigame => g.kind === 'delivery')!;
+    expect(game.id).toBe('pizza_delivery');
+    const before = await getCoins(player.id);
+    const round = await playFor(player.id, game.id, game.minSeconds + 5);
+
+    const score = 5;
+    const result = await finishGame(player.id, game.id, round.sessionId, score);
+    expect(result.earned).toBe(Math.min(Math.floor(score * game.coinsPerPoint), game.maxCoinsPerRound));
+    expect(await getCoins(player.id)).toBe(before + result.earned);
+  });
 });
 
 describe('trivia', () => {

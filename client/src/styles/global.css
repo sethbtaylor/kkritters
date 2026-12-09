@@ -1737,6 +1737,24 @@ img {
 .hud-pill--berry { background: var(--berry-light); }
 .hud-pill--hurry { background: var(--danger-light); animation: pop 0.5s var(--bounce) infinite; }
 
+.delivery__dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  margin-right: 6px;
+}
+
+.delivery__target-dot {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  animation: town-marker-bob 0.8s ease-in-out infinite;
+}
+
 .meter {
   height: 14px;
   border: 2.5px solid var(--ink);
@@ -3676,8 +3694,17 @@ img {
 }
 
 .tmap__me,
-.tmap__ride {
+.tmap__ride,
+.tmap__delivery-bike {
   pointer-events: none;
+}
+
+.tmap__delivery-hud {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 950;
 }
 
 .tmap__shadow {

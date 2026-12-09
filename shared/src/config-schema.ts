@@ -193,6 +193,7 @@ const kitchenStepSchema = z.strictObject({
 export const minigameSchema = z.discriminatedUnion('kind', [
   z.strictObject({ ...minigameBase, kind: z.literal('match3'), ...arcadeFields }),
   z.strictObject({ ...minigameBase, kind: z.literal('runner'), ...arcadeFields }),
+  z.strictObject({ ...minigameBase, kind: z.literal('delivery'), ...arcadeFields }),
   z.strictObject({
     ...minigameBase,
     kind: z.literal('trivia'),
@@ -460,7 +461,7 @@ export type FurnitureActivity = z.infer<typeof furnitureActivitySchema>;
 export type ActivityPose = (typeof ACTIVITY_POSES)[number];
 export type RoomType = z.infer<typeof roomTypeSchema>;
 export type Minigame = z.infer<typeof minigameSchema>;
-export type ArcadeMinigame = Extract<Minigame, { kind: 'match3' | 'runner' }>;
+export type ArcadeMinigame = Extract<Minigame, { kind: 'match3' | 'runner' | 'delivery' }>;
 export type TriviaMinigame = Extract<Minigame, { kind: 'trivia' }>;
 export type SoccerMinigame = Extract<Minigame, { kind: 'soccer' }>;
 export type KitchenMinigame = Extract<Minigame, { kind: 'kitchen' }>;

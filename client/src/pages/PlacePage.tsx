@@ -14,6 +14,7 @@ import { usePaintStudio } from '../lib/painting.ts';
 import { useManifest } from '../art/manifest.ts';
 import { PetAvatar } from '../art/PetAvatar.tsx';
 import { RideAvatar } from '../art/RideAvatar.tsx';
+import { DeliveryStart } from '../components/DeliveryStart.tsx';
 import { DoctorVisit } from '../components/DoctorVisit.tsx';
 import { FriendsPanel, PlayerCard } from '../components/Friends.tsx';
 import { GameCard } from '../components/GameCard.tsx';
@@ -671,7 +672,12 @@ function PlaceScene({ place, pet, catalog, rideIds, friends, everyone }: ScenePr
           <PlayerCard player={openPlayer} />
         </Modal>
       )}
-      {open?.kind === 'game' && (
+      {open?.kind === 'game' && open.gameId === 'pizza_delivery' && (
+        <Modal title={open.title} onClose={() => setOpen(null)}>
+          <DeliveryStart />
+        </Modal>
+      )}
+      {open?.kind === 'game' && open.gameId !== 'pizza_delivery' && (
         <Modal title={open.title} onClose={() => setOpen(null)}>
           <GameCard gameId={open.gameId} />
         </Modal>
