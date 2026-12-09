@@ -68,6 +68,15 @@ img {
   padding: 28px 16px 72px;
 }
 
+.page--wide {
+  max-width: 1440px;
+}
+
+/* Every playable screen (the town map, house rooms, building interiors) is this same frame. */
+:root {
+  --play-h: clamp(400px, min(72vh, 130vw), 780px);
+}
+
 .page-head {
   margin-bottom: 22px;
 }
@@ -209,36 +218,11 @@ img {
 }
 
 .navbar__brand {
-  text-decoration: none;
-  padding: 4px 4px 8px;
-}
-
-.navbar__links {
-  display: flex;
-  gap: 8px;
-}
-
-.nav-pill {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border: 3px solid transparent;
-  border-radius: 999px;
-  font-weight: 600;
   text-decoration: none;
-  transition: background 0.15s, transform 0.15s var(--bounce);
-}
-
-.nav-pill:hover {
-  background: var(--sun-light);
-  transform: translateY(-2px);
-}
-
-.nav-pill.active {
-  background: var(--sun);
-  border-color: var(--ink);
-  box-shadow: 0 3px 0 var(--ink);
+  padding: 4px 4px 8px;
 }
 
 .nav-pill__icon {
@@ -264,31 +248,17 @@ img {
   text-align: center;
 }
 
-/* Laptop widths: tighter pills and an icon-only log out button. */
+/* Laptop widths: an icon-only log out button. */
 @media (max-width: 1360px) {
-  .nav-pill {
-    padding: 6px 10px;
-  }
-
   .navbar__logout-label {
     display: none;
   }
 }
 
-/* Medium screens: icons only, so all the links fit. */
+/* Medium screens: just the coin badge, no name. */
 @media (max-width: 1180px) {
   .navbar__name {
     display: none;
-  }
-}
-
-@media (min-width: 641px) and (max-width: 1060px) {
-  .navbar__links > .nav-pill .nav-pill__label {
-    display: none;
-  }
-
-  .navbar__links > .nav-pill {
-    padding: 6px 10px;
   }
 }
 
@@ -2139,11 +2109,25 @@ img {
   gap: 18px;
 }
 
+/* The play frame around a room: the town map's size and border, with the room scaled to fit inside. */
 .room-wrap {
   width: 100%;
   min-width: 0;
+  height: var(--play-h);
   display: flex;
+  align-items: center;
   justify-content: center;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  background: #EFE3CB;
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.room-wrap .room-box {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 /* The box: angled side walls and floor wedges frame the (rectangular) placement grid,
@@ -2420,6 +2404,112 @@ img {
 }
 
 @keyframes marker-bob { 50% { transform: translateY(-5px); } }
+
+.room-pet__egg {
+  position: absolute;
+  left: 50%;
+  top: -18px;
+  margin-left: -15px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--card);
+  animation: marker-bob 1.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.egg-menu {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.egg-menu p { margin: 0; }
+
+.egg-menu .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.room-door {
+  --door-trim: #fff1da;
+  --door-gap: #3b2f5c;
+  --door-wood: #c98d5a;
+  --door-wood-dark: #b07646;
+  --door-mat: #e07a5f;
+  --door-mat-dark: #a8513b;
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.room-door__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The door swings open a little when you point at it. */
+.room-door__panel {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 0.2s var(--bounce);
+}
+
+.room-door:not(.is-editing):hover .room-door__panel,
+.room-door:not(.is-editing):focus-visible .room-door__panel {
+  transform: scaleX(0.55);
+}
+
+.room-door--south:not(.is-editing):hover { transform: translateY(-2px); }
+
+.room-door.is-editing {
+  cursor: grab;
+  outline: 2px dashed var(--ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.room-door.is-dragging {
+  cursor: grabbing;
+  outline-color: var(--berry);
+}
+
+.room-door__label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 3px);
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--card);
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.room-door--west .room-door__label,
+.room-door--east .room-door__label {
+  left: 0;
+  transform: none;
+}
+
+/* The east door is the west one flipped; flip its sign back so it reads. */
+.room-door--east .room-door__label {
+  transform: scaleX(-1);
+}
 
 .emote {
   position: absolute;
@@ -2846,9 +2936,9 @@ img {
 }
 
 /* Wide screens: the editor sits beside the room so the tray is always in reach. */
+/* Walking around, the room gets the full-width play frame like town; decorating keeps the tray beside it. */
 @media (min-width: 1000px) {
-  .house--editing,
-  .house--living {
+  .house--editing {
     grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
     align-items: start;
   }
@@ -2964,6 +3054,42 @@ img {
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--ink-soft);
+}
+
+.inv-tile__use {
+  margin-top: auto;
+}
+
+.inv-tile__pets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.inv-tile__pet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  border: var(--outline);
+  border-radius: 12px;
+  background: var(--card);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.inv-tile__pet:hover:not(:disabled) {
+  background: var(--sun);
+}
+
+.inv-tile__pet:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 /* ---------- daily spin wheel ---------- */
@@ -3110,6 +3236,63 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+}
+
+.challenge-list {
+  display: grid;
+  gap: 14px;
+}
+
+.challenge-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.challenge-card--done {
+  background: linear-gradient(var(--mint-light), var(--card) 60%);
+}
+
+.challenge-card__badge {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: var(--outline);
+  border-radius: 16px;
+  background: var(--sun-light);
+  box-shadow: var(--chunk);
+}
+
+.challenge-card__body {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+}
+
+.challenge-card__desc {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.challenge-card__progress {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.challenge-card__reward {
+  display: grid;
+  flex-shrink: 0;
+  justify-items: center;
+  gap: 4px;
+  font-weight: 700;
+}
+
+.challenge-card__claimed {
+  font-size: 0.8rem;
+  color: var(--mint);
 }
 
 .game-page {
@@ -3593,11 +3776,11 @@ img {
 .tmap {
   position: relative;
   overflow: hidden;
-  height: clamp(320px, min(64vh, 110vw), 620px);
-  border: var(--outline);
+  height: var(--play-h);
+  border: 1.5px solid var(--ink);
   border-radius: var(--radius);
   background: #8fd77a;
-  box-shadow: var(--chunk-lg);
+  box-shadow: 0 3px 0 var(--ink);
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
@@ -3705,6 +3888,72 @@ img {
   left: 50%;
   transform: translateX(-50%);
   z-index: 950;
+}
+
+.tmap__quicklinks {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 960;
+  display: flex;
+  gap: 8px;
+}
+
+.tmap__quicklink {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: 0 3px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.15s var(--bounce);
+}
+
+.tmap__quicklink:hover {
+  transform: translateY(-2px);
+}
+
+.tmap__pet-status {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 960;
+  width: 170px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 5px;
+}
+
+.tmap__pet-status-name {
+  margin-bottom: 2px;
+}
+
+.tmap__minimap {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 150px;
+  height: 100px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  z-index: 960;
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.tmap__minimap-view {
+  fill: rgba(255, 255, 255, 0.22);
+  stroke: #fff;
+  stroke-width: 0.6;
+}
+
+.tmap__minimap-dot {
+  fill: #ff5a5f;
+  stroke: var(--ink);
+  stroke-width: 0.6;
 }
 
 .tmap__shadow {
@@ -4675,4 +4924,38 @@ img {
 
 @media (prefers-reduced-motion: reduce) {
   .sky { display: none; }
+}
+
+/* ---------- hover labels ---------- */
+/* Add data-tip="..." to anything to show what it is the moment the pointer is over it
+   (the browser's own title tooltip takes a second and kids miss it). */
+/* :where() keeps this from overriding elements that are already positioned. */
+:where([data-tip]) {
+  position: relative;
+}
+
+[data-tip]:hover::after,
+[data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 3px 9px;
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+[data-tip-pos='bottom']:hover::after,
+[data-tip-pos='bottom']:focus-visible::after {
+  top: calc(100% + 6px);
+  bottom: auto;
 }

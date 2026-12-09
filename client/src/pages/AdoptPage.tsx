@@ -41,6 +41,7 @@ export function AdoptPage() {
   // Breeds of the same animal (family "Dog") share one card; picking it shows the breeds.
   const families: { key: string; name: string; species: Species[] }[] = [];
   for (const s of catalog.species) {
+    if (s.farmAnimal) continue;
     const key = s.family ?? s.id;
     let group = families.find((f) => f.key === key);
     if (!group) families.push((group = { key, name: s.family ?? s.name, species: [] }));

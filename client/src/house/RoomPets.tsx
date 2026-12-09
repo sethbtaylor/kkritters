@@ -2,7 +2,7 @@
 // somewhere (walking around furniture), or go use a piece of furniture (nap on a bed, sit on
 // the sofa, watch the fish...). Durations are random and the same thing is never picked twice
 // in a row, so it doesn't feel repetitive. Purely visual; real stat changes come from the server.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { footprintOf, type FurnitureItem, type Mood, type PetDTO, type PlacementDTO, type RoomType } from '@kk/shared';
 import { useCatalogLookup } from '../api/hooks.ts';
 import { useManifest } from '../art/manifest.ts';
@@ -94,9 +94,11 @@ interface Props {
   onPetClick: (petId: string) => void;
   /** Lets the owner drag a pet onto a room tab. Leave out for read-only views (visiting). */
   onMoveToRoom?: (petId: string, roomTypeId: string) => void;
+  /** Something to float over a pet, e.g. an egg when a farm animal has one ready. */
+  badgeOf?: (petId: string) => ReactNode;
 }
 
-export function RoomPets({ pets, type, placements, cell, selectedPetId, command, onPetClick, onMoveToRoom }: Props) {
+export function RoomPets({ pets, type, placements, cell, selectedPetId, command, onPetClick, onMoveToRoom, badgeOf }: Props) {
   const catalog = useCatalogLookup();
   const { data: manifest } = useManifest();
   const sims = useRef(new Map<string, Sim>());
@@ -441,6 +443,7 @@ export function RoomPets({ pets, type, placements, cell, selectedPetId, command,
             aria-label={pet.name}
           >
             {selected && <span className="room-pet__marker" aria-hidden />}
+            {badgeOf?.(pet.id)}
             {s.emote && <Emote kind={s.emote.kind} />}
             <span className="room-pet__flip" style={{ transform: s.facing < 0 ? 'scaleX(-1)' : undefined }}>
               <PetAvatar speciesId={pet.speciesId} colorId={pet.colorId} outfit={pet.outfit} pose={s.pose} sick={pet.sick} size={size} />

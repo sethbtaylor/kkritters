@@ -30,10 +30,12 @@ import { acceptFriend, addFriend, listFriends, removeFriend } from '../services/
 import { listGifts, openGift, sendGift } from '../services/gifts.ts';
 import { cancelTrade, confirmTrade, getTrade, listTrades, setTradeOffer, startTrade } from '../services/trades.ts';
 import { getHouse, saveRoom } from '../services/house.ts';
+import { collectEgg } from '../services/farm.ts';
 import { harvestCrop, plantCrop } from '../services/garden.ts';
 import { buyHome, moveHome } from '../services/homes.ts';
 import { collectPay, getJobs, quitJob, startJob } from '../services/jobs.ts';
 import { listInventory } from '../services/inventory.ts';
+import { getChallenges } from '../services/challenges.ts';
 import { getMail, markMailRead, sendMail } from '../services/mail.ts';
 import { answerTrivia, finishGame, listGameProgress, startGame } from '../services/minigames.ts';
 import { getSeason } from '../services/season.ts';
@@ -149,6 +151,11 @@ export function gameRoutes() {
   router.post('/house/rooms/:roomId/plant', async (req, res) => {
     const { x, y, seedId } = parseBody(plantCropSchema, req.body);
     res.status(201).json({ crop: await plantCrop(currentUser(req).id, req.params.roomId, x, y, seedId) });
+  });
+
+  router.post('/house/rooms/:roomId/eggs', async (req, res) => {
+    const { x, y } = parseBody(gardenSpotSchema, req.body);
+    res.json(await collectEgg(currentUser(req).id, req.params.roomId, x, y));
   });
 
   router.post('/house/rooms/:roomId/harvest', async (req, res) => {
@@ -279,6 +286,11 @@ export function gameRoutes() {
   // ---- the town's season (calendar, or set with npm run season) ----
   router.get('/season', async (_req, res) => {
     res.json(await getSeason());
+  });
+
+  // ---- daily challenges: a few, picked fresh (but the same for everyone) each day ----
+  router.get('/challenges', async (req, res) => {
+    res.json(await getChallenges(prisma, currentUser(req).id));
   });
 
   // ---- minigames ----

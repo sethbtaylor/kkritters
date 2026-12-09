@@ -218,7 +218,7 @@ function PlaceScene({ place, pet, catalog, rideIds, friends, everyone }: ScenePr
   const { data: manifest } = useManifest();
   const { room } = place;
   const { cols, floorRows, wallRows } = room;
-  const { ref: wrapRef, cell } = useCellSize(cols, wallRows + floorRows, 0.6);
+  const { ref: wrapRef, cell } = useCellSize(cols, wallRows + floorRows);
   const roomRef = useRef<HTMLDivElement>(null);
   const petRef = useRef<HTMLDivElement>(null);
   const flipRef = useRef<HTMLSpanElement>(null);

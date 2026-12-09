@@ -87,6 +87,8 @@ export const saveRoomSchema = z.object({
       }),
     )
     .max(MAX_PLACEMENTS_PER_ROOM, `A room can hold at most ${MAX_PLACEMENTS_PER_ROOM} things.`),
+  /** Where each door sits along its wall (room on the other side -> cell). Left out: keep the current spots. */
+  doors: z.record(z.string().min(1).max(60), z.number().int().min(0).max(64)).optional(),
 });
 
 export const finishGameSchema = z.object({
@@ -211,9 +213,15 @@ export interface RoomDTO {
   floorId: string | null;
   placements: PlacementDTO[];
   crops: GardenCropDTO[];
+  /** One per farm animal in a Barnyard: its next egg is ready `layMinutes` after `since`. */
+  nests: FarmNestDTO[];
+  /** Door spots the player picked (see doors.ts); doors not listed use the default spread. */
+  doors: Record<string, number>;
 }
 
 export interface GardenCropDTO { x: number; y: number; seedId: string; plantedAt: string; }
+
+export interface FarmNestDTO { x: number; y: number; since: string; }
 
 export interface HouseDTO {
   /** The home the player lives in (homes.json id). */
@@ -447,6 +455,20 @@ export interface GameProgressDTO {
 
 export interface GamesDTO {
   games: GameProgressDTO[];
+}
+
+export interface ChallengeDTO {
+  id: string;
+  label: string;
+  description: string;
+  target: number;
+  progress: number;
+  bonusCoins: number;
+  done: boolean;
+}
+
+export interface ChallengesDTO {
+  challenges: ChallengeDTO[];
 }
 
 export interface TriviaQuestionDTO {

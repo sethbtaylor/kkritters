@@ -54,5 +54,13 @@
     "cols": 10,
     "floorRows": 5,
     "wallRows": 3
+  },
+  {
+    "id": "barnyard",
+    "name": "Barnyard",
+    "description": "Hay bales, a red barn wall and room for Puffhens to roam.",
+    "cols": 12,
+    "floorRows": 6,
+    "wallRows": 3
   }
 ]

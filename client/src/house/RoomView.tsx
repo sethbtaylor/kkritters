@@ -94,12 +94,23 @@ export const RoomView = forwardRef<HTMLDivElement, Props>(function RoomView(
   const wallTile = (wallpaperId && manifest?.items[wallpaperId]?.tile) || roomArt?.wall;
   const floorTile = (floorId && manifest?.items[floorId]?.tile) || roomArt?.floor;
   const fullWall = !wallpaperId && roomArt?.wallFit === 'full';
+  // Outdoor rooms: one wide picture across the whole wall (and round onto the side walls), not a tile.
+  const scene = !wallpaperId && roomArt?.wallFit === 'scene';
+  const sceneSize = `auto ${wallH}px`;
 
-  const wallStyle: CSSProperties = {
-    height: wallH,
-    backgroundImage: wallTile ? `url(${assetUrl(wallTile)})` : undefined,
-    backgroundSize: fullWall ? `${cell}px ${wallH}px` : `${cell}px ${cell}px`,
-  };
+  const wallStyle: CSSProperties = scene
+    ? {
+        height: wallH,
+        backgroundImage: wallTile ? `url(${assetUrl(wallTile)})` : undefined,
+        backgroundSize: sceneSize,
+        backgroundRepeat: 'repeat-x',
+        backgroundPosition: 'center top',
+      }
+    : {
+        height: wallH,
+        backgroundImage: wallTile ? `url(${assetUrl(wallTile)})` : undefined,
+        backgroundSize: fullWall ? `${cell}px ${wallH}px` : `${cell}px ${cell}px`,
+      };
   const floorStyle: CSSProperties = {
     top: wallH,
     height: floorH,
@@ -126,16 +137,26 @@ export const RoomView = forwardRef<HTMLDivElement, Props>(function RoomView(
   });
   const wallSize = fullWall ? `${cell}px ${wallH}px` : `${cell}px ${cell}px`;
   const floorSize = `${cell}px ${cell}px`;
+  // A side wall carries on the picture from where the back wall's edge leaves off; below the
+  // picture (the bit that slopes down toward you) it shows the floor, like ground.
+  const sceneSide = (offset: string): CSSProperties => ({
+    backgroundImage: [wallTile && `url(${assetUrl(wallTile)})`, floorTile && `url(${assetUrl(floorTile)})`].filter(Boolean).join(', ') || undefined,
+    backgroundSize: `${sceneSize}, ${floorSize}`,
+    backgroundRepeat: 'repeat-x, repeat',
+    backgroundPosition: `${offset} 0, 0 0`,
+  });
+  const leftWall = scene ? sceneSide(`calc(50% + ${(side + W) / 2}px)`) : sideStyle(wallTile, wallSize, side);
+  const rightWall = scene ? sceneSide(`calc(50% - ${(side + W) / 2}px)`) : sideStyle(wallTile, wallSize, 0);
 
   return (
     <div className="room-box" style={{ width: W + side * 2, height: H }}>
       <div
         className="room-box__side room-box__side--wall"
-        style={{ left: 0, top: 0, width: side, height: wallH + drop, ...sideStyle(wallTile, wallSize, side), clipPath: `polygon(0 0, 100% 0, 100% ${wallH}px, 0 ${wallH + drop}px)` }}
+        style={{ left: 0, top: 0, width: side, height: wallH + drop, ...leftWall, clipPath: `polygon(0 0, 100% 0, 100% ${wallH}px, 0 ${wallH + drop}px)` }}
       />
       <div
         className="room-box__side room-box__side--wall"
-        style={{ right: 0, top: 0, width: side, height: wallH + drop, ...sideStyle(wallTile, wallSize, 0), clipPath: `polygon(0 0, 100% 0, 100% ${wallH + drop}px, 0 ${wallH}px)` }}
+        style={{ right: 0, top: 0, width: side, height: wallH + drop, ...rightWall, clipPath: `polygon(0 0, 100% 0, 100% ${wallH + drop}px, 0 ${wallH}px)` }}
       />
       <div
         className="room-box__side room-box__side--floor"
@@ -145,14 +166,14 @@ export const RoomView = forwardRef<HTMLDivElement, Props>(function RoomView(
         className="room-box__side room-box__side--floor"
         style={{ right: 0, top: wallH, width: side, height: floorH, ...sideStyle(floorTile, floorSize, 0), clipPath: `polygon(0 0, 100% ${drop}px, 100% 100%, 0 100%)` }}
       />
-      <svg className="room-box__seams" width={W + side * 2} height={H} aria-hidden>
+      {!scene && <svg className="room-box__seams" width={W + side * 2} height={H} aria-hidden>
         <path
           d={`M${side} 0 V${wallH} L0 ${wallH + drop} M${side + W} 0 V${wallH} L${W + side * 2} ${wallH + drop}`}
           fill="none"
           stroke="rgba(42,35,80,.35)"
           strokeWidth="2.5"
         />
-      </svg>
+      </svg>}
 
     <div
       ref={ref}
@@ -161,7 +182,7 @@ export const RoomView = forwardRef<HTMLDivElement, Props>(function RoomView(
       onPointerDown={onBackgroundPointerDown}
     >
       <div className="room__wall" style={wallStyle} />
-      <div className="room__baseboard" style={{ top: wallH - 4 }} />
+      {!scene && <div className="room__baseboard" style={{ top: wallH - 4 }} />}
       <div className="room__floor" style={floorStyle} />
       {editing && (
         <>

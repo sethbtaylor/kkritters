@@ -297,6 +297,10 @@
           "height": 12
         }
       }
+    },
+    "puffhen": {
+      "src": "species/puffhen.svg",
+      "colorMode": "tint"
     }
   },
   "items": {
@@ -810,6 +814,15 @@
     },
     "furniture.birdhouse": {
       "src": "items/furniture.birdhouse.svg"
+    },
+    "furniture.puffhen": {
+      "src": "items/furniture.puffhen.svg"
+    },
+    "furniture.rosy_puffhen": {
+      "src": "items/furniture.rosy_puffhen.svg"
+    },
+    "food.puffhen_egg": {
+      "src": "items/food.puffhen_egg.svg"
     }
   },
   "rooms": {
@@ -830,9 +843,9 @@
       "floor": "rooms/bedroom-floor.svg"
     },
     "garden": {
-      "wall": "rooms/garden-wall.svg",
+      "wall": "rooms/garden-scene.svg",
       "floor": "rooms/garden-floor.svg",
-      "wallFit": "full"
+      "wallFit": "scene"
     },
     "kitchen": {
       "wall": "rooms/kitchen-wall.svg",
@@ -859,8 +872,13 @@
       "floor": "ui/place-garage-floor.svg"
     },
     "place-park": {
-      "wall": "rooms/garden-wall.svg",
+      "wall": "rooms/garden-scene.svg",
       "floor": "rooms/garden-floor.svg",
+      "wallFit": "scene"
+    },
+    "barnyard": {
+      "wall": "rooms/barnyard-wall.svg",
+      "floor": "rooms/barnyard-floor.svg",
       "wallFit": "full"
     }
   },
@@ -1148,6 +1166,9 @@
     },
     "place-soda-fountain": {
       "src": "ui/place-soda-fountain.svg"
+    },
+    "town-house-ranch": {
+      "src": "ui/town-house-ranch.svg"
     }
   }
 }

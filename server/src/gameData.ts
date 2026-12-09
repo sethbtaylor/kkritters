@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
 import {
+  challengesSchema,
   colorSchema,
   gameConfigSchema,
   healthSchema,
@@ -20,6 +21,7 @@ import {
   triviaQuestionSchema,
   vehicleSchema,
   wheelSchema,
+  type Challenge,
   type Color,
   type GameConfig,
   type HealthConfig,
@@ -54,6 +56,7 @@ export interface GameData {
   homes: Home[];
   jobs: JobsConfig;
   painting: PaintingConfig;
+  challenges: Challenge[];
   speciesById: Map<string, Species>;
   colorsById: Map<string, Color>;
   itemsById: Map<string, Item>;
@@ -108,6 +111,7 @@ export function loadGameData(dir = DATA_DIR): GameData {
   const homes = readJson(dir, 'homes.json', z.array(homeSchema).min(1));
   const jobs = readJson(dir, 'jobs.json', jobsSchema);
   const painting = readJson(dir, 'painting.json', paintingSchema);
+  const challenges = readJson(dir, 'challenges.json', challengesSchema);
 
   const problems: string[] = [];
   const colorsById = indexById(colors, 'colors.json', problems);
@@ -120,6 +124,12 @@ export function loadGameData(dir = DATA_DIR): GameData {
   const themesById = indexById(themes, 'themes.json', problems);
   const homesById = indexById(homes, 'homes.json', problems);
   indexById(jobs.jobs, 'jobs.json', problems);
+  indexById(challenges, 'challenges.json', problems);
+  for (const c of challenges) {
+    if (c.metric === 'game_rounds' && !minigamesById.has(c.gameId)) {
+      problems.push(`challenges.json: "${c.id}" points at unknown game "${c.gameId}"`);
+    }
+  }
   if (homesById.get(STARTER_HOME)?.price !== 0) {
     problems.push(`homes.json: the starter home "${STARTER_HOME}" must exist and be free (new players start in it)`);
   }
@@ -144,6 +154,15 @@ export function loadGameData(dir = DATA_DIR): GameData {
     if (item.category !== 'food' || !item.growMinutes) continue;
     const produce = item.produceId ? itemsById.get(item.produceId) : undefined;
     if (produce?.category !== 'food' || produce.growMinutes) problems.push(`items.json: seed "${item.id}" must point to a harvestable food item`);
+  }
+
+  for (const item of items) {
+    if (item.category !== 'furniture' || !item.farmAnimal) continue;
+    const { speciesId, colorId, eggId } = item.farmAnimal;
+    if (!speciesById.get(speciesId)?.farmAnimal) problems.push(`items.json: farm animal "${item.id}" must point to a species with "farmAnimal": true`);
+    if (!colorsById.has(colorId)) problems.push(`items.json: farm animal "${item.id}" has unknown color "${colorId}"`);
+    const egg = itemsById.get(eggId);
+    if (egg?.category !== 'food' || egg.growMinutes) problems.push(`items.json: farm animal "${item.id}" must lay a food item`);
   }
 
   for (const s of species) {
@@ -211,6 +230,7 @@ export function loadGameData(dir = DATA_DIR): GameData {
     homes,
     jobs,
     painting,
+    challenges,
     colorsById,
     speciesById,
     itemsById,

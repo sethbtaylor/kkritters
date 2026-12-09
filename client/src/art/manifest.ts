@@ -64,8 +64,8 @@ export interface VehicleArt {
 export interface RoomArt {
   wall: string;
   floor: string;
-  /** "full" = the wall image covers the full wall height and repeats sideways (e.g. sky + fence). */
-  wallFit?: 'tile' | 'full';
+  /** tile = repeats per cell; full = one wall-height strip per cell; scene = one wide outdoor picture across the whole wall. */
+  wallFit?: 'tile' | 'full' | 'scene';
 }
 
 export interface SpriteManifest {

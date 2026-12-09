@@ -10,6 +10,10 @@ beforeEach(async () => {
   // doctor.test.ts turns it back on where it needs to.
   data.health.sickness.dailyChance = 0;
   data.health.sickness.lowHealthChance = 0;
+  // No daily challenges are active by default, so a test that happens to finish a few rounds
+  // or a job shift for one player doesn't incidentally trigger a bonus. challenges.test.ts
+  // sets its own pool via patchGameData where it needs one.
+  data.challenges = [];
   setGameData(data);
   // Children before parents so foreign keys are happy.
   await prisma.$transaction([

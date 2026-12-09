@@ -73,6 +73,8 @@ export const speciesSchema = z.strictObject({
   family: z.string().optional(),
   /** Allowed colors; omit to allow the whole palette. */
   colorIds: z.array(idSchema).optional(),
+  /** A ranch animal: lives in a Barnyard as furniture, and can't be adopted as a pet. */
+  farmAnimal: z.boolean().optional(),
 });
 
 export const CLOTHING_SLOTS = ['hat', 'shirt', 'shoes'] as const;
@@ -128,6 +130,15 @@ export const itemSchema = z
       restEffects: effectsSchema.optional(),
       /** A floor planter that accepts seed foods. */
       gardenPlot: z.boolean().optional(),
+      /** A farm animal for the Barnyard: wanders around and lays `eggId` every `layMinutes`. */
+      farmAnimal: z
+        .strictObject({
+          speciesId: idSchema,
+          colorId: idSchema,
+          eggId: idSchema,
+          layMinutes: z.number().int().positive(),
+        })
+        .optional(),
       /** A closet: pets can only change clothes while one is placed in your home. */
       closet: z.boolean().optional(),
       /** Something a pet can do with it once it's placed in the house. */
@@ -401,6 +412,28 @@ export const jobsSchema = z.strictObject({
   jobs: z.array(jobSchema).min(1),
 });
 
+const challengeBase = {
+  id: idSchema,
+  label: z.string().min(1),
+  description: z.string().min(1),
+  target: z.number().int().positive(),
+  bonusCoins: z.number().int().min(0),
+};
+
+/** A daily challenge. A random few of the pool are picked each day (challenges.ts, server-side). */
+export const challengeSchema = z.discriminatedUnion('metric', [
+  /** Finish this many minigame rounds today (any games). */
+  z.strictObject({ ...challengeBase, metric: z.literal('rounds_played') }),
+  /** Earn this many coins today, from anything. */
+  z.strictObject({ ...challengeBase, metric: z.literal('coins_earned') }),
+  /** Collect pay from this many job shifts today. */
+  z.strictObject({ ...challengeBase, metric: z.literal('job_shifts') }),
+  /** Finish this many rounds of one specific minigame today. */
+  z.strictObject({ ...challengeBase, metric: z.literal('game_rounds'), gameId: idSchema }),
+]);
+
+export const challengesSchema = z.array(challengeSchema).min(1);
+
 export const triviaQuestionSchema = z
   .strictObject({
     id: idSchema,
@@ -479,3 +512,4 @@ export type WheelPrize = z.infer<typeof wheelPrizeSchema>;
 export type Job = z.infer<typeof jobSchema>;
 export type JobsConfig = z.infer<typeof jobsSchema>;
 export type PaintingConfig = z.infer<typeof paintingSchema>;
+export type Challenge = z.infer<typeof challengeSchema>;

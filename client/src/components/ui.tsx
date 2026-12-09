@@ -59,7 +59,10 @@ export function StatBar({ stat, value, compact = false }: { stat: StatKey; value
   const pct = Math.round(Math.max(0, Math.min(100, value)));
   const low = pct < 25;
   return (
-    <div className={`stat stat--${stat} ${compact ? 'stat--compact' : ''} ${low ? 'stat--low' : ''}`}>
+    <div
+      className={`stat stat--${stat} ${compact ? 'stat--compact' : ''} ${low ? 'stat--low' : ''}`}
+      data-tip={`${STAT_LABELS[stat]}: ${pct} out of 100`}
+    >
       <div className="stat__label">
         <Icon size={compact ? 16 : 22} />
         {!compact && <span>{STAT_LABELS[stat]}</span>}
@@ -87,7 +90,7 @@ export function EffectChips({ effects }: { effects: StatEffects | undefined }) {
       {list.map(({ stat, value }) => {
         const Icon = STAT_ICONS[stat];
         return (
-          <span key={stat} className={`chip chip--${stat}`}>
+          <span key={stat} className={`chip chip--${stat}`} data-tip={`${value > 0 ? '+' : ''}${value} ${STAT_LABELS[stat].toLowerCase()}`}>
             <Icon size={14} />
             {value > 0 ? '+' : ''}
             {value}

@@ -95,5 +95,13 @@
     "description": "A bouncy little frog with big round eyes and a very long, very sticky tongue.",
     "funFact": "Frogs drink water through their skin instead of with their mouths.",
     "colorIds": ["leaf", "mint", "golden", "sky", "berry", "lilac", "ginger"]
+  },
+  {
+    "id": "puffhen",
+    "name": "Puffhen",
+    "description": "A round, fluffy ranch bird with floppy ear-feathers and a pom-pom tail. It hums while it waddles.",
+    "funFact": "Puffhens only live on KKritters ranches, and every egg they lay comes out speckled like a sprinkle cookie.",
+    "colorIds": ["cream", "snow", "golden", "berry", "sky", "lilac", "mint"],
+    "farmAnimal": true
   }
 ]

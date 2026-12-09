@@ -6,6 +6,7 @@ import {
   rowsFor,
   GARAGE_ROOM,
   type DecorItem,
+  type DoorSpots,
   type FurnitureItem,
   type Item,
   type PetDTO,
@@ -14,11 +15,15 @@ import {
 } from '@kk/shared';
 import { useCatalogLookup, useHomePets, useHouse, useInventory, useSaveRoom } from '../api/hooks.ts';
 import { ItemIcon } from '../art/ItemIcon.tsx';
+import { buildDoors, doorCells, type RoomDoor } from '../house/doors.ts';
+import { blocksDoor, RoomDoors } from '../house/RoomDoors.tsx';
+import { EggBadge, eggReadyAt, EggMenu, farmAnimalsIn, isFarmPetId, type FarmAnimal } from '../house/farm.tsx';
 import { FloorPlan } from '../house/FloorPlan.tsx';
 import { ItemMenu } from '../house/ItemMenu.tsx';
 import { PetPanel } from '../house/PetPanel.tsx';
 import { RoomPets, type PetCommand } from '../house/RoomPets.tsx';
 import { RoomView, spotKey, type DraftPlacement, type Ghost } from '../house/RoomView.tsx';
+import { RoomWalker } from '../house/RoomWalker.tsx';
 import { useCellSize } from '../house/useCellSize.ts';
 import type { SendCommand } from '../house/useHouseActions.ts';
 import { BackIcon } from '../components/Icons.tsx';
@@ -26,11 +31,13 @@ import { Link, useSearchParams } from 'react-router';
 import { RideChooser } from '../components/RideChooser.tsx';
 import { useToast } from '../components/Toast.tsx';
 import { ErrorBox, Loading } from '../components/ui.tsx';
+import { useNow } from '../lib/hooks.ts';
 
 interface Draft {
   wallpaperId: string | null;
   floorId: string | null;
   placements: DraftPlacement[];
+  doors: DoorSpots;
 }
 
 interface DragState {
@@ -44,10 +51,12 @@ interface DragState {
 
 let keySeq = 0;
 const newKey = () => `p${++keySeq}`;
-const toDraft = (room: RoomDTO): Draft => ({
+const doorSpotsOf = (doors: RoomDoor[]): DoorSpots => Object.fromEntries(doors.map((d) => [d.toRoomTypeId, d.pos]));
+const toDraft = (room: RoomDTO, doors: RoomDoor[]): Draft => ({
   wallpaperId: room.wallpaperId,
   floorId: room.floorId,
   placements: room.placements.map((p) => ({ ...p, key: newKey() })),
+  doors: doorSpotsOf(doors),
 });
 
 /** Furniture switched on in a room (lamp lit, curtains closed), remembered in this browser. */
@@ -109,6 +118,7 @@ export function HousePage() {
   // "?room=garage" (from the parking sign on the street) opens that room first.
   const [params] = useSearchParams();
   const [selectedType, setSelectedType] = useState<string | null>(() => params.get('room'));
+  const [entryCell, setEntryCell] = useState<{ x: number; y: number } | null>(null);
   const [petRooms, movePetToRoom] = usePetRooms();
   const [mapOpen, setMapOpen] = useState(false);
 
@@ -117,6 +127,17 @@ export function HousePage() {
 
   const { rooms, homeId } = house.data;
   const home = catalog.home(homeId);
+  const doors = home
+    ? buildDoors(home, (id) => catalog.roomType(id), (id) => catalog.roomType(id)?.name ?? '', (id) => rooms.find((r) => r.roomTypeId === id)?.doors)
+    : {};
+  const goToRoom = (roomTypeId: string, entry: { x: number; y: number } | null) => {
+    setSelectedType(roomTypeId);
+    setEntryCell(entry);
+  };
+  const useDoor = (fromRoomTypeId: string, toRoomTypeId: string) => {
+    const back = doors[toRoomTypeId]?.find((d) => d.toRoomTypeId === fromRoomTypeId);
+    goToRoom(toRoomTypeId, back ? { x: back.enterX, y: back.enterY } : null);
+  };
   const roomIds = rooms.map((r) => r.roomTypeId);
   const activeRoom = rooms.find((r) => r.roomTypeId === selectedType) ?? rooms[0];
   const activeType = activeRoom && catalog.roomType(activeRoom.roomTypeId);
@@ -139,26 +160,8 @@ export function HousePage() {
         <p className="muted">Want more rooms? The Real Estate Office in town has homes for sale.</p>
       </section>
 
-      <div className="tabs" role="tablist">
-        {rooms.map((room) => {
-          const type = catalog.roomType(room.roomTypeId);
-          if (!type) return null;
-          const isActive = room.id === activeRoom?.id;
-          return (
-            <button
-              key={room.id}
-              role="tab"
-              aria-selected={isActive}
-              className={`tab ${isActive ? 'is-active' : ''}`}
-              data-room-drop={type.id}
-              title={`Drop a pet here to move it to the ${type.name}`}
-              onClick={() => setSelectedType(type.id)}
-            >
-              {type.name}
-            </button>
-          );
-        })}
-        {home && activeRoom && (
+      {home && activeRoom && (
+        <div className="tabs">
           <button
             className={`tab tab--map ${mapOpen ? 'is-open' : ''}`}
             aria-expanded={mapOpen}
@@ -166,8 +169,8 @@ export function HousePage() {
           >
             Floor plan <span aria-hidden="true">{mapOpen ? '▴' : '▾'}</span>
           </button>
-        )}
-      </div>
+        </div>
+      )}
 
       {mapOpen && home && activeRoom && (
         <FloorPlan
@@ -177,7 +180,7 @@ export function HousePage() {
           pets={pets ?? []}
           petRoomOf={petRoomOf}
           onPick={(roomTypeId) => {
-            setSelectedType(roomTypeId);
+            goToRoom(roomTypeId, null);
             setMapOpen(false);
           }}
         />
@@ -185,7 +188,16 @@ export function HousePage() {
 
       {activeRoom && activeType ? (
         <>
-          <RoomPanel key={activeRoom.id} room={activeRoom} type={activeType} petRoomOf={petRoomOf} onMovePetToRoom={movePetToRoom} />
+          <RoomPanel
+            key={activeRoom.id}
+            room={activeRoom}
+            type={activeType}
+            petRoomOf={petRoomOf}
+            onMovePetToRoom={movePetToRoom}
+            doors={doors[activeType.id] ?? []}
+            entryCell={entryCell}
+            onUseDoor={(toRoomTypeId) => useDoor(activeType.id, toRoomTypeId)}
+          />
           {activeType.id === GARAGE_ROOM && (
             <section className="card home-garage">
               <h2>Parked in your garage</h2>
@@ -201,7 +213,23 @@ export function HousePage() {
   );
 }
 
-function RoomPanel({ room, type, petRoomOf, onMovePetToRoom }: { room: RoomDTO; type: RoomType; petRoomOf: (pet: PetDTO) => string; onMovePetToRoom: (petId: string, roomTypeId: string) => void }) {
+function RoomPanel({
+  room,
+  type,
+  petRoomOf,
+  onMovePetToRoom,
+  doors,
+  entryCell,
+  onUseDoor,
+}: {
+  room: RoomDTO;
+  type: RoomType;
+  petRoomOf: (pet: PetDTO) => string;
+  onMovePetToRoom: (petId: string, roomTypeId: string) => void;
+  doors: RoomDoor[];
+  entryCell: { x: number; y: number } | null;
+  onUseDoor: (toRoomTypeId: string) => void;
+}) {
   const catalog = useCatalogLookup()!;
   const { pets, atWork } = useHomePets();
   const { data: inventory } = useInventory();
@@ -224,7 +252,10 @@ function RoomPanel({ room, type, petRoomOf, onMovePetToRoom }: { room: RoomDTO; 
   const [active, setActive] = useState<Set<string>>(() => new Set());
   const [command, setCommand] = useState<PetCommand | null>(null);
   const send = useCallback<SendCommand>((c) => setCommand({ ...c, id: Date.now() + Math.random() }), []);
-  const saved = useMemo(() => toDraft(room), [room]);
+  // buildDoors makes fresh objects each render; only a real change of spots should rebuild the saved layout.
+  const doorsKey = JSON.stringify(doorSpotsOf(doors));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const saved = useMemo(() => toDraft(room, doors), [room, doorsKey]);
   const selectedPet = pets?.find((p) => p.id === selectedPetId) ?? pets?.[0];
 
   const poke = (key: string) => {
@@ -238,6 +269,12 @@ function RoomPanel({ room, type, petRoomOf, onMovePetToRoom }: { room: RoomDTO; 
 
   const editing = draft !== null;
   const shown = draft ?? saved;
+  // While decorating, doors sit wherever they've been dragged to in the draft.
+  const shownDoors = useMemo(
+    () => (draft ? doors.map((d) => ({ ...d, pos: draft.doors[d.toRoomTypeId] ?? d.pos, ...doorCells(d.side, draft.doors[d.toRoomTypeId] ?? d.pos, type) })) : doors),
+    [draft, doors, type],
+  );
+  const [draggingDoor, setDraggingDoor] = useState<string | null>(null);
   const furnitureOf = useCallback(
     (id: string): FurnitureItem | undefined => {
       const item = catalog.item(id);
@@ -245,6 +282,13 @@ function RoomPanel({ room, type, petRoomOf, onMovePetToRoom }: { room: RoomDTO; 
     },
     [catalog],
   );
+
+  // ---- farm animals (Barnyard): placed like furniture, but they wander and lay eggs ----
+  const farmAnimals = useMemo(() => farmAnimalsIn(saved.placements, furnitureOf), [saved, furnitureOf]);
+  const livingPlacements = useMemo(() => saved.placements.filter((p) => !furnitureOf(p.itemId)?.farmAnimal), [saved, furnitureOf]);
+  const [eggAnimal, setEggAnimal] = useState<FarmAnimal | null>(null);
+  const now = useNow(farmAnimals.length ? 1000 : 60_000);
+  const farmAt = (petId: string) => farmAnimals.find((a) => a.pet.id === petId);
 
   // ---- availability: owned - in use elsewhere - used in this draft ----
   const savedHere = useMemo(() => {
@@ -272,8 +316,8 @@ function RoomPanel({ room, type, petRoomOf, onMovePetToRoom }: { room: RoomDTO; 
 
   const dirty =
     !!draft &&
-    JSON.stringify([draft.wallpaperId, draft.floorId, draft.placements.map(({ key: _k, ...p }) => p)]) !==
-      JSON.stringify([room.wallpaperId, room.floorId, room.placements]);
+    JSON.stringify([draft.wallpaperId, draft.floorId, draft.placements.map(({ key: _k, ...p }) => p), draft.doors]) !==
+      JSON.stringify([room.wallpaperId, room.floorId, room.placements, saved.doors]);
 
   // ---- geometry helpers ----
   const fits = useCallback(
@@ -281,9 +325,11 @@ function RoomPanel({ room, type, petRoomOf, onMovePetToRoom }: { room: RoomDTO; 
       if (!draft) return false;
       const others = draft.placements.filter((p) => p.key !== ignoreKey);
       const all = [...others, candidate];
-      return !layoutProblems(all, type, furnitureOf).some((p) => p.index === all.length - 1);
+      if (layoutProblems(all, type, furnitureOf).some((p) => p.index === all.length - 1)) return false;
+      const item = furnitureOf(candidate.itemId);
+      return !item || !shownDoors.some((door) => blocksDoor(item, candidate, door, type));
     },
-    [draft, type, furnitureOf],
+    [draft, type, furnitureOf, shownDoors],
   );
 
   /** Snaps a pointer position to the grid cell an item would occupy (centered on the pointer). */
@@ -309,7 +355,7 @@ function RoomPanel({ room, type, petRoomOf, onMovePetToRoom }: { room: RoomDTO; 
 
   // ---- editing actions ----
   const startEditing = () => {
-    setDraft(toDraft(room));
+    setDraft(toDraft(room, doors));
     setSelectedKey(null);
     setArmed(null);
   };
@@ -330,6 +376,7 @@ function RoomPanel({ room, type, petRoomOf, onMovePetToRoom }: { room: RoomDTO; 
           wallpaperId: draft.wallpaperId,
           floorId: draft.floorId,
           placements: draft.placements.map(({ itemId, x, y, rotation }) => ({ itemId, x, y, rotation })),
+          doors: draft.doors,
         },
       },
       {
@@ -442,6 +489,45 @@ function RoomPanel({ room, type, petRoomOf, onMovePetToRoom }: { room: RoomDTO; 
     stopDrag.current = stop;
   };
 
+  // Sliding a door along its wall: it hops to the cell under the pointer when that spot is free.
+  const latestDoors = useRef({ shownDoors, draft });
+  latestDoors.current = { shownDoors, draft };
+  const startDoorDrag = (door: RoomDoor) => {
+    stopDrag.current?.();
+    setSelectedKey(null);
+    setArmed(null);
+    setDraggingDoor(door.id);
+    const onMove = (e: PointerEvent) => {
+      const rect = roomRef.current?.getBoundingClientRect();
+      const { shownDoors: all, draft: dr } = latestDoors.current;
+      if (!rect || !dr) return;
+      const along = door.side === 'north' || door.side === 'south';
+      const len = along ? type.cols : type.floorRows;
+      const raw = along ? (e.clientX - rect.left) / cell : (e.clientY - rect.top) / cell - type.wallRows;
+      const pos = Math.max(0, Math.min(len - 1, Math.floor(raw)));
+      if (pos === dr.doors[door.toRoomTypeId]) return;
+      if (all.some((d) => d.id !== door.id && d.side === door.side && d.pos === pos)) return;
+      const moved = { ...door, pos, ...doorCells(door.side, pos, type) };
+      const blocked = dr.placements.some((p) => {
+        const item = furnitureOf(p.itemId);
+        return item && blocksDoor(item, p, moved, type);
+      });
+      if (blocked) return;
+      setDraft((d) => (d ? { ...d, doors: { ...d.doors, [door.toRoomTypeId]: pos } } : d));
+    };
+    const stop = () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', stop);
+      window.removeEventListener('pointercancel', stop);
+      stopDrag.current = null;
+      setDraggingDoor(null);
+    };
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', stop);
+    window.addEventListener('pointercancel', stop);
+    stopDrag.current = stop;
+  };
+
   const onItemPointerDown = (key: string, e: ReactPointerEvent) => {
     if (!editing) return;
     e.stopPropagation();
@@ -494,7 +580,7 @@ function RoomPanel({ room, type, petRoomOf, onMovePetToRoom }: { room: RoomDTO; 
             type={type}
             wallpaperId={shown.wallpaperId}
             floorId={shown.floorId}
-            placements={shown.placements}
+            placements={editing ? shown.placements : livingPlacements}
             cell={cell}
             editing={editing}
             selectedKey={selectedKey}
@@ -515,19 +601,44 @@ function RoomPanel({ room, type, petRoomOf, onMovePetToRoom }: { room: RoomDTO; 
             crops={room.crops}
           >
             {!editing && pets && (
-              <RoomPets
-                pets={pets.filter((pet) => petRoomOf(pet) === type.id)}
-                type={type}
-                placements={saved.placements}
-                cell={cell}
-                selectedPetId={selectedPet?.id ?? null}
-                command={command}
-                onPetClick={(petId) => {
-                  setSelectedPetId(petId);
-                  send({ petId, pose: 'hop', emote: 'bang' });
-                }}
-                onMoveToRoom={onMovePetToRoom}
-              />
+              <>
+                <RoomPets
+                  pets={[...pets.filter((pet) => petRoomOf(pet) === type.id && pet.id !== selectedPet?.id), ...farmAnimals.map((a) => a.pet)]}
+                  type={type}
+                  placements={livingPlacements}
+                  cell={cell}
+                  selectedPetId={null}
+                  command={command}
+                  onPetClick={(petId) => {
+                    const animal = farmAt(petId);
+                    if (animal) setEggAnimal(animal);
+                    else setSelectedPetId(petId);
+                  }}
+                  onMoveToRoom={(petId, roomTypeId) => {
+                    if (!isFarmPetId(petId)) onMovePetToRoom(petId, roomTypeId);
+                  }}
+                  badgeOf={(petId) => {
+                    const animal = farmAt(petId);
+                    return animal && now >= eggReadyAt(animal, room.nests) ? <EggBadge itemId={animal.item.farmAnimal.eggId} /> : null;
+                  }}
+                />
+                <RoomDoors doors={doors} type={type} cell={cell} onUse={(door) => onUseDoor(door.toRoomTypeId)} />
+                {selectedPet && (
+                  <RoomWalker
+                    key={selectedPet.id}
+                    pet={selectedPet}
+                    type={type}
+                    placements={livingPlacements}
+                    cell={cell}
+                    start={entryCell ?? { x: Math.floor(type.cols / 2), y: Math.floor(type.floorRows / 2) }}
+                    doors={doors}
+                    onUseDoor={onUseDoor}
+                  />
+                )}
+              </>
+            )}
+            {editing && (
+              <RoomDoors doors={shownDoors} type={type} cell={cell} editing draggingId={draggingDoor} onDragStart={startDoorDrag} />
             )}
           </RoomView>
         </div>
@@ -541,7 +652,7 @@ function RoomPanel({ room, type, petRoomOf, onMovePetToRoom }: { room: RoomDTO; 
                 ? `${room.placements.length} thing${room.placements.length === 1 ? '' : 's'} in here. Click them!`
                 : 'Empty! Time to decorate.'}
             </span>
-            <span className="muted">Drag pets to a room tab (or a room on the floor plan) to move them.</span>
+            <span className="muted">Walk your pet through a door, or drag another pet onto the floor plan, to move between rooms.</span>
             {atWork.length > 0 && (
               <span className="muted">
                 {atWork.map((p) => p.name).join(' and ')} {atWork.length === 1 ? 'is' : 'are'} at work. Pick them up at the Job Office in town.
@@ -550,6 +661,8 @@ function RoomPanel({ room, type, petRoomOf, onMovePetToRoom }: { room: RoomDTO; 
           </div>
         )}
       </div>
+
+      {eggAnimal && !editing && <EggMenu room={room} animal={eggAnimal} onClose={() => setEggAnimal(null)} />}
 
       {menu && !editing && (
         <ItemMenu
@@ -622,7 +735,7 @@ function RoomPanel({ room, type, petRoomOf, onMovePetToRoom }: { room: RoomDTO; 
           <p className="editor__hint">
             {armed
               ? `Tap the room to place your ${catalog.item(armed)?.name}.`
-              : 'Drag furniture in (or tap it, then tap a spot). Drag out to put away.'}
+              : 'Drag furniture in (or tap it, then tap a spot). Drag out to put away. Drag a door to slide it along its wall.'}
           </p>
 
           {trayFurniture.length === 0 ? (

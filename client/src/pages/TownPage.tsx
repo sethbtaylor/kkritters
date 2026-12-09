@@ -4,16 +4,38 @@
 // touches Plinks; it's just a way to get around.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject, type PointerEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { GARAGE_ROOM, STARTER_HOME, STREET_AREA, type FinishGameResponse, type NeighborHomeDTO, type PetDTO } from '@kk/shared';
+import { GARAGE_ROOM, STARTER_HOME, STAT_KEYS, STREET_AREA, type FinishGameResponse, type NeighborHomeDTO, type PetDTO } from '@kk/shared';
 import { ApiError } from '../api/client.ts';
-import { useCatalogLookup, useFinishGame, useGarage, useHouse, useMe, useNeighborhood, useParkPlayers, usePets, useSeason, type CatalogLookup } from '../api/hooks.ts';
+import { useCatalogLookup, useChallenges, useFinishGame, useGarage, useHouse, useMe, useNeighborhood, useParkPlayers, usePets, useSeason, type CatalogLookup } from '../api/hooks.ts';
 import { assetUrl, useManifest } from '../art/manifest.ts';
 import { PetAvatar } from '../art/PetAvatar.tsx';
 import { RideAvatar } from '../art/RideAvatar.tsx';
+import { BagContents } from '../components/BagContents.tsx';
+import { ChallengesContents } from '../components/ChallengesContents.tsx';
 import { ChatPanel } from '../components/Chat.tsx';
 import { FerrisWheel } from '../components/FerrisWheel.tsx';
 import { FriendsPanel, PlayerCard } from '../components/Friends.tsx';
-import { ArrowIcon } from '../components/Icons.tsx';
+import {
+  ArrowIcon,
+  BagIcon,
+  BallIcon,
+  BowlIcon,
+  CarIcon,
+  CoinIcon,
+  DiceIcon,
+  GameIcon,
+  HeartIcon,
+  HomeIcon,
+  LampIcon,
+  MailIcon,
+  PawIcon,
+  ShirtIcon,
+  ShopIcon,
+  TownIcon,
+  TradeIcon,
+  TrophyIcon,
+  WallpaperIcon,
+} from '../components/Icons.tsx';
 import { Modal } from '../components/Modal.tsx';
 import { PaintEasel } from '../components/PaintEasel.tsx';
 import { RideChooser } from '../components/RideChooser.tsx';
@@ -21,8 +43,9 @@ import { SeasonBadge, SeasonSky } from '../components/Season.tsx';
 import { depth, ParkStanding, PET_CELLS, RIDE_CELLS, StreetWalkers } from '../components/StreetWalkers.tsx';
 import { useToast } from '../components/Toast.tsx';
 import { TownNpcs } from '../components/TownNpcs.tsx';
-import { Coins, ErrorBox, Loading } from '../components/ui.tsx';
+import { Coins, ErrorBox, Loading, StatBar } from '../components/ui.tsx';
 import { useLeaveAreaOnClose, useLobbyChat } from '../lib/chat.ts';
+import { useLiveStats } from '../lib/hooks.ts';
 import { usePaintStudio } from '../lib/painting.ts';
 import {
   bottomSeat,
@@ -129,6 +152,38 @@ const PLANTS = new Set(['park-tree', 'town-hedge']);
 /** Feet sit this far into a cell when walking a path. */
 const FEET = 0.75;
 
+/** A small icon on the minimap for each door worth finding at a glance, keyed by its id. */
+const DOOR_ICON: Record<string, typeof CarIcon> = {
+  ride_shop: CarIcon,
+  parking: CarIcon,
+  treats: BowlIcon,
+  furniture: LampIcon,
+  clothes: ShirtIcon,
+  doctor: HeartIcon,
+  post_office: MailIcon,
+  arcade: GameIcon,
+  job_office: CoinIcon,
+  adoption: PawIcon,
+  real_estate: HomeIcon,
+  pizza: ShopIcon,
+  soda: ShopIcon,
+  'friend-board': TradeIcon,
+  easel: WallpaperIcon,
+  ferris: DiceIcon,
+  sports: BallIcon,
+};
+
+/** One marker on the minimap: a pale badge with an icon, sized relative to the map's height. */
+function MinimapPin({ x, y, rows, Icon }: { x: number; y: number; rows: number; Icon: typeof CarIcon }) {
+  const r = Math.max(2.2, rows / 13);
+  return (
+    <g>
+      <circle cx={x} cy={y} r={r} fill="#fff8ec" stroke="var(--ink)" strokeWidth={r * 0.18} />
+      <Icon size={r * 1.3} x={x - (r * 1.3) / 2} y={y - (r * 1.3) / 2} />
+    </g>
+  );
+}
+
 interface Props {
   catalog: CatalogLookup;
   pets: PetDTO[];
@@ -143,6 +198,7 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
   const { data: manifest } = useManifest();
   const navigate = useNavigate();
   const hasGarage = !!catalog.home(homeId)?.roomTypeIds.includes(GARAGE_ROOM);
+  const challengesLeft = useChallenges().data?.challenges.filter((c) => !c.done).length ?? 0;
   const map = useMemo(() => {
     const homes = neighbors.map((n) => {
       // Your own home: the house you just moved into, even before the list catches up.
@@ -151,9 +207,35 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
     });
     return buildTownMap({ homes, meId, hasGarage });
   }, [neighbors, catalog, meId, homeId, hasGarage]);
+  // A schematic overview, redrawn only when the map itself changes (not every frame).
+  const minimapBg = useMemo(
+    () => (
+      <>
+        <rect x={0} y={0} width={map.cols} height={map.rows} fill="#8fd77a" />
+        {map.water.map((r, i) => <rect key={`w${i}`} x={r.x} y={r.y} width={r.w} height={r.h} fill="#5aa7e0" />)}
+        {map.sand.map((r, i) => <rect key={`s${i}`} x={r.x} y={r.y} width={r.w} height={r.h} fill="#e6d08a" />)}
+        {map.paths.map((r, i) => <rect key={`p${i}`} x={r.x} y={r.y} width={r.w} height={r.h} fill="#d8cf9a" />)}
+        {map.sidewalks.map((r, i) => <rect key={`sw${i}`} x={r.x} y={r.y} width={r.w} height={r.h} fill="#c7c2d8" />)}
+        {map.roads.map((r, i) => <rect key={`r${i}`} x={r.x} y={r.y} width={r.w} height={r.h} fill="#8d88ac" />)}
+        {map.sprites.map((sp) => <rect key={sp.key} x={sp.x} y={sp.base - 1} width={sp.w} height={1} fill="#3b3450" />)}
+        {map.doors.flatMap((door) => {
+          const DoorIconArt = DOOR_ICON[door.id];
+          if (!DoorIconArt) return [];
+          const cx = door.cells.reduce((sum, c) => sum + c.x, 0) / door.cells.length + 0.5;
+          const cy = door.cells[0]!.y;
+          return [<MinimapPin key={door.id} x={cx} y={cy} rows={map.rows} Icon={DoorIconArt} />];
+        })}
+        {map.homeSpot && <MinimapPin x={map.homeSpot.x + 0.5} y={map.homeSpot.y} rows={map.rows} Icon={HomeIcon} />}
+      </>
+    ),
+    [map],
+  );
   const [parkingOpen, setParkingOpen] = useState(false);
+  const [bagOpen, setBagOpen] = useState(false);
+  const [challengesOpen, setChallengesOpen] = useState(false);
   const [petId, setPetId] = useState(() => pets.find((p) => p.id === memory.petId)?.id ?? pets[0]!.id);
   const pet = pets.find((p) => p.id === petId) ?? pets[0]!;
+  const { stats: petStats } = useLiveStats(pet);
   const ride = rideId ? catalog.vehicle(rideId) : undefined;
   const rideSpeed = WALK_SPEED * (ride?.speed ?? 3) * RIDE_SPEED_FACTOR;
   const flies = !!ride?.flies;
@@ -257,6 +339,8 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
   const rideRef = useRef<HTMLDivElement>(null);
   const rideFlipRef = useRef<HTMLDivElement>(null);
   const shadowRef = useRef<HTMLDivElement>(null);
+  const minimapDotRef = useRef<SVGCircleElement>(null);
+  const minimapViewRef = useRef<SVGRectElement>(null);
 
   // Remember where everyone was for next time.
   useEffect(
@@ -362,6 +446,23 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
   const walkRef = useRef(walkTo);
   walkRef.current = walkTo;
 
+  /** Instantly jump to a spot on the map (the Home/Town HUD buttons); the camera catches up on its own. */
+  const teleportTo = (cell: Cell) => {
+    if (ridingRef.current) return;
+    const m = motion.current!;
+    sim.current.path = [];
+    sim.current.then = null;
+    sim.current.vx = sim.current.vy = 0;
+    if (m.driving) {
+      m.rideX = cell.x;
+      m.rideY = cell.y;
+    }
+    m.x = cell.x;
+    m.y = cell.y;
+  };
+  const teleportRef = useRef(teleportTo);
+  teleportRef.current = teleportTo;
+
   // Each frame: move, point the camera, and update what the buttons offer.
   useEffect(() => {
     let raf = 0;
@@ -465,6 +566,16 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
       cc.x += (target.x - cc.x) * Math.min(1, dt * 5);
       cc.y += (target.y - cc.y) * Math.min(1, dt * 5);
       if (worldRef.current) worldRef.current.style.transform = `translate3d(${-cc.x * c}px, ${-cc.y * c}px, 0)`;
+      if (minimapDotRef.current) {
+        minimapDotRef.current.setAttribute('cx', String(m.x));
+        minimapDotRef.current.setAttribute('cy', String(m.y));
+      }
+      if (minimapViewRef.current) {
+        minimapViewRef.current.setAttribute('x', String(cc.x));
+        minimapViewRef.current.setAttribute('y', String(cc.y));
+        minimapViewRef.current.setAttribute('width', String(Math.min(vw, map.cols)));
+        minimapViewRef.current.setAttribute('height', String(Math.min(vh, map.rows)));
+      }
 
       const petSize = PET_CELLS * c;
       if (petRef.current) {
@@ -576,6 +687,7 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
     // Someone who signed up after the list loaded.
     if (!players.data?.some((p) => p.id === id)) void players.refetch();
   };
+  const homeSpot = map.homeSpot;
 
   return (
     <div className="town">
@@ -607,6 +719,54 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
 
       <div className={`tmap ${season ? `tmap--${season}` : ''}`} ref={sceneRef}>
         {season && <SeasonSky season={season} />}
+        <div className="tmap__quicklinks">
+          <button
+            type="button"
+            className="tmap__quicklink"
+            aria-label="Teleport to town"
+            data-tip="Teleport to town" data-tip-pos="bottom"
+            onClick={() => teleportRef.current(map.parkCenter)}
+          >
+            <span className="nav-pill__icon">
+              <TownIcon size={22} />
+            </span>
+          </button>
+          {homeSpot && (
+            <button
+              type="button"
+              className="tmap__quicklink"
+              aria-label="Teleport home"
+              data-tip="Teleport home" data-tip-pos="bottom"
+              onClick={() => teleportRef.current({ x: homeSpot.x + 0.5, y: homeSpot.y + 0.75 })}
+            >
+              <span className="nav-pill__icon">
+                <HomeIcon size={22} />
+              </span>
+            </button>
+          )}
+          <button type="button" className="tmap__quicklink" aria-label="Bag" data-tip="Bag" data-tip-pos="bottom" onClick={() => setBagOpen(true)}>
+            <span className="nav-pill__icon">
+              <BagIcon size={22} />
+            </span>
+          </button>
+          <button type="button" className="tmap__quicklink" aria-label="Daily challenges" data-tip="Daily challenges" data-tip-pos="bottom" onClick={() => setChallengesOpen(true)}>
+            <span className="nav-pill__icon">
+              <TrophyIcon size={22} />
+              {challengesLeft > 0 && <span className="nav-badge">{challengesLeft > 9 ? '9+' : challengesLeft}</span>}
+            </span>
+          </button>
+        </div>
+        <svg className="tmap__minimap" viewBox={`0 0 ${map.cols} ${map.rows}`} preserveAspectRatio="none" aria-hidden>
+          {minimapBg}
+          <rect ref={minimapViewRef} className="tmap__minimap-view" width={0} height={0} />
+          <circle ref={minimapDotRef} className="tmap__minimap-dot" r={Math.max(1.4, map.rows / 24)} />
+        </svg>
+        <div className="tmap__pet-status card">
+          <strong className="tmap__pet-status-name">{pet.name}</strong>
+          {STAT_KEYS.map((key) => (
+            <StatBar key={key} stat={key} value={petStats[key]} compact />
+          ))}
+        </div>
         {delivery.hud.active && (
           <div className="tmap__delivery-hud arcade__hud">
             <span className="hud-pill">{delivery.hud.secondsLeft}s left</span>
@@ -777,6 +937,16 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
         <Modal wide title="Your parking spot" onClose={() => setParkingOpen(false)}>
           <p className="muted">Pick which ride waits here. Want your own garage? Bigger homes at the Real Estate Office have one.</p>
           <RideChooser petId={pet.id} onChosen={() => setParkingOpen(false)} />
+        </Modal>
+      )}
+      {bagOpen && (
+        <Modal wide title="Your bag" onClose={() => setBagOpen(false)}>
+          <BagContents onNavigate={() => setBagOpen(false)} />
+        </Modal>
+      )}
+      {challengesOpen && (
+        <Modal wide title="Daily challenges" onClose={() => setChallengesOpen(false)}>
+          <ChallengesContents />
         </Modal>
       )}
       {cardPlayer && (

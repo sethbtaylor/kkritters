@@ -1,11 +1,17 @@
-import { layoutProblems, STARTER_HOME, type HouseDTO, type RoomDTO, type SaveRoomRequest } from '@kk/shared';
+import { doorLinksOf, doorSpotProblem, layoutProblems, STARTER_HOME, type HouseDTO, type RoomDTO, type SaveRoomRequest } from '@kk/shared';
 import { prisma, type Db, type Room } from '../db.ts';
 import { getGameData } from '../gameData.ts';
 import { badRequest, notFound } from '../lib/errors.ts';
 import { requireAvailable } from './inventory.ts';
+import { BARNYARD_ROOM, farmAnimalOf, nestsDTO, syncNests } from './farm.ts';
 import { cropsDTO, GARDEN_ROOM, isGardenPlot } from './garden.ts';
 
-type RoomWithPlacements = Room & { placements: { itemId: string; x: number; y: number; rotation: number }[]; crops: { x: number; y: number; seedId: string; plantedAt: Date }[] };
+type RoomWithPlacements = Room & {
+  placements: { itemId: string; x: number; y: number; rotation: number }[];
+  crops: { x: number; y: number; seedId: string; plantedAt: Date }[];
+  nests: { x: number; y: number; since: Date }[];
+  doors: { toRoomTypeId: string; pos: number }[];
+};
 
 function toRoomDTO(room: RoomWithPlacements): RoomDTO {
   return {
@@ -15,6 +21,8 @@ function toRoomDTO(room: RoomWithPlacements): RoomDTO {
     floorId: room.floorId,
     placements: room.placements.map(({ itemId, x, y, rotation }) => ({ itemId, x, y, rotation })),
     crops: cropsDTO(room.crops),
+    nests: nestsDTO(room.nests),
+    doors: Object.fromEntries(room.doors.map((d) => [d.toRoomTypeId, d.pos])),
   };
 }
 
@@ -53,7 +61,7 @@ export async function getHouse(userId: string, { createFreeRooms = true } = {}):
   // Load crop rows with each room so the garden view has the persisted growth state.
   const rooms = await prisma.room.findMany({
     where: { userId, roomTypeId: { in: home.roomTypeIds } },
-    include: { placements: true, crops: true },
+    include: { placements: true, crops: true, nests: true, doors: true },
   });
   const order = home.roomTypeIds;
   return {
@@ -74,14 +82,22 @@ export async function saveRoom(userId: string, roomId: string, input: SaveRoomRe
     const room = await tx.room.findFirst({ where: { id: roomId, userId } });
     if (!room) throw notFound("We couldn't find that room.");
     const user = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { homeId: true } });
-    if (!homeOf(user.homeId).roomTypeIds.includes(room.roomTypeId)) throw notFound("That room isn't in your home.");
+    const home = homeOf(user.homeId);
+    if (!home.roomTypeIds.includes(room.roomTypeId)) throw notFound("That room isn't in your home.");
     const type = roomsById.get(room.roomTypeId);
     if (!type) throw notFound("That room doesn't exist anymore.");
+    if (input.doors) {
+      const doorProblem = doorSpotProblem(input.doors, doorLinksOf(home)[room.roomTypeId] ?? [], type);
+      if (doorProblem) throw badRequest(doorProblem, 'bad_doors');
+    }
 
     const problems = layoutProblems(input.placements, type, (id) => itemsById.get(id));
     if (problems.length) throw badRequest(problems[0]!.message, 'bad_layout', { problems });
     if (room.roomTypeId !== GARDEN_ROOM && input.placements.some((p) => isGardenPlot(p.itemId))) {
       throw badRequest('Garden patches can only be placed in the Garden.', 'garden_only');
+    }
+    if (room.roomTypeId !== BARNYARD_ROOM && input.placements.some((p) => farmAnimalOf(p.itemId))) {
+      throw badRequest('Farm animals can only live in the Barnyard.', 'barnyard_only');
     }
 
     for (const [decorId, surface] of [
@@ -113,10 +129,18 @@ export async function saveRoom(userId: string, roomId: string, input: SaveRoomRe
         data: input.placements.map(({ itemId, x, y, rotation }) => ({ roomId: room.id, itemId, x, y, rotation })),
       });
     }
+    await syncNests(tx, room.id, input.placements);
+    if (input.doors) {
+      // Only this home's doors are replaced; spots kept for rooms of another home stay for when you move back.
+      await tx.roomDoorSpot.deleteMany({ where: { roomId: room.id, toRoomTypeId: { in: Object.keys(input.doors) } } });
+      await tx.roomDoorSpot.createMany({
+        data: Object.entries(input.doors).map(([toRoomTypeId, pos]) => ({ roomId: room.id, toRoomTypeId, pos })),
+      });
+    }
     const saved = await tx.room.update({
       where: { id: room.id },
       data: { wallpaperId: input.wallpaperId, floorId: input.floorId },
-      include: { placements: true, crops: true },
+      include: { placements: true, crops: true, nests: true, doors: true },
     });
     return toRoomDTO(saved);
   });

@@ -207,8 +207,33 @@ model Room {
   createdAt   DateTime        @default(now())
   placements  RoomPlacement[]
   crops       GardenCrop[]
+  nests       FarmNest[]
+  doors       RoomDoorSpot[]
 
   @@unique([userId, roomTypeId])
+}
+
+/// Where the player moved a door along its wall (cells from the left, or from the top for side walls).
+model RoomDoorSpot {
+  id           String @id @default(cuid())
+  roomId       String
+  room         Room   @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  toRoomTypeId String
+  pos          Int
+
+  @@unique([roomId, toRoomTypeId])
+}
+
+/// A farm animal's egg timer, at the spot where it's placed in a Barnyard. Removed when the animal is moved or put away.
+model FarmNest {
+  id     String   @id @default(cuid())
+  roomId String
+  room   Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  x      Int
+  y      Int
+  since  DateTime @default(now())
+
+  @@unique([roomId, x, y])
 }
 
 /// A piece of furniture placed in a room. Placed items count as "in use", not removed from inventory.

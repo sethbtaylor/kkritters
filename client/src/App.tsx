@@ -6,6 +6,7 @@ import { NavBar } from './components/NavBar.tsx';
 import { SoccerInvites } from './components/SoccerInvites.tsx';
 import { ErrorBox, Loading } from './components/ui.tsx';
 import { AdoptPage } from './pages/AdoptPage.tsx';
+import { ChallengesPage } from './pages/ChallengesPage.tsx';
 import { GamePlayPage } from './pages/GamePlayPage.tsx';
 import { HousePage } from './pages/HousePage.tsx';
 import { InventoryPage } from './pages/InventoryPage.tsx';
@@ -55,6 +56,7 @@ export function App() {
         <Route path="/games/wheel" element={<WheelPage />} />
         <Route path="/games/:gameId" element={<GamePlayPage />} />
         <Route path="/inventory" element={<InventoryPage />} />
+        <Route path="/challenges" element={<ChallengesPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
@@ -69,11 +71,14 @@ function RequireAuth() {
     window.scrollTo(0, 0);
   }, [location.pathname]);
   if (!me) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  // Playable screens (town, building interiors, your home, a friend's home) all get the same wide frame.
+  const path = location.pathname;
+  const wide = path === '/town' || path.startsWith('/town/') || path === '/house' || path.startsWith('/park/');
   return (
     <div className="shell">
       <NavBar />
       <SoccerInvites />
-      <main className="page">
+      <main className={`page ${wide ? 'page--wide' : ''}`}>
         <ErrorBoundary key={location.pathname}>
           <Outlet />
         </ErrorBoundary>

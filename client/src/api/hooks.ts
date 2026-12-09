@@ -6,6 +6,7 @@ import type {
   BuyPackResponse,
   BuyResponse,
   CatalogDTO,
+  ChallengesDTO,
   ClothingSlot,
   CollectPayResponse,
   Color,
@@ -61,6 +62,7 @@ export const queryKeys = {
   inventory: ['inventory'] as const,
   house: ['house'] as const,
   games: ['games'] as const,
+  challenges: ['challenges'] as const,
   park: ['park'] as const,
   neighborhood: ['neighborhood'] as const,
   garage: ['garage'] as const,
@@ -221,6 +223,19 @@ export function useCare(petId: string) {
   });
 }
 
+/** Like useCare, but the pet is chosen per call (the Bag's Feed/Play buttons). */
+export function useCareFor() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ petId, action, itemId }: { petId: string; action: CareAction; itemId: string }) =>
+      (await api.post<{ pet: PetDTO }>(`/api/pets/${encodeURIComponent(petId)}/${action}`, { itemId })).pet,
+    onSuccess: (pet) => {
+      storePet(qc, pet);
+      void qc.invalidateQueries({ queryKey: queryKeys.inventory });
+    },
+  });
+}
+
 /** The doctor's office: the server decides what it costs (free if you can't afford it). */
 export function useTreat() {
   const qc = useQueryClient();
@@ -265,6 +280,7 @@ export function useJobActions() {
         storePet(qc, pet);
         setCoins(coins);
         qc.setQueryData(queryKeys.jobs, jobs);
+        void qc.invalidateQueries({ queryKey: queryKeys.challenges });
       },
       onError: refresh,
     }),
@@ -600,6 +616,14 @@ export function useHarvestCrop(roomId: string) {
   });
 }
 
+export function useCollectEgg(roomId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { x: number; y: number }) => api.post<{ eggId: string }>(`/api/house/rooms/${encodeURIComponent(roomId)}/eggs`, body),
+    onSuccess: () => { void qc.invalidateQueries({ queryKey: queryKeys.house }); void qc.invalidateQueries({ queryKey: queryKeys.inventory }); },
+  });
+}
+
 // ---- daily wheel ----
 
 /** The town's season. Checked every couple of minutes, so a change made with `npm run season` shows up without a reload. */
@@ -646,6 +670,15 @@ export function useGamesProgress() {
   });
 }
 
+/** Today's daily challenges. Refreshed whenever a round or job shift might have moved one along. */
+export function useChallenges() {
+  return useQuery({
+    queryKey: queryKeys.challenges,
+    queryFn: () => api.get<ChallengesDTO>('/api/challenges'),
+    refetchInterval: 60_000,
+  });
+}
+
 export const gamesApi = {
   start: (gameId: string) => api.post<StartGameResponse>(`/api/games/${encodeURIComponent(gameId)}/start`),
   answer: (gameId: string, body: TriviaAnswerRequest) =>
@@ -661,6 +694,7 @@ export function useFinishGame(gameId: string) {
     onSuccess: (res) => {
       setCoins(res.coins);
       void qc.invalidateQueries({ queryKey: queryKeys.games });
+      void qc.invalidateQueries({ queryKey: queryKeys.challenges });
     },
   });
 }

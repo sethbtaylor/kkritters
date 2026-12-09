@@ -1558,5 +1558,51 @@
     },
     "growMinutes": 5,
     "produceId": "food.moonberry"
+  },
+  {
+    "id": "furniture.puffhen",
+    "category": "furniture",
+    "name": "Puffhen",
+    "description": "A fluffy farm friend that lays a speckled egg every few minutes. Only happy in a Barnyard!",
+    "price": 300,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    },
+    "farmAnimal": {
+      "speciesId": "puffhen",
+      "colorId": "cream",
+      "eggId": "food.puffhen_egg",
+      "layMinutes": 4
+    }
+  },
+  {
+    "id": "furniture.rosy_puffhen",
+    "category": "furniture",
+    "name": "Rosy Puffhen",
+    "description": "A pink Puffhen that lays a speckled egg every few minutes. Only happy in a Barnyard!",
+    "price": 340,
+    "footprint": {
+      "w": 1,
+      "h": 1
+    },
+    "farmAnimal": {
+      "speciesId": "puffhen",
+      "colorId": "berry",
+      "eggId": "food.puffhen_egg",
+      "layMinutes": 4
+    }
+  },
+  {
+    "id": "food.puffhen_egg",
+    "category": "food",
+    "name": "Puffhen Egg",
+    "description": "A speckled egg, fresh from the Barnyard. Pets gobble them up.",
+    "price": 30,
+    "buyable": false,
+    "effects": {
+      "hunger": 22,
+      "happiness": 3
+    }
   }
 ]

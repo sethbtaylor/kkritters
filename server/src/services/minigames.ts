@@ -20,6 +20,7 @@ import { getGameData } from '../gameData.ts';
 import { clock } from '../lib/clock.ts';
 import { dayKey } from '../lib/dayKey.ts';
 import { badRequest, conflict, notFound } from '../lib/errors.ts';
+import { bumpChallengeCounter, checkChallenges } from './challenges.ts';
 import { credit } from './wallet.ts';
 
 /** Extra seconds allowed past maxSeconds for slow networks and end-of-round animations. */
@@ -169,7 +170,12 @@ export async function finishGame(
     });
     if (count === 0) throw conflict('That round is already over.', 'already_finished');
 
-    return { ...(await payRound(tx, userId, game, session.id, reward)), score: finalScore };
+    // Playing counts toward a challenge even on a round that earns nothing.
+    await bumpChallengeCounter(tx, userId, 'challenge:rounds_played');
+    await bumpChallengeCounter(tx, userId, `challenge:game:${game.id}`);
+    const result = { ...(await payRound(tx, userId, game, session.id, reward)), score: finalScore };
+    await checkChallenges(tx, userId);
+    return result;
   });
 }
 

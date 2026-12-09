@@ -7,6 +7,7 @@ import { getGameData } from '../gameData.ts';
 import { clock, MINUTE_MS } from '../lib/clock.ts';
 import { dayKey } from '../lib/dayKey.ts';
 import { badRequest, conflict } from '../lib/errors.ts';
+import { checkChallenges } from './challenges.ts';
 import { currentStats, findOwnPet, savePetEffects, toPetDTO, withOutfit } from './pets.ts';
 import { credit } from './wallet.ts';
 
@@ -88,6 +89,7 @@ export async function collectPay(userId: string, petId: string): Promise<Collect
       earned > 0
         ? await credit(tx, userId, earned, 'job:shift', pet.id)
         : (await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { coins: true } })).coins;
+    await checkChallenges(tx, userId);
     return { pet: updated, earned, coins, jobs: await jobsOf(tx, userId, now) };
   });
 }

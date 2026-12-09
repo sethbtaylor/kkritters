@@ -1,0 +1,68 @@
+[
+  {
+    "id": "rounds_3",
+    "metric": "rounds_played",
+    "target": 3,
+    "bonusCoins": 15,
+    "label": "Play 3 rounds",
+    "description": "Finish any 3 minigame rounds today."
+  },
+  {
+    "id": "rounds_6",
+    "metric": "rounds_played",
+    "target": 6,
+    "bonusCoins": 30,
+    "label": "Play 6 rounds",
+    "description": "Finish any 6 minigame rounds today."
+  },
+  {
+    "id": "coins_50",
+    "metric": "coins_earned",
+    "target": 50,
+    "bonusCoins": 20,
+    "label": "Earn 50 coins",
+    "description": "Earn 50 coins today, from anything."
+  },
+  {
+    "id": "coins_120",
+    "metric": "coins_earned",
+    "target": 120,
+    "bonusCoins": 40,
+    "label": "Earn 120 coins",
+    "description": "Earn 120 coins today, from anything."
+  },
+  {
+    "id": "job_1",
+    "metric": "job_shifts",
+    "target": 1,
+    "bonusCoins": 15,
+    "label": "Work a shift",
+    "description": "Collect pay from a job shift today."
+  },
+  {
+    "id": "job_2",
+    "metric": "job_shifts",
+    "target": 2,
+    "bonusCoins": 25,
+    "label": "Work two shifts",
+    "description": "Collect pay from two job shifts today."
+  },
+  {
+    "id": "delivery_3",
+    "metric": "game_rounds",
+    "gameId": "pizza_delivery",
+    "target": 3,
+    "bonusCoins": 20,
+    "label": "Deliver 3 pizzas",
+    "description": "Finish 3 Pizza Delivery rounds today."
+  },
+  {
+    "id": "trivia_2",
+    "metric": "game_rounds",
+    "gameId": "animal_trivia",
+    "target": 2,
+    "bonusCoins": 15,
+    "label": "Answer some trivia",
+    "description": "Finish 2 Animal Trivia rounds today."
+  }
+]

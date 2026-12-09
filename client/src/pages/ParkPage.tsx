@@ -1,15 +1,20 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { useCatalogLookup, useVisitHome } from '../api/hooks.ts';
+import { useCatalogLookup, usePets, useVisitHome } from '../api/hooks.ts';
 import { RideAvatar } from '../art/RideAvatar.tsx';
+import { buildDoors } from '../house/doors.ts';
+import { RoomDoors } from '../house/RoomDoors.tsx';
+import { farmAnimalsIn } from '../house/farm.tsx';
 import { RoomPets } from '../house/RoomPets.tsx';
 import { RoomView, type DraftPlacement } from '../house/RoomView.tsx';
+import { RoomWalker } from '../house/RoomWalker.tsx';
 import { useCellSize } from '../house/useCellSize.ts';
+import { townMemory } from '../town/memory.ts';
 import { FriendButtons } from '../components/Friends.tsx';
 import { BackIcon } from '../components/Icons.tsx';
 import { ErrorBox, Loading } from '../components/ui.tsx';
 
-/** Visiting another player's home (look only). The park itself is on the town street. */
+/** Visiting another player's home: walk around and look, but furniture can't be used. */
 export function ParkPage() {
   const { userId = '' } = useParams();
   return <VisitPage key={userId} userId={userId} />;
@@ -18,10 +23,12 @@ export function ParkPage() {
 function VisitPage({ userId }: { userId: string }) {
   const visit = useVisitHome(userId);
   const catalog = useCatalogLookup();
-  const [roomId, setRoomId] = useState<string | null>(null);
-  const room = visit.data?.rooms.find((r) => r.id === roomId) ?? visit.data?.rooms[0];
+  const { data: myPets } = usePets();
+  const [selectedType, setSelectedType] = useState<string | null>(null);
+  const [entryCell, setEntryCell] = useState<{ x: number; y: number } | null>(null);
+  const room = visit.data?.rooms.find((r) => r.roomTypeId === selectedType) ?? visit.data?.rooms[0];
   const type = room ? catalog?.roomType(room.roomTypeId) : undefined;
-  const { ref, cell } = useCellSize(type?.cols ?? 10, (type?.wallRows ?? 3) + (type?.floorRows ?? 5), 0.6);
+  const { ref, cell } = useCellSize(type?.cols ?? 10, (type?.wallRows ?? 3) + (type?.floorRows ?? 5));
 
   if (visit.isLoading || !catalog) return <Loading />;
   if (visit.error || !visit.data) {
@@ -34,8 +41,27 @@ function VisitPage({ userId }: { userId: string }) {
       </>
     );
   }
-  const { player, rooms, pets } = visit.data;
-  const placements: DraftPlacement[] = room?.placements.map((p, i) => ({ ...p, key: `${p.itemId}-${i}` })) ?? [];
+  const { player, rooms, pets, homeId } = visit.data;
+  const home = catalog.home(homeId);
+  const doors = home ? buildDoors(home, (id) => catalog.roomType(id), (id) => catalog.roomType(id)?.name ?? '', (id) => rooms.find((r) => r.roomTypeId === id)?.doors) : {};
+  const roomDoors = type ? (doors[type.id] ?? []) : [];
+  const goToRoom = (roomTypeId: string, entry: { x: number; y: number } | null) => {
+    setSelectedType(roomTypeId);
+    setEntryCell(entry);
+  };
+  const useDoor = (toRoomTypeId: string) => {
+    const back = type ? doors[toRoomTypeId]?.find((d) => d.toRoomTypeId === type.id) : undefined;
+    goToRoom(toRoomTypeId, back ? { x: back.enterX, y: back.enterY } : null);
+  };
+  const myPet = myPets?.find((p) => p.id === townMemory.petId) ?? myPets?.[0];
+  const furnitureOf = (id: string) => {
+    const item = catalog.item(id);
+    return item?.category === 'furniture' ? item : undefined;
+  };
+  // Farm animals wander around instead of standing still like furniture.
+  const farmAnimals = farmAnimalsIn(room?.placements ?? [], furnitureOf);
+  const livingPlacements = (room?.placements ?? []).filter((p) => !furnitureOf(p.itemId)?.farmAnimal);
+  const placements: DraftPlacement[] = livingPlacements.map((p, i) => ({ ...p, key: `${p.itemId}-${i}` }));
 
   return (
     <>
@@ -44,7 +70,7 @@ function VisitPage({ userId }: { userId: string }) {
       </Link>
       <section className="page-head">
         <h1>{player.displayName}'s home</h1>
-        <p>You're visiting, so look but don't touch!</p>
+        <p>You're visiting, so look but don't touch! Walk through the doors to see every room.</p>
         <FriendButtons player={player} small />
       </section>
       {rooms.length > 1 && (
@@ -53,9 +79,9 @@ function VisitPage({ userId }: { userId: string }) {
             <button
               key={r.id}
               role="tab"
-              aria-selected={r.id === room?.id}
-              className={`tab ${r.id === room?.id ? 'is-active' : ''}`}
-              onClick={() => setRoomId(r.id)}
+              aria-selected={r.roomTypeId === room?.roomTypeId}
+              className={`tab ${r.roomTypeId === room?.roomTypeId ? 'is-active' : ''}`}
+              onClick={() => goToRoom(r.roomTypeId, null)}
             >
               {catalog.roomType(r.roomTypeId)?.name}
             </button>
@@ -65,7 +91,20 @@ function VisitPage({ userId }: { userId: string }) {
       <div className="room-wrap" ref={ref}>
         {room && type ? (
           <RoomView type={type} wallpaperId={room.wallpaperId} floorId={room.floorId} placements={placements} crops={room.crops} cell={cell}>
-            <RoomPets pets={pets} type={type} placements={room.placements} cell={cell} selectedPetId={null} command={null} onPetClick={() => {}} />
+            <RoomPets pets={[...pets, ...farmAnimals.map((a) => a.pet)]} type={type} placements={livingPlacements} cell={cell} selectedPetId={null} command={null} onPetClick={() => {}} />
+            <RoomDoors doors={roomDoors} type={type} cell={cell} onUse={(door) => useDoor(door.toRoomTypeId)} />
+            {myPet && (
+              <RoomWalker
+                key={`${room.id}:${myPet.id}`}
+                pet={myPet}
+                type={type}
+                placements={livingPlacements}
+                cell={cell}
+                start={entryCell ?? { x: Math.floor(type.cols / 2), y: Math.floor(type.floorRows / 2) }}
+                doors={roomDoors}
+                onUseDoor={useDoor}
+              />
+            )}
           </RoomView>
         ) : (
           <div className="card empty">

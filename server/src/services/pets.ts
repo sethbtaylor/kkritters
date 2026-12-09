@@ -141,7 +141,7 @@ export async function getPet(userId: string, petId: string) {
 export async function adoptPet(userId: string, req: AdoptRequest) {
   const { config, speciesById, colorsById } = getGameData();
   const species = speciesById.get(req.speciesId);
-  if (!species) throw badRequest('Pick an animal to adopt.', 'invalid_species');
+  if (!species || species.farmAnimal) throw badRequest('Pick an animal to adopt.', 'invalid_species');
   if (!colorsById.has(req.colorId) || (species.colorIds && !species.colorIds.includes(req.colorId))) {
     throw badRequest(`${species.name}s don't come in that color.`, 'invalid_color');
   }
