@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigate, Outlet, Route, Routes, useLocation, useSearchParams } from 'react-router';
 import { useCatalog, useMe } from './api/hooks.ts';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
+import { GameGuide, guideOnStart } from './components/GameGuide.tsx';
 import { NavBar } from './components/NavBar.tsx';
 import { SoccerInvites } from './components/SoccerInvites.tsx';
 import { ErrorBox, Loading } from './components/ui.tsx';
@@ -66,6 +67,8 @@ export function App() {
 function RequireAuth() {
   const { data: me } = useMe();
   const location = useLocation();
+  // The game guide pops up once each time the game loads (players can turn that off in it).
+  const [guideOpen, setGuideOpen] = useState(guideOnStart);
   // New page, start at the top (the router doesn't do this on its own).
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -76,8 +79,9 @@ function RequireAuth() {
   const wide = path === '/town' || path.startsWith('/town/') || path === '/house' || path.startsWith('/park/');
   return (
     <div className="shell">
-      <NavBar />
+      <NavBar onOpenGuide={() => setGuideOpen(true)} />
       <SoccerInvites />
+      {guideOpen && <GameGuide onClose={() => setGuideOpen(false)} />}
       <main className={`page ${wide ? 'page--wide' : ''}`}>
         <ErrorBoundary key={location.pathname}>
           <Outlet />

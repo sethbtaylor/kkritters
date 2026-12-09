@@ -227,6 +227,16 @@ export const TownIcon = (p: IconProps) => (
   </Icon>
 );
 
+/** An open storybook: the game guide. */
+export const GuideIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M12 6.5C9.6 4.8 6.6 4.4 3 5v13.5c3.6-.6 6.6-.2 9 1.5z" fill="#9B5DE5" />
+    <path d="M12 6.5c2.4-1.7 5.4-2.1 9-1.5v13.5c-3.6-.6-6.6-.2-9 1.5z" fill="#5BC8F5" />
+    <path d="M12 6.5V20" />
+    <path d="M17 9.2l.6 1.2 1.3.2-.9.9.2 1.3-1.2-.6-1.2.6.2-1.3-.9-.9 1.3-.2z" fill="#FFD23F" strokeWidth={1.2} />
+  </Icon>
+);
+
 /** Chunky arrow for the town's walk/drive buttons. Flip it with style for the other way. */
 export const ArrowIcon = (p: IconProps) => (
   <Icon {...p}>
