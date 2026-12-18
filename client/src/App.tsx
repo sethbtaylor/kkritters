@@ -19,6 +19,7 @@ import { PetPage } from './pages/PetPage.tsx';
 import { ParkPage } from './pages/ParkPage.tsx';
 import { TownPage } from './pages/TownPage.tsx';
 import { PlacePage } from './pages/PlacePage.tsx';
+import { WorldPage } from './pages/WorldPage.tsx';
 import { STORES } from './lib/stores.ts';
 import { WheelPage } from './pages/WheelPage.tsx';
 
@@ -46,6 +47,8 @@ export function App() {
         <Route path="/house" element={<HousePage />} />
         <Route path="/town" element={<TownPage />} />
         <Route path="/town/:placeId" element={<PlacePage />} />
+        {/* The new big world map, a test page until it replaces /town. */}
+        <Route path="/world" element={<WorldPage />} />
         {/* Everything else (shops, garage, park, post office, arcade, adoption) is a place on the town street. */}
         <Route path="/park" element={<Navigate to="/town/park" replace />} />
         <Route path="/park/:userId" element={<ParkPage />} />
@@ -79,7 +82,7 @@ function RequireAuth() {
   if (!me) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
   // Playable screens (town, building interiors, your home, a friend's home) all get the same wide frame.
   const path = location.pathname;
-  const wide = path === '/town' || path.startsWith('/town/') || path === '/house' || path.startsWith('/park/');
+  const wide = path === '/world' || path === '/town' || path.startsWith('/town/') || path === '/house' || path.startsWith('/park/');
   return (
     <div className="shell">
       <NavBar onOpenGuide={() => setGuideOpen(true)} />

@@ -17,3 +17,6 @@ server/src/generated/
 .vscode/*
 !.vscode/extensions.json
 .DS_Store
+
+# raw world map art (imported into client/public/assets/world by scripts/import-world-map.py)
+newmap/

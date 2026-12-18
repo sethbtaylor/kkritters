@@ -353,7 +353,10 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
   useEffect(() => {
     memory.petId = petId;
   }, [petId]);
-  useEffect(leftPlaces, []);
+  useEffect(() => {
+    leftPlaces();
+    memory.world = null; // back in the grid town: buildings lead back here again
+  }, []);
 
   // About fifteen cells across, so buildings stay a nice size on any screen.
   useLayoutEffect(() => {

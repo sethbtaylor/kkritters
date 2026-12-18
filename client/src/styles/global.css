@@ -5204,3 +5204,66 @@ img {
 .snow-pick { gap: 12px; pointer-events: auto; background: rgba(255, 255, 255, 0.55); border-radius: var(--radius-sm); }
 .snow-pick__buttons { display: flex; gap: 12px; justify-content: center; }
 .snow-pick small { font-weight: 600; }
+
+/* ---- the new world map (test page at /world) ---- */
+.world {
+  position: relative;
+  overflow: hidden;
+  height: var(--play-h);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  background: #8fd77a;
+  box-shadow: 0 3px 0 var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.world__canvas { position: absolute; inset: 0; display: block; cursor: pointer; }
+.world__minimap {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 960;
+  width: 200px;
+  aspect-ratio: 12288 / 7168;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 0 var(--ink);
+  cursor: crosshair;
+}
+.world__minimap img { display: block; width: 100%; height: 100%; }
+.world__minimap-view { position: absolute; border: 1.5px solid #fff; border-radius: 2px; box-shadow: 0 0 0 1px var(--ink); pointer-events: none; }
+.world__minimap-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--berry);
+  pointer-events: none;
+}
+.world__zone {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  z-index: 950;
+  transform: translateX(-50%);
+  padding: 8px 22px;
+  border: var(--outline);
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--chunk);
+  font-size: 1.4rem;
+  font-weight: 700;
+  pointer-events: none;
+  animation: world-zone 3s ease forwards;
+}
+@keyframes world-zone {
+  0% { opacity: 0; transform: translate(-50%, -10px); }
+  12%, 80% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; }
+}
+.world__soon { padding: 10px 18px; border: 2px dashed var(--ink-soft); border-radius: 999px; background: var(--sun-light); font-weight: 700; }
+@media (max-width: 640px) { .world__minimap { width: 130px; } }

@@ -215,6 +215,6 @@ function matchVerdict({ scored, conceded }: MatchScore) {
 
 function backTo(games: { id: string; name: string }[]) {
   const place = townMemory.lastPlaceId ? placeById(townMemory.lastPlaceId, 0, games) : undefined;
-  if (!place) return { to: '/town/arcade', label: 'Back to the Arcade' };
+  if (!place) return townMemory.world ? { to: '/world', label: 'Back outside' } : { to: '/town/arcade', label: 'Back to the Arcade' };
   return { to: `/town/${place.id}`, label: `Back to ${place.name.replace(/^The /, 'the ')}` };
 }

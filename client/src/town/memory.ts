@@ -23,6 +23,9 @@ export const townMemory: {
   placeSpot: { placeId: string; x: number; y: number; facing: 1 | -1 } | null;
   /** A Pizza Delivery round the shop's bike fixture just started, picked up once the street loads. */
   pendingDelivery: { sessionId: string } | null;
+  /** Set while you're exploring the new world map (/world test page): where you stood, so
+   *  leaving a building or game takes you back there instead of the grid town. */
+  world: { x: number; y: number } | null;
 } = {
   petId: null,
   rideId: null,
@@ -30,7 +33,11 @@ export const townMemory: {
   lastPlaceId: null,
   placeSpot: null,
   pendingDelivery: null,
+  world: null,
 };
+
+/** Where "outside" is: the world test map if that's where you came from, else the town. */
+export const outsidePath = () => (townMemory.world ? '/world' : '/town');
 
 // Places' doors don't depend on the neighborhood, so a map without homes finds them.
 const someMap = () => buildTownMap({ homes: [], meId: null, hasGarage: false });

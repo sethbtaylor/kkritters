@@ -32,7 +32,7 @@ import { ThemeShelf } from '../components/ThemeShelf.tsx';
 import { ErrorBox, Loading } from '../components/ui.tsx';
 import { RoomView, type DraftPlacement } from '../house/RoomView.tsx';
 import { useCellSize } from '../house/useCellSize.ts';
-import { arriveAt, enterPlace, townMemory } from '../town/memory.ts';
+import { arriveAt, enterPlace, outsidePath, townMemory } from '../town/memory.ts';
 import { cellKey, findPath, fixtureAsFurniture, placeById, type Cell, type Place, type Use } from '../town/places.ts';
 
 /** Cells per second. */
@@ -171,7 +171,7 @@ function buildLayout(place: Place, rideIds: string[], friends: ParkPlayerDTO[], 
                   ? { kind: 'easel' }
                   : use.kind === 'game'
                   ? { kind: 'game', gameId: use.gameId, title: gameTitle(use.gameId, catalog) }
-                  : { kind: 'go', to: use.kind === 'exit' ? '/town' : use.to };
+                  : { kind: 'go', to: use.kind === 'exit' ? outsidePath() : use.to };
     const label = use.kind === 'talk' ? `Talk to ${place.keeper?.name ?? 'the cashier'}` : use.label;
     zones.push({ id: f.id, label, cells: standable(cells), act });
   }
@@ -497,7 +497,7 @@ function PlaceScene({ place, pet, catalog, rideIds, friends, everyone }: ScenePr
 
   return (
     <div className="place">
-      <Link to="/town" className="back-link">
+      <Link to={outsidePath()} className="back-link">
         <BackIcon size={18} /> Back outside
       </Link>
       <section className="page-head">

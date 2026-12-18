@@ -1,0 +1,233 @@
+// The big world map (test page for now; the grid town is still the real one). Its data comes
+// from public/assets/world/world.json, made by scripts/import-world-map.py from the map art.
+// Coordinates are world pixels; a sprite's x,y is where it touches the ground (bottom centre).
+import { useQuery } from '@tanstack/react-query';
+
+export const WORLD_BASE = '/assets/world';
+
+export interface SpriteInfo {
+  w: number;
+  h: number;
+  /** Where the sprite touches the ground, in its own pixels. */
+  ax: number;
+  ay: number;
+}
+
+export interface WorldObject {
+  id: string;
+  x: number;
+  y: number;
+  zone?: string;
+  name?: string;
+  w?: number;
+  h?: number;
+}
+
+export interface WorldData {
+  size: [number, number];
+  tile: number;
+  rows: number;
+  cols: number;
+  zones: { name: string; x: number; y: number }[];
+  sprites: Record<string, SpriteInfo>;
+  objects: WorldObject[];
+  scenery: [string, number, number, number][];
+  water: [number, number][][];
+  rivers: [number, number][][];
+  riverWidth: number;
+  bridges: [number, number][];
+}
+
+export function useWorldData() {
+  return useQuery({
+    queryKey: ['world-data'],
+    queryFn: async () => {
+      const res = await fetch(`${WORLD_BASE}/world.json`);
+      if (!res.ok) throw new Error("Couldn't load the world map.");
+      return (await res.json()) as WorldData;
+    },
+    staleTime: Infinity,
+  });
+}
+
+/** What walking up to something does. */
+export type WorldAction =
+  | { kind: 'place'; placeId: string }
+  | { kind: 'link'; to: string; label: string }
+  | { kind: 'friends' }
+  | { kind: 'soon'; text: string };
+
+/** Buildings that already have insides in the game: object id -> place id (town/places.ts). */
+const PLACES: Record<string, string> = {
+  ride: 'ride_shop',
+  post: 'post_office',
+  treat: 'treats',
+  nook: 'furniture',
+  thread: 'clothes',
+  clinic: 'doctor',
+  arcade: 'arcade',
+  job: 'job_office',
+  realestate: 'real_estate',
+  adoption: 'adoption',
+  pizza: 'pizza',
+  fizz: 'soda',
+};
+
+/** Names for the new buildings (no insides yet). */
+const NEW_PLACES: Record<string, string> = {
+  police: 'Police Station',
+  library: 'Library',
+  'town-hall': 'Town Hall',
+  'cocoa-cabin': 'Cocoa Cabin',
+  observatory: 'Observatory',
+  'hot-spring': 'Hot Spring',
+  ranger: 'Ranger Station',
+  treehouse: 'Treehouse',
+  mushroom: 'Mushroom House',
+  'bait-tackle': 'Bait & Tackle',
+  'ice-cream': 'Scoops ice cream cart',
+  lighthouse: 'Lighthouse',
+  'gem-mine': 'Gem Mine',
+  'trading-post': 'Trading Post',
+  'fossil-dig': 'Fossil Dig',
+  'farm-stand': 'Farm Stand',
+  'hen-house': 'Hen House',
+  barn: 'Barn',
+  greenhouse: 'Greenhouse',
+  ranch: 'Ranch',
+  windmill: 'Windmill',
+  carousel: 'Carousel',
+  'ferris-wheel': 'Ferris Wheel',
+  bandstand: 'Bandstand',
+  balloon: 'Hot Air Balloon',
+};
+
+const HOMES = new Set(['house', 'court', 'townhouses']);
+
+/** What an object does when you walk up to it, or null for scenery. */
+export function actionOf(o: WorldObject): WorldAction | null {
+  if (PLACES[o.id]) return { kind: 'place', placeId: PLACES[o.id]! };
+  if (o.id === 'surf-shack') return { kind: 'link', to: '/games/wave_rider', label: 'Surf at the Surf Shack' };
+  if (o.id === 'lodge') return { kind: 'link', to: '/games/snowy_slopes', label: 'Hit the slopes at the Ski Lodge' };
+  if (o.id === 'sports-arch') return { kind: 'link', to: '/games/pet_soccer', label: 'Play soccer' };
+  if (o.id === 'easel') return { kind: 'link', to: '/town/park', label: 'Paint at the park easel' };
+  if (o.id === 'board') return { kind: 'friends' };
+  if (HOMES.has(o.id)) return { kind: 'soon', text: "Players' homes are moving to Maple Hollow soon!" };
+  if (o.id === 'plot-sign') return { kind: 'soon', text: 'An empty lot. Homes are coming to Maple Hollow soon!' };
+  if (NEW_PLACES[o.id]) return { kind: 'soon', text: `The ${NEW_PLACES[o.id]} is coming soon!` };
+  return null;
+}
+
+export const newPlaceName = (id: string) => NEW_PLACES[id];
+
+/** Things you can't walk through: the lower part of each building (you can walk behind the roof). */
+const SOLID_MIN_WIDTH = 120;
+const NOT_SOLID = new Set(['umbrella', 'sandcastle', 'fossil-dig', 'board', 'easel', 'bench', 'tree-apple', 'flowers']);
+
+export interface Footprint {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}
+
+const BUCKET = 512;
+
+export interface Drawable {
+  sprite: string;
+  x: number;
+  y: number;
+  scale: number;
+  /** Index into world.objects, for buildings and props (not scenery). */
+  object?: number;
+}
+
+/** Everything the page needs, worked out once: a grid of drawables for fast "what's on screen". */
+export function prepareWorld(data: WorldData) {
+  const [W, H] = data.size;
+  const cols = Math.ceil(W / BUCKET);
+  const rows = Math.ceil(H / BUCKET);
+  const buckets: Drawable[][] = Array.from({ length: cols * rows }, () => []);
+  const add = (d: Drawable) => {
+    const c = Math.max(0, Math.min(cols - 1, Math.floor(d.x / BUCKET)));
+    const r = Math.max(0, Math.min(rows - 1, Math.floor(d.y / BUCKET)));
+    buckets[r * cols + c]!.push(d);
+  };
+  for (const [sprite, x, y, scale] of data.scenery) if (data.sprites[sprite]) add({ sprite, x, y, scale });
+  const footprints: Footprint[] = [];
+  data.objects.forEach((o, i) => {
+    if (o.id.startsWith('npc:')) return;
+    const s = data.sprites[o.id];
+    if (!s) return;
+    add({ sprite: o.id, x: o.x, y: o.y, scale: 1, object: i });
+    const w = s.w - 24;
+    if (w >= SOLID_MIN_WIDTH && !NOT_SOLID.has(o.id)) {
+      const depth = Math.min(110, (s.ay - 4) * 0.45);
+      footprints.push({ x1: o.x - w / 2 + 14, x2: o.x + w / 2 - 14, y1: o.y - depth, y2: o.y - 4 });
+    }
+  });
+
+  /** Drawables whose ground point is near the view (tall sprites reach up into it from below). */
+  const visible = (x1: number, y1: number, x2: number, y2: number) => {
+    const out: Drawable[] = [];
+    const c1 = Math.max(0, Math.floor((x1 - 300) / BUCKET));
+    const c2 = Math.min(cols - 1, Math.floor((x2 + 300) / BUCKET));
+    const r1 = Math.max(0, Math.floor((y1 - 100) / BUCKET));
+    const r2 = Math.min(rows - 1, Math.floor((y2 + 600) / BUCKET));
+    for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) out.push(...buckets[r * cols + c]!);
+    return out;
+  };
+
+  const nearBridge = (x: number, y: number) => data.bridges.some(([bx, by]) => (bx - x) ** 2 + (by - y) ** 2 < 120 * 120);
+  const half = data.riverWidth / 2 + 6;
+  /** Can a pet stand here? */
+  const walkable = (x: number, y: number) => {
+    if (x < 20 || y < 40 || x > W - 20 || y > H - 10) return false;
+    for (const f of footprints) if (x > f.x1 && x < f.x2 && y > f.y1 && y < f.y2) return false;
+    for (const poly of data.water) if (inPolygon(x, y, poly)) return false;
+    if (!nearBridge(x, y)) for (const line of data.rivers) if (nearLine(x, y, line, half)) return false;
+    return true;
+  };
+
+  /** The zone you're in: the one whose sign is closest. */
+  const zoneAt = (x: number, y: number) => {
+    let best = data.zones[0]!;
+    let bestD = Infinity;
+    for (const z of data.zones) {
+      const d = (z.x - x) ** 2 + (z.y - y) ** 2;
+      if (d < bestD) {
+        bestD = d;
+        best = z;
+      }
+    }
+    return best.name;
+  };
+
+  return { data, width: W, height: H, visible, walkable, zoneAt, footprints };
+}
+
+export type PreparedWorld = ReturnType<typeof prepareWorld>;
+
+export function inPolygon(x: number, y: number, poly: [number, number][]) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i]!;
+    const [xj, yj] = poly[j]!;
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+function nearLine(x: number, y: number, line: [number, number][], dist: number) {
+  const d2 = dist * dist;
+  for (let i = 1; i < line.length; i++) {
+    const [ax, ay] = line[i - 1]!;
+    const [bx, by] = line[i]!;
+    if (Math.min(ax, bx) - dist > x || Math.max(ax, bx) + dist < x || Math.min(ay, by) - dist > y || Math.max(ay, by) + dist < y) continue;
+    const dx = bx - ax;
+    const dy = by - ay;
+    const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
+    if ((ax + t * dx - x) ** 2 + (ay + t * dy - y) ** 2 < d2) return true;
+  }
+  return false;
+}
