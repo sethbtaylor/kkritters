@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { BonusClaimResponse } from '@kk/shared';
 import { Navigate, Outlet, Route, Routes, useLocation, useSearchParams } from 'react-router';
-import { useCatalog, useMe } from './api/hooks.ts';
+import { useCatalog, useClaimBonus, useMe } from './api/hooks.ts';
+import { DailyBonus } from './components/DailyBonus.tsx';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 import { GameGuide, guideOnStart } from './components/GameGuide.tsx';
 import { NavBar } from './components/NavBar.tsx';
@@ -69,6 +71,7 @@ function RequireAuth() {
   const location = useLocation();
   // The game guide pops up once each time the game loads (players can turn that off in it).
   const [guideOpen, setGuideOpen] = useState(guideOnStart);
+  const bonus = useDailyBonus(me?.id);
   // New page, start at the top (the router doesn't do this on its own).
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -81,7 +84,9 @@ function RequireAuth() {
     <div className="shell">
       <NavBar onOpenGuide={() => setGuideOpen(true)} />
       <SoccerInvites />
-      {guideOpen && <GameGuide onClose={() => setGuideOpen(false)} />}
+      {bonus.result && <DailyBonus result={bonus.result} onClose={bonus.dismiss} />}
+      {/* The guide waits until the bonus popup is out of the way. */}
+      {guideOpen && bonus.checked && !bonus.result && <GameGuide onClose={() => setGuideOpen(false)} />}
       <main className={`page ${wide ? 'page--wide' : ''}`}>
         <ErrorBoundary key={location.pathname}>
           <Outlet />
@@ -89,6 +94,35 @@ function RequireAuth() {
       </main>
     </div>
   );
+}
+
+/**
+ * Collects the daily login bonus when the game opens (and again when the tab comes back after
+ * a while, for players who leave it open overnight). `result` is set when something was paid.
+ */
+function useDailyBonus(userId: string | undefined) {
+  const claim = useClaimBonus();
+  const [result, setResult] = useState<BonusClaimResponse | null>(null);
+  const [checked, setChecked] = useState(false);
+  const lastTry = useRef({ userId: '', at: 0 });
+  const mutate = claim.mutate;
+  useEffect(() => {
+    if (!userId) return;
+    const tryClaim = () => {
+      const now = Date.now();
+      if (lastTry.current.userId === userId && now - lastTry.current.at < 10 * 60_000) return;
+      lastTry.current = { userId, at: now };
+      mutate(undefined, {
+        onSuccess: (r) => (r.daily || r.birthday) && setResult(r),
+        onSettled: () => setChecked(true),
+      });
+    };
+    tryClaim();
+    const onVisible = () => document.visibilityState === 'visible' && tryClaim();
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [userId, mutate]);
+  return { result, checked, dismiss: () => setResult(null) };
 }
 
 /** Old shop links (/shop?store=... or ?tab=...) lead to the right shop in town. */

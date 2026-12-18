@@ -51,6 +51,8 @@ import type {
   TreatResponse,
   Vehicle,
   WheelDTO,
+  BonusClaimResponse,
+  Birthday,
 } from '@kk/shared';
 import { api } from './client.ts';
 
@@ -621,6 +623,26 @@ export function useCollectEgg(roomId: string) {
   return useMutation({
     mutationFn: (body: { x: number; y: number }) => api.post<{ eggId: string }>(`/api/house/rooms/${encodeURIComponent(roomId)}/eggs`, body),
     onSuccess: () => { void qc.invalidateQueries({ queryKey: queryKeys.house }); void qc.invalidateQueries({ queryKey: queryKeys.inventory }); },
+  });
+}
+
+// ---- daily login bonus + birthday ----
+
+/** Collects whatever bonus is due today. The server decides; calling it again the same day pays nothing. */
+export function useClaimBonus() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api.post<BonusClaimResponse>('/api/bonus/claim'),
+    onSuccess: (res) => qc.setQueryData(queryKeys.me, res.user),
+  });
+}
+
+/** Saves the player's birthday (only once). */
+export function useSetBirthday() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: Birthday) => api.post<{ user: UserDTO }>('/api/birthday', body),
+    onSuccess: ({ user }) => qc.setQueryData(queryKeys.me, user),
   });
 }
 

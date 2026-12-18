@@ -5146,3 +5146,55 @@ img {
     display: none;
   }
 }
+
+/* ---- daily login bonus + birthday ---- */
+.bday-picker { display: flex; gap: 8px; flex-wrap: wrap; }
+.bday-picker select {
+  padding: 9px 12px;
+  border: var(--outline);
+  border-radius: var(--radius-sm);
+  background: #fffdf8;
+  font: inherit;
+  color: var(--ink);
+}
+.bonus { display: grid; gap: 10px; text-align: center; justify-items: center; }
+.bonus__big { font-size: 1.8rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 6px; justify-content: center; }
+.bonus__birthday {
+  width: 100%;
+  padding: 12px;
+  border: var(--outline);
+  border-radius: var(--radius);
+  background: var(--berry-light);
+}
+.bonus__ladder { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; list-style: none; padding: 0; margin: 4px 0; }
+.bonus__day {
+  display: grid;
+  min-width: 56px;
+  padding: 6px 4px;
+  border: var(--outline);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  font-size: 0.85rem;
+}
+.bonus__day-amount { font-weight: 700; font-size: 1.05rem; }
+.bonus__day--done { background: var(--mint-light); }
+.bonus__day--today { background: var(--sun); box-shadow: var(--chunk); transform: translateY(-3px); }
+.bonus__day--later { opacity: 0.7; }
+.bonus__bday-ask { display: grid; gap: 6px; justify-items: center; width: 100%; padding-top: 6px; }
+.bonus__bday-ask p { margin: 0; }
+.bonus__bday-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; }
+
+/* ---- talking to a shop's cashier ---- */
+.cashier { display: grid; gap: 14px; }
+.cashier__talk { display: flex; gap: 14px; align-items: flex-end; }
+.cashier__lines { display: grid; gap: 8px; flex: 1; }
+.cashier__lines p { margin: 0; padding: 10px 14px; border: var(--outline); border-radius: var(--radius-sm); }
+.cashier__them { background: var(--card); border-bottom-left-radius: 4px !important; }
+.cashier__you { background: var(--sky-light); justify-self: end; border-bottom-right-radius: 4px !important; }
+.cashier__options { display: flex; flex-wrap: wrap; gap: 8px; }
+.cashier-browse { display: grid; gap: 12px; }
+.cashier-browse__top { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.cashier-browse__search { flex: 1; min-width: 180px; max-width: 320px; }
+.cashier-browse__section h3 { margin: 6px 0 10px; }
+.cashier-browse__rides { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.cashier-browse__rides h4 { margin: 0 0 6px; }

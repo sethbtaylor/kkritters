@@ -53,6 +53,13 @@ export const gameConfigSchema = z.strictObject({
     cuddle: z.strictObject({ effects: effectsSchema, cooldownMinutes: z.number().min(0) }),
   }),
   shop: z.strictObject({ maxQuantityPerPurchase: z.number().int().positive() }),
+  /** Paid the first time a player opens the game each day (in dailyResetTimezone). */
+  loginBonus: z.strictObject({
+    /** Day 1, day 2, ... of a streak. After the last day the list starts over. Missing a day resets to day 1. */
+    streak: z.array(z.number().int().positive()).min(1).max(31),
+    /** Paid once a year on the player's birthday. */
+    birthdayCoins: z.number().int().min(0),
+  }),
 });
 
 export const colorSchema = z.strictObject({

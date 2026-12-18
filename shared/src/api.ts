@@ -32,10 +32,22 @@ export const passwordSchema = z
   .min(8, 'Passwords need at least 8 characters')
   .max(72, 'Passwords can be at most 72 characters');
 
+const DAYS_IN_MONTH = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+/** Month and day only (no year). Feb 29 is allowed; it's celebrated on Feb 28 in other years. */
+export const birthdaySchema = z
+  .object({
+    month: z.number().int().min(1).max(12),
+    day: z.number().int().min(1).max(31),
+  })
+  .refine((b) => b.day <= DAYS_IN_MONTH[b.month - 1]!, { message: "That month doesn't have that many days", path: ['day'] });
+
 export const registerSchema = z.object({
   username: usernameSchema,
   password: passwordSchema,
   inviteCode: z.string().trim().min(1, 'An invite code is required').max(40),
+  /** Asked for on the sign-up form; optional here so older clients and scripts still work. */
+  birthday: birthdaySchema.optional(),
 });
 
 export const loginSchema = z.object({
@@ -126,6 +138,22 @@ export interface UserDTO {
   displayName: string;
   coins: number;
   isAdmin: boolean;
+  /** null until the player sets it (it can only be set once). */
+  birthday: Birthday | null;
+}
+
+export type Birthday = z.infer<typeof birthdaySchema>;
+
+/** What POST /api/bonus/claim paid out just now (nothing if it was already collected today). */
+export interface BonusClaimResponse {
+  /** Today's daily bonus, if it was paid by this call. */
+  daily: { amount: number; streak: number } | null;
+  /** The birthday bonus, if it was paid by this call. */
+  birthday: { amount: number } | null;
+  /** What tomorrow's daily bonus will be if the streak continues. */
+  tomorrow: number;
+  coins: number;
+  user: UserDTO;
 }
 
 export interface PetDTO {

@@ -43,5 +43,9 @@
   },
   "shop": {
     "maxQuantityPerPurchase": 20
+  },
+  "loginBonus": {
+    "streak": [25, 30, 40, 50, 60, 75, 100],
+    "birthdayCoins": 500
   }
 }

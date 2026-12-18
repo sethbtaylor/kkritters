@@ -6,6 +6,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
 import type { FurnitureItem, ParkPlayerDTO, PetDTO } from '@kk/shared';
 import { queryKeys, useCatalogLookup, useGarage, useMe, useParkPlayers, usePets, type CatalogLookup } from '../api/hooks.ts';
+import { Cashier, shelfItemsOf } from '../components/Cashier.tsx';
 import { ChatPanel } from '../components/Chat.tsx';
 import { RoomWalkers } from '../components/RoomWalkers.tsx';
 import { PaintEasel } from '../components/PaintEasel.tsx';
@@ -45,7 +46,7 @@ type Act =
   | { kind: 'theme'; themeId: string }
   | { kind: 'ride'; vehicleId: string }
   | { kind: 'go'; to: string }
-  | { kind: 'talk'; line: string }
+  | { kind: 'talk'; line: string; tips: string[] }
   | { kind: 'doctor' }
   | { kind: 'mail' }
   | { kind: 'gifts' }
@@ -150,7 +151,7 @@ function buildLayout(place: Place, rideIds: string[], friends: ParkPlayerDTO[], 
         : use.kind === 'theme'
           ? { kind: 'theme', themeId: use.themeId }
           : use.kind === 'talk'
-            ? { kind: 'talk', line: use.line }
+            ? { kind: 'talk', line: use.line, tips: use.tips ?? [] }
             : use.kind === 'doctor'
               ? { kind: 'doctor' }
               : use.kind === 'mail'
@@ -170,7 +171,8 @@ function buildLayout(place: Place, rideIds: string[], friends: ParkPlayerDTO[], 
                   : use.kind === 'game'
                   ? { kind: 'game', gameId: use.gameId, title: gameTitle(use.gameId, catalog) }
                   : { kind: 'go', to: use.kind === 'exit' ? '/town' : use.to };
-    zones.push({ id: f.id, label: use.kind === 'talk' ? '' : use.label, cells: standable(cells), act });
+    const label = use.kind === 'talk' ? `Talk to ${place.keeper?.name ?? 'the cashier'}` : use.label;
+    zones.push({ id: f.id, label, cells: standable(cells), act });
   }
   for (const r of rides) {
     const name = catalog.vehicle(r.id)?.name ?? 'ride';
@@ -282,7 +284,7 @@ function PlaceScene({ place, pet, catalog, rideIds, friends, everyone }: ScenePr
 
   const run = (z: Zone) => {
     if (z.act.kind === 'go') navigate(z.act.to);
-    else if (z.act.kind !== 'talk') setOpen(z.act);
+    else setOpen(z.act);
   };
 
   /** Walk to a cell (or the nearest one you can stand on), then optionally use something. */
@@ -486,19 +488,11 @@ function PlaceScene({ place, pet, catalog, rideIds, friends, everyone }: ScenePr
                 ? 'Walk up to the desk to adopt a pet.'
                 : place.id === 'real_estate'
                   ? 'Walk up to the desk to see homes for sale.'
-                  : 'Walk up to a shelf to see what is on it.';
+                  : `Walk up to a shelf, or talk to ${place.keeper?.name ?? 'the cashier'} at the counter to see everything.`;
   // Looked up live, so the card updates after Add friend.
   const openPlayer = open?.kind === 'player' ? everyone.find((f) => f.id === open.playerId) : undefined;
   const openTheme = open?.kind === 'theme' ? catalog.themes.find((t) => t.id === open.themeId) : undefined;
-  const shelfItems = (use: ShelfUse) =>
-    catalog.items.filter(
-      (i) =>
-        i.category === use.category &&
-        i.buyable &&
-        !i.retired &&
-        !catalog.themeOf(i.id) &&
-        (!use.slot || (i.category === 'clothing' && i.slot === use.slot)),
-    );
+  const shelfItems = (use: ShelfUse) => shelfItemsOf(catalog, use);
 
   return (
     <div className="place">
@@ -620,6 +614,11 @@ function PlaceScene({ place, pet, catalog, rideIds, friends, everyone }: ScenePr
       {open?.kind === 'shelf' && (
         <Modal wide title={open.use.title} onClose={() => setOpen(null)}>
           <ShopShelf items={shelfItems(open.use)} />
+        </Modal>
+      )}
+      {open?.kind === 'talk' && (
+        <Modal wide title={`Talk to ${place.keeper?.name ?? 'the cashier'}`} onClose={() => setOpen(null)}>
+          <Cashier place={place} line={open.line} tips={open.tips} rideIds={rideIds} petId={pet.id} />
         </Modal>
       )}
       {openTheme && (

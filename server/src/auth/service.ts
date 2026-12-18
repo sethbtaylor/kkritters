@@ -21,6 +21,7 @@ export function toUserDTO(user: User): UserDTO {
     displayName: user.displayName,
     coins: user.coins,
     isAdmin: user.isAdmin,
+    birthday: user.birthMonth && user.birthDay ? { month: user.birthMonth, day: user.birthDay } : null,
   };
 }
 
@@ -54,7 +55,13 @@ export async function registerUser(input: RegisterRequest) {
 
       const isFirstUser = (await tx.user.count()) === 0;
       const user = await tx.user.create({
-        data: { username, displayName: input.username, passwordHash, isAdmin: isFirstUser },
+        data: {
+          username,
+          displayName: input.username,
+          passwordHash,
+          isAdmin: isFirstUser,
+          ...(input.birthday && { birthMonth: input.birthday.month, birthDay: input.birthday.day }),
+        },
       });
       let coins = user.coins;
       if (config.startingCoins > 0) {

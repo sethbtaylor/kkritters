@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import {
   adoptSchema,
+  birthdaySchema,
   buySchema,
   confirmTradeSchema,
   chooseVehicleSchema,
@@ -45,6 +46,7 @@ import { buyItem, buyThemePack } from '../services/shop.ts';
 import { buyVehicle, chooseVehicle, getGarage } from '../services/vehicles.ts';
 import { takeOff, wearItem } from '../services/wardrobe.ts';
 import { getWheel, spinWheel } from '../services/wheel.ts';
+import { claimBonuses, setBirthday } from '../services/bonus.ts';
 
 export function gameRoutes() {
   const router = Router();
@@ -272,6 +274,16 @@ export function gameRoutes() {
 
   router.post('/trades/:tradeId/cancel', async (req, res) => {
     res.json(await cancelTrade(currentUser(req).id, req.params.tradeId));
+  });
+
+  // ---- daily login bonus + birthday ----
+  router.post('/bonus/claim', async (req, res) => {
+    res.json(await claimBonuses(currentUser(req).id));
+  });
+
+  router.post('/birthday', async (req, res) => {
+    const birthday = parseBody(birthdaySchema, req.body);
+    res.json({ user: await setBirthday(currentUser(req).id, birthday) });
   });
 
   // ---- daily wheel ----

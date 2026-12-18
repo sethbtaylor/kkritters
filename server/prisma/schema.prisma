@@ -32,6 +32,12 @@ model User {
   sentMail         MailMessage[] @relation("MailSender")
   receivedMail     MailMessage[] @relation("MailRecipient")
   lastWheelSpinAt  DateTime? // gates the daily wheel; only set by services/wheel.ts
+  // Daily login bonus + birthday bonus; only changed by services/bonus.ts.
+  loginBonusDay    String? // dayKey of the last daily bonus paid
+  loginStreak      Int     @default(0) // days in a row the bonus was collected
+  birthMonth       Int? // 1-12; month and day only (no year), set once
+  birthDay         Int? // 1-31
+  birthdayPaidYear Int? // the year the birthday bonus was last paid
   wheelSpins       WheelSpin[]
   homes            UserHome[]
   friendshipsA     Friendship[] @relation("FriendA")

@@ -13,8 +13,8 @@ export type Use =
   | { kind: 'shelf'; label: string; title: string; category: ItemCategory; slot?: ClothingSlot }
   /** A room theme set (themes.json): buy it whole or piece by piece. */
   | { kind: 'theme'; label: string; themeId: string }
-  /** The shopkeeper says hello. */
-  | { kind: 'talk'; line: string }
+  /** The shopkeeper says hello. Walking up lets you talk to them and browse the whole shop. */
+  | { kind: 'talk'; line: string; tips?: string[] }
   /** The doctor's exam table: treat sick pets. */
   | { kind: 'doctor'; label: string }
   /** The post office counter: read and send notes. */
@@ -56,7 +56,7 @@ export interface Place {
   room: RoomType;
   fixtures: Fixture[];
   /** Stands behind the counter. Their color is the species' first one. */
-  keeper?: { speciesId: string; x: number; y: number };
+  keeper?: { speciesId: string; x: number; y: number; name?: string };
   /** Where your pet appears: just in front of the way-out door. */
   entry: Cell;
   /** Ride Shop: where the rides for sale stand (3 cells wide). Park: where friends hang out. */
@@ -83,7 +83,7 @@ const door = (x: number): Fixture => ({
   use: { kind: 'exit', label: 'Go back outside' },
 });
 
-const counter = (x: number, y: number, line: string): Fixture => ({
+const counter = (x: number, y: number, line: string, tips: string[] = []): Fixture => ({
   id: 'counter',
   art: 'place-counter',
   placement: 'floor',
@@ -91,7 +91,7 @@ const counter = (x: number, y: number, line: string): Fixture => ({
   y,
   w: 3,
   h: 1,
-  use: { kind: 'talk', line },
+  use: { kind: 'talk', line, tips },
 });
 
 const shelf = (id: string, art: string, x: number, w: number, use: Extract<Use, { kind: 'shelf' }>): Fixture => ({
@@ -133,7 +133,7 @@ const PLACES: Place[] = [
     blurb: 'Snacks and toys for your pets.',
     room: room('treats', 10, 5),
     entry: { x: 2, y: 0.7 },
-    keeper: { speciesId: 'bunny', x: 7, y: 2 },
+    keeper: { speciesId: 'bunny', x: 7, y: 2, name: 'Clover' },
     slots: [],
     fixtures: [
       door(1),
@@ -142,7 +142,7 @@ const PLACES: Place[] = [
       shelf('toys', 'place-toy-bin', 7, 2, { kind: 'shelf', label: 'Look in the toy bin', title: 'Toys', category: 'toy' }),
       decor('furniture.round_rug', 'rug', 2, 2, 2, 2),
       decor('furniture.potted_fern', 'floor', 0, 4, 1, 1),
-      counter(6, 3, 'Welcome to Treat Trail! Snacks are on the shelf, and toys are in the bin.'),
+      counter(6, 3, 'Welcome to Treat Trail! Snacks are on the shelf, and toys are in the bin.', ["Hungry pets get sad fast. Keep a few snacks in your bag!", "Toys make your pet happy. Play with them from your bag or at home.", "Seeds grow into food if you have a garden patch at home."]),
     ],
   },
   {
@@ -151,7 +151,7 @@ const PLACES: Place[] = [
     blurb: 'Furniture, wallpaper and floors.',
     room: room('furniture', 21, 5),
     entry: { x: 2, y: 0.7 },
-    keeper: { speciesId: 'panda', x: 2, y: 2 },
+    keeper: { speciesId: 'panda', x: 2, y: 2, name: 'Mochi' },
     slots: [],
     fixtures: [
       door(1),
@@ -179,7 +179,7 @@ const PLACES: Place[] = [
       theme('backyard', 'furniture.bird_bath', 19, 0, 1, 'Look at the Backyard set'),
       decor('furniture.garden_gnome', 'floor', 20, 0, 1, 1),
       decor('furniture.deck_chair', 'floor', 20, 3, 1, 1),
-      counter(1, 3, "Hello! Try the sofa, look at the wallpaper samples, and don't miss the new theme sets in the corner!"),
+      counter(1, 3, "Hello! Try the sofa, look at the wallpaper samples, and don't miss the new theme sets in the corner!", ["Buying a whole theme set is cheaper than buying the pieces one by one.", "Wallpaper and floors change the whole look of a room.", "Some furniture does something when your pet uses it, like beds for napping."]),
     ],
   },
   {
@@ -188,7 +188,7 @@ const PLACES: Place[] = [
     blurb: 'Hats, sweaters and shoes for every outing.',
     room: room('clothes', 10, 5),
     entry: { x: 2, y: 0.7 },
-    keeper: { speciesId: 'fox', x: 7, y: 2 },
+    keeper: { speciesId: 'fox', x: 7, y: 2, name: 'Rusty' },
     slots: [],
     fixtures: [
       door(1),
@@ -198,7 +198,7 @@ const PLACES: Place[] = [
       shelf('shoes', 'place-shoe-shelf', 8, 2, { kind: 'shelf', label: 'Look at the shoe shelf', title: 'Shoes', category: 'clothing', slot: 'shoes' }),
       decor('furniture.round_rug', 'rug', 3, 2, 2, 2),
       decor('furniture.puffy_armchair', 'floor', 0, 4, 1, 1),
-      counter(6, 3, "Ooh, you'd look great in a hat! Everything's on the racks."),
+      counter(6, 3, "Ooh, you'd look great in a hat! Everything's on the racks.", ["Your pet needs a closet at home to change clothes.", "Hats, tops and shoes can all be worn at once.", "Some clothes come in matching sets. Collect them all!"]),
     ],
   },
   {
@@ -207,7 +207,7 @@ const PLACES: Place[] = [
     blurb: 'Feeling poorly? The doctor will make your pet better.',
     room: room('doctor', 11, 5),
     entry: { x: 2, y: 0.7 },
-    keeper: { speciesId: 'penguin', x: 8, y: 2 },
+    keeper: { speciesId: 'penguin', x: 8, y: 2, name: 'Dr. Pebble' },
     slots: [],
     fixtures: [
       door(1),
@@ -227,7 +227,7 @@ const PLACES: Place[] = [
       decor('furniture.round_rug', 'rug', 3, 2, 2, 2),
       decor('furniture.puffy_armchair', 'floor', 0, 4, 1, 1),
       decor('furniture.puffy_armchair', 'floor', 1, 4, 1, 1),
-      counter(7, 3, "Hello, I'm Dr. Pebble! If your pet is feeling poorly, hop up on the exam table."),
+      counter(7, 3, "Hello, I'm Dr. Pebble! If your pet is feeling poorly, hop up on the exam table.", ["Sick pets look pale and lose health faster.", "A full tummy and lots of play keep pets healthy.", "If you're short on Plinks, I'll treat your pet for free."]),
     ],
   },
   {
@@ -340,7 +340,7 @@ const PLACES: Place[] = [
     blurb: 'Send a pet to work a shift. Pick them up when it is over to get paid.',
     room: room('job_office', 10, 5),
     entry: { x: 2, y: 0.7 },
-    keeper: { speciesId: 'dog_husky', x: 7, y: 2 },
+    keeper: { speciesId: 'dog_husky', x: 7, y: 2, name: 'Biscuit' },
     slots: [],
     fixtures: [
       door(1),
@@ -355,7 +355,7 @@ const PLACES: Place[] = [
         use: { kind: 'jobs', label: 'Look at the job board' },
       },
       decor('furniture.bird_clock', 'wall', 8, 0, 1, 1),
-      counter(6, 3, 'Jobs are on the board! Your pet comes home a little tired, but with Plinks to show for it.'),
+      counter(6, 3, 'Jobs are on the board! Your pet comes home a little tired, but with Plinks to show for it.', ["Pets can't work when they're too tired. Let them rest first.", "Longer shifts pay more Plinks.", "Come back when the shift is over to collect the pay."]),
       decor('furniture.potted_fern', 'floor', 9, 0, 1, 1),
       decor('furniture.round_rug', 'rug', 2, 2, 2, 2),
       decor('furniture.puffy_armchair', 'floor', 0, 4, 1, 1),
@@ -367,7 +367,7 @@ const PLACES: Place[] = [
     blurb: 'Hot pizza, made to order. Work a shift at the oven or take the bike out for deliveries.',
     room: room('pizza', 10, 5),
     entry: { x: 2, y: 0.7 },
-    keeper: { speciesId: 'highland_cow', x: 7, y: 2 },
+    keeper: { speciesId: 'highland_cow', x: 7, y: 2, name: 'Buttercup' },
     slots: [],
     fixtures: [
       door(1),
@@ -392,7 +392,7 @@ const PLACES: Place[] = [
         use: { kind: 'game', label: 'Deliver pizzas around town', gameId: 'pizza_delivery' },
       },
       decor('furniture.sunflower_painting', 'wall', 7, 0, 2, 1),
-      counter(6, 3, "Welcome to Toasty Paws! Want to help out? Walk up to the oven and I'll hand you an apron."),
+      counter(6, 3, "Welcome to Toasty Paws! Want to help out? Walk up to the oven and I'll hand you an apron.", ["Take the pizza out when it's golden. Leave it in too long and it burns!", "Hop on the delivery bike to bring pizzas around town."]),
       decor('furniture.stump_table', 'floor', 1, 3, 1, 1),
       decor('furniture.mushroom_stool', 'floor', 0, 3, 1, 1),
       decor('furniture.mushroom_stool', 'floor', 2, 3, 1, 1),
@@ -405,7 +405,7 @@ const PLACES: Place[] = [
     blurb: 'Fizzy drinks poured fresh. Work a shift at the fountain to earn coins.',
     room: room('soda', 10, 5),
     entry: { x: 2, y: 0.7 },
-    keeper: { speciesId: 'frog', x: 7, y: 2 },
+    keeper: { speciesId: 'frog', x: 7, y: 2, name: 'Hopper' },
     slots: [],
     fixtures: [
       door(1),
@@ -420,7 +420,7 @@ const PLACES: Place[] = [
         use: { kind: 'game', label: 'Work a shift at the soda fountain', gameId: 'soda_shift' },
       },
       decor('furniture.party_bunting', 'wall', 7, 0, 3, 1),
-      counter(6, 3, 'Ribbit! Welcome to Fizz Burrow. The fountain could use a helper, if you want to pour some drinks.'),
+      counter(6, 3, 'Ribbit! Welcome to Fizz Burrow. The fountain could use a helper, if you want to pour some drinks.', ["Read each ticket carefully: cup size, flavor, ice, then extras.", "Every drink made just right pays."]),
       decor('furniture.round_rug', 'rug', 1, 2, 2, 2),
       decor('furniture.floor_cushion', 'floor', 0, 4, 1, 1),
       decor('furniture.floor_cushion', 'floor', 3, 4, 1, 1),
@@ -464,13 +464,13 @@ export function rideShopPlace(rideCount: number): Place {
     blurb: 'Walk up to a ride to take a look. Rides you buy wait at home.',
     room: room('ride_shop', cols, 5),
     entry: { x: 2, y: 0.7 },
-    keeper: { speciesId: 'dog_corgi', x: 1, y: 2 },
+    keeper: { speciesId: 'dog_corgi', x: 1, y: 2, name: 'Gus' },
     slots,
     fixtures: [
       door(1),
       decor('place-tool-wall', 'wall', 5, 0, 3, 1),
       decor('place-tire-stack', 'floor', cols - 1, 0, 1, 1),
-      counter(0, 3, "Every ride here is ready to roll! Once it's yours, pick it from your garage at home."),
+      counter(0, 3, "Every ride here is ready to roll! Once it's yours, pick it from your garage at home.", ["Faster rides get you around town quicker.", "You can own lots of rides and pick a different one each day."]),
     ],
   };
 }
