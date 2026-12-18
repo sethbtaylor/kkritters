@@ -107,6 +107,24 @@ describe('arcade minigames', () => {
     expect(result.earned).toBe(Math.min(Math.floor(score * game.coinsPerPoint), game.maxCoinsPerRound));
     expect(await getCoins(player.id)).toBe(before + result.earned);
   });
+
+  it.each(['surf', 'snow'] as const)('pays the %s game through the generic scoring path and rejects impossible scores', async (kind) => {
+    const player = await createPlayer();
+    const game = getGameData().minigames.find((g): g is ArcadeMinigame => g.kind === kind)!;
+    expect(game.inTown).toBe(false); // built, but not placed in the Arcade yet
+    const before = await getCoins(player.id);
+
+    const seconds = 60;
+    const round = await playFor(player.id, game.id, seconds);
+    const score = 900;
+    const result = await finishGame(player.id, game.id, round.sessionId, score);
+    expect(result.earned).toBe(Math.min(Math.floor(score * game.coinsPerPoint), game.maxCoinsPerRound));
+    expect(await getCoins(player.id)).toBe(before + result.earned);
+
+    const cheat = await playFor(player.id, game.id, 10);
+    await expect(finishGame(player.id, game.id, cheat.sessionId, Math.ceil(game.maxPointsPerSecond * 10 * 3))).rejects.toThrow();
+    expect(await ledgerTotal(player.id)).toBe(await getCoins(player.id));
+  });
 });
 
 describe('trivia', () => {

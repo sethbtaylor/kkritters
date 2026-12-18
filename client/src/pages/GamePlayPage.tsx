@@ -9,6 +9,8 @@ import { Coins, Loading } from '../components/ui.tsx';
 import { KitchenGame } from '../games/kitchen/KitchenGame.tsx';
 import { MatchGame } from '../games/match3/MatchGame.tsx';
 import { RunnerGame } from '../games/runner/RunnerGame.tsx';
+import { SnowGame } from '../games/snow/SnowGame.tsx';
+import { SurfGame } from '../games/surf/SurfGame.tsx';
 import { SoccerGame } from '../games/soccer/SoccerGame.tsx';
 import { SoccerLobby } from '../games/soccer/SoccerLobby.tsx';
 import { SoccerVersus } from '../games/soccer/SoccerVersus.tsx';
@@ -114,6 +116,12 @@ function GameRunner({ game }: { game: Minigame }) {
       )}
       {phase.kind === 'playing' && game.kind === 'runner' && (
         <RunnerGame key={phase.key} pet={pet} onEnd={(score) => end(phase.round, score)} />
+      )}
+      {phase.kind === 'playing' && game.kind === 'surf' && (
+        <SurfGame key={phase.key} pet={pet} onEnd={(score) => end(phase.round, score)} />
+      )}
+      {phase.kind === 'playing' && game.kind === 'snow' && (
+        <SnowGame key={phase.key} pet={pet} onEnd={(score) => end(phase.round, score)} />
       )}
       {phase.kind === 'playing' && game.kind === 'soccer' && !matchId && (
         <SoccerGame

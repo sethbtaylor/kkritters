@@ -25,6 +25,32 @@
     "maxPointsPerSecond": 40
   },
   {
+    "id": "wave_rider",
+    "kind": "surf",
+    "name": "Wave Rider",
+    "description": "Surf the big wave! Ride up and down with the arrow keys, zoom off the top to fly, and hold Space to spin. Land on your board, and watch out for rocks, jellyfish and seagulls.",
+    "inTown": false,
+    "coinsPerPoint": 0.04,
+    "maxCoinsPerRound": 60,
+    "dailyCap": 200,
+    "minSeconds": 3,
+    "maxSeconds": 900,
+    "maxPointsPerSecond": 60
+  },
+  {
+    "id": "snowy_slopes",
+    "kind": "snow",
+    "name": "Snowy Slopes",
+    "description": "Ski or snowboard down the hill! Steer between the flags, grab coins, and do tricks off the jumps. Dodge the trees, rocks and snowmen.",
+    "inTown": false,
+    "coinsPerPoint": 0.04,
+    "maxCoinsPerRound": 60,
+    "dailyCap": 200,
+    "minSeconds": 3,
+    "maxSeconds": 900,
+    "maxPointsPerSecond": 60
+  },
+  {
     "id": "pizza_delivery",
     "kind": "delivery",
     "name": "Pizza Delivery",

@@ -175,6 +175,8 @@ const minigameBase = {
   description: z.string().default(''),
   /** Most coins one player can earn from this game per day. */
   dailyCap: z.number().int().min(0),
+  /** false = finished and playable at /games/<id>, but not placed in town (the Arcade) yet. */
+  inTown: z.boolean().default(true),
 };
 
 const arcadeFields = {
@@ -212,6 +214,10 @@ export const minigameSchema = z.discriminatedUnion('kind', [
   z.strictObject({ ...minigameBase, kind: z.literal('match3'), ...arcadeFields }),
   z.strictObject({ ...minigameBase, kind: z.literal('runner'), ...arcadeFields }),
   z.strictObject({ ...minigameBase, kind: z.literal('delivery'), ...arcadeFields }),
+  /** Wave Rider: surf a wave, dodge things in the water, spin tricks off the lip. */
+  z.strictObject({ ...minigameBase, kind: z.literal('surf'), ...arcadeFields }),
+  /** Snowy Slopes: ski or snowboard downhill through flags, over jumps, around trees. */
+  z.strictObject({ ...minigameBase, kind: z.literal('snow'), ...arcadeFields }),
   z.strictObject({
     ...minigameBase,
     kind: z.literal('trivia'),
@@ -501,7 +507,7 @@ export type FurnitureActivity = z.infer<typeof furnitureActivitySchema>;
 export type ActivityPose = (typeof ACTIVITY_POSES)[number];
 export type RoomType = z.infer<typeof roomTypeSchema>;
 export type Minigame = z.infer<typeof minigameSchema>;
-export type ArcadeMinigame = Extract<Minigame, { kind: 'match3' | 'runner' | 'delivery' }>;
+export type ArcadeMinigame = Extract<Minigame, { kind: 'match3' | 'runner' | 'delivery' | 'surf' | 'snow' }>;
 export type TriviaMinigame = Extract<Minigame, { kind: 'trivia' }>;
 export type SoccerMinigame = Extract<Minigame, { kind: 'soccer' }>;
 export type KitchenMinigame = Extract<Minigame, { kind: 'kitchen' }>;
