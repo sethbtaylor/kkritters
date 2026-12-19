@@ -258,7 +258,7 @@ function TownView({ catalog, pets, rideId, homeId, meId, neighbors }: Props) {
   const [deliveryNote, setDeliveryNote] = useState<string | undefined>(undefined);
   const finishDelivery = useFinishGame('pizza_delivery');
   const delivery = useDeliveryMode({
-    map,
+    doorIdAt: (x, y) => doorAt(map, x, y)?.id ?? null,
     toppings: deliveryToppings,
     roundSeconds: deliveryRoundSeconds,
     onFinish: (sessionId, score) => {

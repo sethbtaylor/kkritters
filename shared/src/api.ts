@@ -13,6 +13,7 @@ import {
   type JobsConfig,
   type Minigame,
   type RoomType,
+  type RunwayMove,
   type Species,
   type ThemePack,
   type Vehicle,
@@ -576,6 +577,10 @@ export type ChatSendResult = { ok: true } | { ok: false; message: string };
 
 /** The town street, or a place's id (park, arcade, treats...). Players only see others in the same area. */
 export const STREET_AREA = 'street';
+/** The new big world map (test page /world). Positions there are world pixels, not cells. */
+export const WORLD_AREA = 'world';
+/** World map size in pixels (client public/assets/world/world.json). */
+export const WORLD_SIZE = { w: 12288, h: 7168 };
 
 /**
  * Where your pet is, in cells: of the room inside a place, or of the town map (client
@@ -717,4 +722,88 @@ export interface PaintClientEvents {
   'paint:clear': (reply: (result: PaintResult) => void) => void;
   'paint:done': (reply: (result: PaintResult) => void) => void;
   'paint:vote': (entryId: unknown, reply: (result: PaintResult) => void) => void;
+}
+
+// ---- Fashion Show (Socket.io namespace /fashion) ----
+
+export type FashionPhase = 'lobby' | 'dressing' | 'runway' | 'results';
+export type FashionOutfit = Partial<Record<ClothingSlot, string>>;
+/** One key press on the runway: which move, and when (ms after your walk started). */
+export interface RunwayTap {
+  k: RunwayMove;
+  t: number;
+}
+
+export interface FashionModelDTO {
+  id: string;
+  displayName: string;
+  npc: boolean;
+  speciesId: string;
+  colorId: string;
+  /** Dressing: ready. Runway: walked. */
+  ready: boolean;
+  /** Shown from the runway on (a secret while everyone dresses). */
+  outfit?: FashionOutfit;
+  /** Results only. */
+  outfitScore?: number;
+  runwayScore?: number;
+  total?: number;
+  place?: number;
+  /** What the judges said. */
+  comments?: string[];
+}
+
+export interface FashionRewardDTO {
+  place: number;
+  earned: number;
+  capped: boolean;
+  coins: number;
+}
+
+export interface FashionStateDTO {
+  phase: FashionPhase;
+  showId: string | null;
+  /** Revealed when dressing starts. */
+  theme: { name: string; prompt: string } | null;
+  /** ISO time the current phase ends (null: the lobby is waiting for someone). */
+  endsAt: string | null;
+  serverNow: string;
+  models: FashionModelDTO[];
+  joined: boolean;
+  /** You're the first in line: you can start the show early. */
+  host: boolean;
+  myOutfit: FashionOutfit;
+  myWalkDone: boolean;
+  myReward: FashionRewardDTO | null;
+  note?: string;
+}
+
+export interface FashionRulesDTO {
+  maxPlayers: number;
+  models: number;
+  dressSeconds: number;
+  runwaySeconds: number;
+  bpm: number;
+  leadBeats: number;
+  steps: RunwayMove[];
+  perfectMs: number;
+  goodMs: number;
+  placeCoins: number[];
+  dailyCap: number;
+}
+
+export type FashionResult = { ok: true } | { ok: false; message: string };
+
+export interface FashionServerEvents {
+  'fashion:rules': (rules: FashionRulesDTO) => void;
+  'fashion:state': (state: FashionStateDTO) => void;
+}
+
+export interface FashionClientEvents {
+  'fashion:join': (petId: unknown, reply: (result: FashionResult) => void) => void;
+  'fashion:leave': (reply: (result: FashionResult) => void) => void;
+  'fashion:start': (reply: (result: FashionResult) => void) => void;
+  'fashion:dress': (outfit: unknown, reply: (result: FashionResult) => void) => void;
+  'fashion:ready': (reply: (result: FashionResult) => void) => void;
+  'fashion:walk': (taps: unknown, reply: (result: FashionResult) => void) => void;
 }

@@ -1,11 +1,22 @@
 // Socket.io for town: lobby chat, who's walking around where, 2-player soccer, and the Park easel (namespace /paint). Logs in with the same
 // session cookie as the API and only accepts connections from this site's own pages.
 import type { IncomingMessage, Server as HttpServer } from 'node:http';
-import type { ChatClientEvents, ChatPersonDTO, ChatServerEvents, PaintClientEvents, PaintResult, PaintServerEvents } from '@kk/shared';
+import type {
+  ChatClientEvents,
+  ChatPersonDTO,
+  ChatServerEvents,
+  FashionClientEvents,
+  FashionResult,
+  FashionServerEvents,
+  PaintClientEvents,
+  PaintResult,
+  PaintServerEvents,
+} from '@kk/shared';
 import { Server, type Namespace, type Socket } from 'socket.io';
 import { resolveSession, SESSION_COOKIE } from './auth/sessions.ts';
 import { getGameData } from './gameData.ts';
 import { ChatRoom } from './services/chat.ts';
+import { FashionShow, payFashionShow } from './services/fashion.ts';
 import { PaintStudio, payPaintingRound } from './services/painting.ts';
 import { MIN_MOVE_GAP_MS, ownsRide, petLooks, readMove, TownPresence, type PetLooks } from './services/presence.ts';
 import { paySoccerMatch } from './services/minigames.ts';
@@ -67,6 +78,7 @@ export function attachChat(
   studio = new PaintStudio(),
   presence = new TownPresence(),
   soccerPay: Payout = paySoccerMatch,
+  show = new FashionShow(),
 ) {
   const io = new Server<ChatClientEvents, ChatServerEvents, Record<string, never>, SocketData>(http, {
     serveClient: false,
@@ -211,6 +223,8 @@ export function attachChat(
 
   const stopPainting = attachPainting(io.of('/paint'), studio);
   http.on('close', stopPainting);
+  const stopFashion = attachFashion(io.of('/fashion'), show);
+  http.on('close', stopFashion);
 
   return io;
 }
@@ -297,6 +311,83 @@ function attachPainting(nsp: PaintNamespace, studio: PaintStudio) {
       tabs.delete(person.id);
       // Walked away from the easel between rounds: free the spot. (Mid-round, the painting stays in.)
       if (studio.phase === 'lobby' && studio.leave(person.id).ok) broadcast();
+    });
+  });
+
+  return () => clearInterval(timer);
+}
+
+type FashionNamespace = Namespace<FashionClientEvents, FashionServerEvents, Record<string, never>, SocketData>;
+
+/** The Fashion Show. Returns a function that stops its timer. */
+function attachFashion(nsp: FashionNamespace, show: FashionShow) {
+  nsp.use(authenticate);
+  const tabs = new Map<string, number>();
+  show.isOnline = (id) => tabs.has(id);
+
+  const broadcast = () => {
+    for (const s of nsp.sockets.values()) s.emit('fashion:state', show.state(s.data.person.id));
+  };
+  // After anything others can see; and once a show ends, pay everyone.
+  const sync = () => {
+    broadcast();
+    const finished = show.takePayout();
+    if (finished) {
+      payFashionShow(finished)
+        .then((rewards) => {
+          show.setRewards(finished.showId, rewards);
+          broadcast();
+        })
+        .catch((err) => console.error('Paying the fashion show failed:', err));
+    }
+  };
+
+  const timer = setInterval(() => show.tick() && sync(), 500);
+  timer.unref();
+
+  nsp.on('connection', (socket) => {
+    const { person } = socket.data;
+    tabs.set(person.id, (tabs.get(person.id) ?? 0) + 1);
+    socket.emit('fashion:rules', show.rulesDTO());
+    socket.emit('fashion:state', show.state(person.id));
+
+    const on = (event: keyof FashionClientEvents, act: (arg: unknown) => FashionResult | Promise<FashionResult>) => {
+      socket.on(event, async (...args: unknown[]) => {
+        const reply = args.at(-1);
+        const respond = typeof reply === 'function' ? (reply as (r: FashionResult) => void) : () => {};
+        try {
+          const result = await act(args.length > 1 ? args[0] : undefined);
+          respond(result);
+          if (result.ok) sync();
+        } catch (err) {
+          console.error(`Fashion ${event} failed:`, err);
+          respond({ ok: false, message: 'Something went wrong. Try again.' });
+        }
+      });
+    };
+
+    on('fashion:join', async (petId) => {
+      // Logged out since connecting: hang up.
+      if (!(await resolveSession(socket.data.token).catch(() => null))) {
+        socket.disconnect(true);
+        return { ok: false, message: 'Please log in again.' };
+      }
+      const pet = typeof petId === 'string' && petId.length <= 40 ? await petLooks(person.id, petId).catch(() => null) : null;
+      if (!pet) return { ok: false, message: 'Pick one of your own pets to be your model.' };
+      return show.join(person, pet);
+    });
+    on('fashion:leave', () => show.leave(person.id));
+    on('fashion:start', () => show.start(person.id));
+    on('fashion:dress', (outfit) => show.dress(person.id, outfit));
+    on('fashion:ready', () => show.ready(person.id));
+    on('fashion:walk', (taps) => show.walk(person.id, taps));
+
+    socket.on('disconnect', () => {
+      const left = (tabs.get(person.id) ?? 1) - 1;
+      if (left > 0) return void tabs.set(person.id, left);
+      tabs.delete(person.id);
+      // Walked out before the show started: free the spot. (Mid-show, the look stays in.)
+      if (show.phase === 'lobby' && show.leave(person.id).ok) broadcast();
     });
   });
 

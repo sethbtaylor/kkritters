@@ -2,7 +2,6 @@
 // plays out on the live town map, not a page of its own. This hook holds the round's state
 // (score, timer, who ordered what) and is driven by the town's own per-frame loop via `tick`.
 import { useEffect, useRef, useState } from 'react';
-import { doorAt, type TownMap } from './map.ts';
 import { townMemory } from './memory.ts';
 
 /** How much faster than walking the bike goes. */
@@ -55,13 +54,14 @@ function pick<T>(items: readonly T[], not?: T): T {
 const targetById = (id: string) => DELIVERY_TARGETS.find((t) => t.id === id)!;
 
 interface Options {
-  map: TownMap;
+  /** Which place's door you're standing at (a DELIVERY_TARGETS id), if any. Works on either map. */
+  doorIdAt: (x: number, y: number) => string | null;
   toppings: DeliveryTopping[];
   roundSeconds: number;
   onFinish: (sessionId: string, score: number) => void;
 }
 
-export function useDeliveryMode({ map, toppings, roundSeconds, onFinish }: Options) {
+export function useDeliveryMode({ doorIdAt, toppings, roundSeconds, onFinish }: Options) {
   const round = useRef<Round | null>(null);
   const [hud, setHud] = useState<DeliveryHud>(IDLE);
   const hudRef = useRef(hud);
@@ -72,6 +72,8 @@ export function useDeliveryMode({ map, toppings, roundSeconds, onFinish }: Optio
   onFinishRef.current = onFinish;
   const toppingsRef = useRef(toppings);
   toppingsRef.current = toppings;
+  const doorIdAtRef = useRef(doorIdAt);
+  doorIdAtRef.current = doorIdAt;
 
   const sync = () => {
     const r = round.current;
@@ -117,7 +119,7 @@ export function useDeliveryMode({ map, toppings, roundSeconds, onFinish }: Optio
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  /** Called once per town-map frame with the pet's current position, in cells. */
+  /** Called once per map frame with the pet's current position (cells on the town map, pixels on the world map). */
   const tick = (dtSeconds: number, x: number, y: number) => {
     const r = round.current;
     if (!r) return;
@@ -126,8 +128,7 @@ export function useDeliveryMode({ map, toppings, roundSeconds, onFinish }: Optio
       finish();
       return;
     }
-    const door = doorAt(map, x, y);
-    if (door && door.id === r.targetId) {
+    if (doorIdAtRef.current(x, y) === r.targetId) {
       r.score++;
       r.targetId = pick(DELIVERY_TARGETS, targetById(r.targetId)).id;
       r.topping = pick(toppingsRef.current, r.topping);

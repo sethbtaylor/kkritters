@@ -1,65 +1,113 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 190">
-  <!-- Sunset Ranch: a long, low farmhouse with a covered porch, plus a little red barn and a fenced yard. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250">
+  <!-- Sunset Ranch: a whole spread. A long, low farmhouse in the middle, a big red barn and silo on
+       the right with a vegetable patch, and a fenced pasture full of Puffhens on the left. -->
   <defs>
     <pattern id="board" width="12" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" fill="#F4E3C3"/><rect y="8.4" width="12" height="1.6" fill="#D9C29C"/></pattern>
     <pattern id="barn" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#C8503E"/><rect x="8.6" width="1.4" height="10" fill="#A63E2F"/></pattern>
     <pattern id="shingle" width="14" height="8" patternUnits="userSpaceOnUse"><rect width="14" height="8" fill="#8B5A44"/><rect y="6.6" width="14" height="1.4" fill="#6E4535"/><rect x="6" width="1.2" height="7" fill="#6E4535"/></pattern>
+    <pattern id="barnroof" width="12" height="8" patternUnits="userSpaceOnUse"><rect width="12" height="8" fill="#5E6B7A"/><rect y="6.6" width="12" height="1.4" fill="#4A5563"/></pattern>
+    <!-- a Puffhen: round and fluffy, floppy ear-feathers, pom-pom tail (body takes currentColor) -->
+    <g id="hen" stroke="#3b3450" stroke-width="1.2" stroke-linejoin="round">
+      <circle cx="13" cy="-4" r="4.5" fill="#FF9EC4"/>
+      <path d="M-4 9 v5 M4 9 v5" stroke="#FFA94D" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="11" fill="currentColor"/>
+      <path d="M-7 -8 c-6 -2 -9 3 -7 8 c3 -1 6 -4 7 -8 z M7 -8 c6 -2 9 3 7 8 c-3 -1 -6 -4 -7 -8 z" fill="currentColor"/>
+      <path d="M-3 -13 c0 -4 6 -4 6 0" fill="#FF9EC4"/>
+      <path d="M-3.5 1.5 l3.5 -2 l3.5 2 l-3.5 2.4 z" fill="#FFA94D"/>
+      <circle cx="-4" cy="-2.5" r="1.4" fill="#2a2350" stroke="none"/><circle cx="4" cy="-2.5" r="1.4" fill="#2a2350" stroke="none"/>
+    </g>
   </defs>
-  <!-- barn (behind, on the right) -->
-  <path d="M262 92 L302 62 L342 92 V176 H262 Z" fill="url(#barn)" stroke="#3b3450" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M256 96 L302 58 L348 96" fill="none" stroke="#F7F1E6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M256 96 L302 58 L348 96" fill="none" stroke="#3b3450" stroke-width="1.4" stroke-linejoin="round"/>
-  <rect x="284" y="124" width="36" height="52" fill="#A63E2F" stroke="#3b3450" stroke-width="1.6"/>
-  <path d="M284 124 L320 176 M320 124 L284 176" stroke="#F7F1E6" stroke-width="3"/>
-  <rect x="284" y="124" width="36" height="52" fill="none" stroke="#F7F1E6" stroke-width="3"/>
-  <circle cx="302" cy="96" r="9" fill="#F7F1E6" stroke="#3b3450" stroke-width="1.4"/>
-  <path d="M296 96 h12 M302 90 v12" stroke="#3b3450" stroke-width="1.2"/>
-  <!-- farmhouse -->
-  <rect x="20" y="96" width="248" height="80" fill="url(#board)" stroke="#3b3450" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M8 100 L44 64 H244 L280 100 Z" fill="url(#shingle)" stroke="#3b3450" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M8 100 H280" stroke="#3b3450" stroke-width="2"/>
-  <rect x="196" y="48" width="16" height="24" fill="#B85C46" stroke="#3b3450" stroke-width="1.6"/>
-  <rect x="193" y="44" width="22" height="6" fill="#9A4A38" stroke="#3b3450" stroke-width="1.4"/>
-  <!-- porch roof and posts -->
-  <path d="M60 116 H232 L240 126 H52 Z" fill="#E07A5F" stroke="#3b3450" stroke-width="1.6" stroke-linejoin="round"/>
-  <g fill="#FFFFFF" stroke="#3b3450" stroke-width="1.2">
-    <rect x="62" y="126" width="5" height="50"/><rect x="104" y="126" width="5" height="50"/><rect x="180" y="126" width="5" height="50"/><rect x="222" y="126" width="5" height="50"/>
+
+  <!-- the land -->
+  <path d="M4 222 Q4 208 20 208 H580 Q596 208 596 222 V240 Q596 248 586 248 H14 Q4 248 4 240 Z" fill="#9BD77E" stroke="#3b3450" stroke-width="1.6"/>
+  <path d="M286 226 H314 L328 248 H272 Z" fill="#E2C28F" stroke="#3b3450" stroke-width="1.2" stroke-linejoin="round"/>
+
+  <!-- trees out back -->
+  <g stroke="#3b3450" stroke-width="1.4" stroke-linejoin="round">
+    <rect x="34" y="150" width="7" height="34" fill="#8B5A44"/><circle cx="37" cy="140" r="22" fill="#4DAF60"/><circle cx="26" cy="148" r="13" fill="#3F9A53"/>
+    <rect x="128" y="156" width="7" height="30" fill="#8B5A44"/><circle cx="131" cy="146" r="19" fill="#3F9A53"/>
   </g>
-  <!-- windows -->
+
+  <!-- silo and barn -->
+  <g stroke="#3b3450" stroke-width="2" stroke-linejoin="round">
+    <rect x="560" y="74" width="34" height="154" fill="#D9DEE5"/>
+    <path d="M560 74 A17 17 0 0 1 594 74 Z" fill="#8E99A8"/>
+    <path d="M560 112 H594 M560 150 H594 M560 188 H594" stroke-width="1.2"/>
+    <path d="M432 228 V128 H562 V228 Z" fill="url(#barn)"/>
+    <path d="M424 132 L446 96 L497 72 L548 96 L570 132 Z" fill="url(#barnroof)"/>
+  </g>
+  <path d="M424 132 L446 96 L497 72 L548 96 L570 132" fill="none" stroke="#F7F1E6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M424 132 L446 96 L497 72 L548 96 L570 132" fill="none" stroke="#3b3450" stroke-width="1.4" stroke-linejoin="round"/>
   <g stroke="#3b3450" stroke-width="1.6">
-    <rect x="30" y="132" width="24" height="24" fill="#9ED8F5"/><path d="M42 132 v24 M30 144 h24" stroke-width="1.2"/>
-    <rect x="114" y="132" width="22" height="22" fill="#9ED8F5"/><path d="M125 132 v22 M114 143 h22" stroke-width="1.2"/>
-    <rect x="190" y="132" width="24" height="24" fill="#9ED8F5"/><path d="M202 132 v24 M190 144 h24" stroke-width="1.2"/>
-    <rect x="236" y="132" width="24" height="24" fill="#9ED8F5"/><path d="M248 132 v24 M236 144 h24" stroke-width="1.2"/>
+    <rect x="485" y="100" width="24" height="22" fill="#A63E2F"/>
+    <path d="M485 100 L509 122 M509 100 L485 122" stroke="#F7F1E6" stroke-width="2.4"/>
+    <rect x="474" y="166" width="46" height="62" fill="#A63E2F"/>
+    <path d="M474 166 L497 228 M520 166 L497 228 M474 228 L497 166 M520 228 L497 166" stroke="#F7F1E6" stroke-width="2.6"/>
+    <rect x="474" y="166" width="46" height="62" fill="none" stroke="#F7F1E6" stroke-width="3"/>
+    <path d="M497 166 V228" stroke="#3b3450" stroke-width="1.4"/>
+    <rect x="442" y="146" width="20" height="16" fill="#9ED8F5"/><rect x="532" y="146" width="20" height="16" fill="#9ED8F5"/>
   </g>
-  <g fill="#6BCB77" stroke="#3b3450" stroke-width="1">
-    <rect x="28" y="156" width="28" height="6" fill="#B85C46"/><circle cx="34" cy="155" r="3.4" fill="#FF9EC4"/><circle cx="42" cy="154" r="3.4" fill="#FFD166"/><circle cx="50" cy="155" r="3.4" fill="#FF9EC4"/>
-    <rect x="234" y="156" width="28" height="6" fill="#B85C46"/><circle cx="240" cy="155" r="3.4" fill="#FFD166"/><circle cx="248" cy="154" r="3.4" fill="#FF9EC4"/><circle cx="256" cy="155" r="3.4" fill="#FFD166"/>
-  </g>
-  <!-- front door -->
-  <rect x="146" y="128" width="26" height="48" rx="3" fill="#5C8A4A" stroke="#3b3450" stroke-width="1.8"/>
-  <rect x="150" y="133" width="18" height="12" rx="2" fill="#9ED8F5" stroke="#3b3450" stroke-width="1.2"/>
-  <circle cx="166" cy="156" r="2" fill="#FFD166" stroke="#3b3450" stroke-width="0.8"/>
-  <!-- porch deck and steps -->
-  <rect x="52" y="174" width="188" height="6" fill="#C9A27A" stroke="#3b3450" stroke-width="1.4"/>
-  <rect x="142" y="180" width="34" height="5" fill="#C9A27A" stroke="#3b3450" stroke-width="1.2"/>
-  <!-- sign -->
-  <rect x="98" y="102" width="92" height="12" rx="3" fill="#F7F1E6" stroke="#3b3450" stroke-width="1.2"/>
-  <text x="144" y="111.4" text-anchor="middle" font-family="Fredoka, 'Arial Rounded MT Bold', Arial, sans-serif" font-weight="700" font-size="8.5" fill="#8B5A44">SUNSET RANCH</text>
-  <!-- fence with a puffhen peeking -->
-  <g fill="#FFFFFF" stroke="#3b3450" stroke-width="1.1">
-    <rect x="270" y="160" width="108" height="5"/><rect x="270" y="172" width="108" height="5"/>
-    <rect x="272" y="154" width="5" height="34"/><rect x="298" y="154" width="5" height="34"/><rect x="324" y="154" width="5" height="34"/><rect x="350" y="154" width="5" height="34"/><rect x="372" y="154" width="5" height="34"/>
-  </g>
-  <g stroke="#3b3450" stroke-width="1.2" stroke-linejoin="round">
-    <circle cx="338" cy="176" r="11" fill="#F6E6C8"/>
-    <path d="M335 165 c-2 -4 0 -8 3 -9 c3 1 5 5 3 9 z" fill="#FF9EC4"/>
-    <path d="M333 179 l5 -3 l5 3 l-5 3 z" fill="#FFA94D"/>
-  </g>
-  <circle cx="334" cy="174" r="1.6" fill="#2a2350"/><circle cx="342" cy="174" r="1.6" fill="#2a2350"/>
-  <!-- bushes -->
+  <!-- vegetable patch in front of the barn -->
   <g stroke="#3b3450" stroke-width="1.1" stroke-linejoin="round">
-    <circle cx="10" cy="182" r="8" fill="#3F9A53"/><circle cx="22" cy="180" r="9" fill="#4DAF60"/>
-    <circle cx="250" cy="182" r="8" fill="#3F9A53"/><circle cx="262" cy="181" r="8" fill="#4DAF60"/>
+    <rect x="528" y="230" width="62" height="14" rx="3" fill="#8B5A44"/>
+    <circle cx="538" cy="231" r="4" fill="#6BCB77"/><circle cx="551" cy="231" r="4" fill="#6BCB77"/><circle cx="564" cy="231" r="4" fill="#6BCB77"/><circle cx="577" cy="231" r="4" fill="#6BCB77"/>
+    <circle cx="544" cy="239" r="3" fill="#FF8C42"/><circle cx="557" cy="239" r="3" fill="#E5484D"/><circle cx="570" cy="239" r="3" fill="#FF8C42"/><circle cx="583" cy="239" r="3" fill="#E5484D"/>
+  </g>
+
+  <!-- farmhouse -->
+  <g transform="translate(141 46)">
+    <rect x="20" y="96" width="248" height="80" fill="url(#board)" stroke="#3b3450" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M8 100 L44 64 H244 L280 100 Z" fill="url(#shingle)" stroke="#3b3450" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M8 100 H280" stroke="#3b3450" stroke-width="2"/>
+    <rect x="196" y="48" width="16" height="24" fill="#B85C46" stroke="#3b3450" stroke-width="1.6"/>
+    <rect x="193" y="44" width="22" height="6" fill="#9A4A38" stroke="#3b3450" stroke-width="1.4"/>
+    <path d="M60 116 H232 L240 126 H52 Z" fill="#E07A5F" stroke="#3b3450" stroke-width="1.6" stroke-linejoin="round"/>
+    <g fill="#FFFFFF" stroke="#3b3450" stroke-width="1.2">
+      <rect x="62" y="126" width="5" height="50"/><rect x="104" y="126" width="5" height="50"/><rect x="180" y="126" width="5" height="50"/><rect x="222" y="126" width="5" height="50"/>
+    </g>
+    <g stroke="#3b3450" stroke-width="1.6">
+      <rect x="30" y="132" width="24" height="24" fill="#9ED8F5"/><path d="M42 132 v24 M30 144 h24" stroke-width="1.2"/>
+      <rect x="114" y="132" width="22" height="22" fill="#9ED8F5"/><path d="M125 132 v22 M114 143 h22" stroke-width="1.2"/>
+      <rect x="190" y="132" width="24" height="24" fill="#9ED8F5"/><path d="M202 132 v24 M190 144 h24" stroke-width="1.2"/>
+      <rect x="236" y="132" width="24" height="24" fill="#9ED8F5"/><path d="M248 132 v24 M236 144 h24" stroke-width="1.2"/>
+    </g>
+    <g stroke="#3b3450" stroke-width="1">
+      <rect x="28" y="156" width="28" height="6" fill="#B85C46"/><circle cx="34" cy="155" r="3.4" fill="#FF9EC4"/><circle cx="42" cy="154" r="3.4" fill="#FFD166"/><circle cx="50" cy="155" r="3.4" fill="#FF9EC4"/>
+      <rect x="234" y="156" width="28" height="6" fill="#B85C46"/><circle cx="240" cy="155" r="3.4" fill="#FFD166"/><circle cx="248" cy="154" r="3.4" fill="#FF9EC4"/><circle cx="256" cy="155" r="3.4" fill="#FFD166"/>
+    </g>
+    <rect x="146" y="128" width="26" height="48" rx="3" fill="#5C8A4A" stroke="#3b3450" stroke-width="1.8"/>
+    <rect x="150" y="133" width="18" height="12" rx="2" fill="#9ED8F5" stroke="#3b3450" stroke-width="1.2"/>
+    <circle cx="166" cy="156" r="2" fill="#FFD166" stroke="#3b3450" stroke-width="0.8"/>
+    <rect x="52" y="174" width="188" height="6" fill="#C9A27A" stroke="#3b3450" stroke-width="1.4"/>
+    <rect x="98" y="102" width="92" height="12" rx="3" fill="#F7F1E6" stroke="#3b3450" stroke-width="1.2"/>
+    <text x="144" y="111.4" text-anchor="middle" font-family="Fredoka, 'Arial Rounded MT Bold', Arial, sans-serif" font-weight="700" font-size="8.5" fill="#8B5A44">SUNSET RANCH</text>
+  </g>
+
+  <!-- pasture: hay, a trough, Puffhens, and a fence all the way round -->
+  <path d="M10 186 H168 V230 H10 Z" fill="#B6E39A"/>
+  <g stroke="#3b3450" stroke-width="1.2" stroke-linejoin="round">
+    <rect x="18" y="186" width="30" height="20" rx="4" fill="#F2C94C"/><path d="M22 192 h22 M22 199 h22" stroke="#C9A227"/>
+    <rect x="128" y="200" width="30" height="10" rx="2" fill="#8B5A44"/><rect x="131" y="201" width="24" height="4" fill="#7CC6F0" stroke="none"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#3b3450" stroke-width="1.1">
+    <rect x="8" y="182" width="164" height="4"/><rect x="8" y="190" width="164" height="4"/>
+  </g>
+  <use href="#hen" transform="translate(70 204)" style="color:#F6E6C8"/>
+  <use href="#hen" transform="translate(104 198) scale(-1 1)" style="color:#FFD166"/>
+  <use href="#hen" transform="translate(46 220)" style="color:#C9B6F2"/>
+  <use href="#hen" transform="translate(116 222) scale(-1 1)" style="color:#FFFFFF"/>
+  <g fill="#FFFFFF" stroke="#3b3450" stroke-width="1.1">
+    <rect x="8" y="222" width="164" height="5"/><rect x="8" y="232" width="164" height="5"/>
+    <rect x="8" y="178" width="5" height="64"/><rect x="48" y="216" width="5" height="26"/><rect x="88" y="216" width="5" height="26"/><rect x="128" y="216" width="5" height="26"/><rect x="167" y="178" width="5" height="64"/>
+    <rect x="48" y="178" width="4" height="18"/><rect x="88" y="178" width="4" height="18"/><rect x="128" y="178" width="4" height="18"/>
+  </g>
+
+  <!-- bushes and a mailbox by the path -->
+  <g stroke="#3b3450" stroke-width="1.1" stroke-linejoin="round">
+    <circle cx="186" cy="230" r="9" fill="#3F9A53"/><circle cx="198" cy="228" r="10" fill="#4DAF60"/>
+    <circle cx="404" cy="230" r="9" fill="#3F9A53"/><circle cx="416" cy="229" r="9" fill="#4DAF60"/>
+    <rect x="338" y="224" width="4" height="20" fill="#8B5A44"/>
+    <rect x="330" y="214" width="20" height="12" rx="5" fill="#5C8AD8"/>
+    <path d="M348 214 v-8 h6 v4 h-6" fill="#E5484D"/>
   </g>
 </svg>

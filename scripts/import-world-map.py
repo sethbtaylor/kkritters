@@ -26,8 +26,31 @@ RIVERS = {'river_west', 'river_east', 'lake_outflow', 'pond_outflow'}
 RIVER_WIDTH = 92
 
 
+def foot(img, ax, ay):
+    """Where a sprite stands, from its solid pixels: [left, right] of its base (the lowest quarter
+    of what's drawn above the ground line, relative to the anchor) and how tall it is above the line."""
+    alpha = img.getchannel('A').point(lambda a: 255 if a > 128 else 0)
+    box = alpha.crop((0, 0, img.width, ay)).getbbox()
+    if not box:
+        return None
+    top, bottom = box[1], box[3]
+    band = alpha.crop((0, max(top, bottom - max(8, (bottom - top) // 4)), img.width, bottom)).getbbox()
+    left, right = (band[0], band[2]) if band else (box[0], box[2])
+    return [left - ax, right - ax, ay - top]
+
+
 def rnd(points):
     return [[round(x), round(y)] for x, y in points]
+
+
+def feet_only():
+    """Re-measure the sprites' feet from the already-converted pictures (no newmap/ needed)."""
+    path = os.path.join(OUT, 'world.json')
+    world = json.load(open(path, encoding='utf-8'))
+    for sid, s in world['sprites'].items():
+        img = Image.open(os.path.join(OUT, 'sprites', f'{sid}.webp')).convert('RGBA')
+        s['foot'] = foot(img, s['ax'], s['ay'])
+    json.dump(world, open(path, 'w', encoding='utf-8'), separators=(',', ':'))
 
 
 def main():
@@ -59,7 +82,8 @@ def main():
             img.save(os.path.join(OUT, 'sprites', f'{sid}.webp'), quality=90, method=6)
             w, h = img.size
             # Anchor: where the sprite touches the ground, in its own pixels.
-            sprites[sid] = {'w': w, 'h': h, 'ax': w // 2, 'ay': h - PAD_BELOW if padded else h}
+            ax, ay = w // 2, h - PAD_BELOW if padded else h
+            sprites[sid] = {'w': w, 'h': h, 'ax': ax, 'ay': ay, 'foot': foot(img, ax, ay)}
     missing = sorted(wanted - set(sprites))
     if missing:
         print('No picture for:', ', '.join(missing))
@@ -111,4 +135,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    feet_only() if '--feet-only' in sys.argv else main()

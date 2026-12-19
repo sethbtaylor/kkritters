@@ -20,6 +20,7 @@ import { ParkPage } from './pages/ParkPage.tsx';
 import { TownPage } from './pages/TownPage.tsx';
 import { PlacePage } from './pages/PlacePage.tsx';
 import { WorldPage } from './pages/WorldPage.tsx';
+import { FashionShowPage } from './pages/FashionShowPage.tsx';
 import { STORES } from './lib/stores.ts';
 import { WheelPage } from './pages/WheelPage.tsx';
 
@@ -49,6 +50,7 @@ export function App() {
         <Route path="/town/:placeId" element={<PlacePage />} />
         {/* The new big world map, a test page until it replaces /town. */}
         <Route path="/world" element={<WorldPage />} />
+        <Route path="/fashion" element={<FashionShowPage />} />
         {/* Everything else (shops, garage, park, post office, arcade, adoption) is a place on the town street. */}
         <Route path="/park" element={<Navigate to="/town/park" replace />} />
         <Route path="/park/:userId" element={<ParkPage />} />

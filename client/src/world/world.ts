@@ -11,6 +11,10 @@ export interface SpriteInfo {
   /** Where the sprite touches the ground, in its own pixels. */
   ax: number;
   ay: number;
+  /** Measured from the picture: its base's [left, right] (from the anchor) and its height above the ground. */
+  foot?: [number, number, number] | null;
+  /** A picture that isn't one of the imported map sprites (a building the game added). */
+  src?: string;
 }
 
 export interface WorldObject {
@@ -55,6 +59,7 @@ export type WorldAction =
   | { kind: 'place'; placeId: string }
   | { kind: 'link'; to: string; label: string }
   | { kind: 'friends' }
+  | { kind: 'wheel' }
   | { kind: 'soon'; text: string };
 
 /** Buildings that already have insides in the game: object id -> place id (town/places.ts). */
@@ -102,27 +107,36 @@ const NEW_PLACES: Record<string, string> = {
   balloon: 'Hot Air Balloon',
 };
 
-const HOMES = new Set(['house', 'court', 'townhouses']);
+/** Maple Hollow's lots: each one holds a player's home (or a for-sale sign). Drawn by the page. */
+const LOT_IDS = new Set(['house', 'court', 'townhouses', 'plot-sign']);
+const isLot = (o: WorldObject) => o.zone === 'Maple Hollow' && LOT_IDS.has(o.id);
 
 /** What an object does when you walk up to it, or null for scenery. */
 export function actionOf(o: WorldObject): WorldAction | null {
   if (PLACES[o.id]) return { kind: 'place', placeId: PLACES[o.id]! };
+  if (o.id === 'fashion') return { kind: 'link', to: '/fashion', label: 'Go inside the Fashion Show' };
   if (o.id === 'surf-shack') return { kind: 'link', to: '/games/wave_rider', label: 'Surf at the Surf Shack' };
   if (o.id === 'lodge') return { kind: 'link', to: '/games/snowy_slopes', label: 'Hit the slopes at the Ski Lodge' };
   if (o.id === 'sports-arch') return { kind: 'link', to: '/games/pet_soccer', label: 'Play soccer' };
   if (o.id === 'easel') return { kind: 'link', to: '/town/park', label: 'Paint at the park easel' };
   if (o.id === 'board') return { kind: 'friends' };
-  if (HOMES.has(o.id)) return { kind: 'soon', text: "Players' homes are moving to Maple Hollow soon!" };
-  if (o.id === 'plot-sign') return { kind: 'soon', text: 'An empty lot. Homes are coming to Maple Hollow soon!' };
+  if (o.id === 'ferris-wheel') return { kind: 'wheel' };
+  if (isLot(o)) return null; // the page handles home lots
   if (NEW_PLACES[o.id]) return { kind: 'soon', text: `The ${NEW_PLACES[o.id]} is coming soon!` };
   return null;
 }
 
 export const newPlaceName = (id: string) => NEW_PLACES[id];
 
-/** Things you can't walk through: the lower part of each building (you can walk behind the roof). */
-const SOLID_MIN_WIDTH = 120;
-const NOT_SOLID = new Set(['umbrella', 'sandcastle', 'fossil-dig', 'board', 'easel', 'bench', 'tree-apple', 'flowers']);
+/** Things you can't walk through: each building and prop's base. A pet's feet are one point, so
+ * the base is widened by half a pet, so its body never pokes into a wall. How far back the solid
+ * part reaches goes with how wide the base is (a fountain or a shop is as deep as it is wide,
+ * roughly; a tree is only its trunk), so you can walk behind something but never stand inside it. */
+const CRITTER_SPRITES = new Set(['sheep']);
+const SOLID_MIN_BASE = 30;
+export const PET_HALF_WIDTH = 24;
+const NOT_SOLID = new Set(['umbrella', 'sandcastle', 'fossil-dig', 'flowers']);
+export const solidDepth = (baseWidth: number) => Math.max(20, Math.min(130, baseWidth * 0.45));
 
 export interface Footprint {
   x1: number;
@@ -143,7 +157,18 @@ export interface Drawable {
 }
 
 /** Everything the page needs, worked out once: a grid of drawables for fast "what's on screen". */
+/** Buildings the game adds to the imported map (kept here so re-importing the map keeps them). */
+const EXTRA_SPRITES: Record<string, SpriteInfo> = {
+  fashion: { w: 280, h: 224, ax: 140, ay: 220, foot: [-128, 128, 214], src: '/assets/ui/world-fashion.svg' },
+};
+const EXTRA_OBJECTS: WorldObject[] = [{ id: 'fashion', x: 7760, y: 3582, zone: 'Town Square', name: 'Fashion Show' }];
+
+/** The picture for a sprite id. */
+export const spriteUrl = (data: WorldData, id: string) => data.sprites[id]?.src ?? `${WORLD_BASE}/sprites/${id}.webp`;
+
 export function prepareWorld(data: WorldData) {
+  Object.assign(data.sprites, EXTRA_SPRITES);
+  for (const o of EXTRA_OBJECTS) if (!data.objects.some((x) => x.id === o.id)) data.objects.push(o);
   const [W, H] = data.size;
   const cols = Math.ceil(W / BUCKET);
   const rows = Math.ceil(H / BUCKET);
@@ -153,17 +178,27 @@ export function prepareWorld(data: WorldData) {
     const r = Math.max(0, Math.min(rows - 1, Math.floor(d.y / BUCKET)));
     buckets[r * cols + c]!.push(d);
   };
-  for (const [sprite, x, y, scale] of data.scenery) if (data.sprites[sprite]) add({ sprite, x, y, scale });
+  /** The map's farm animals are drawn by the page as KKritters' own Puffhens. */
+  const critters: { x: number; y: number }[] = [];
+  for (const [sprite, x, y, scale] of data.scenery) {
+    if (CRITTER_SPRITES.has(sprite)) critters.push({ x, y });
+    else if (EXTRA_OBJECTS.some((o) => Math.abs(x - o.x) < EXTRA_SPRITES[o.id]!.w / 2 + 30 && y > o.y - 120 && y < o.y + 60)) continue;
+    else if (data.sprites[sprite]) add({ sprite, x, y, scale });
+  }
   const footprints: Footprint[] = [];
+  const lots: { x: number; y: number }[] = [];
   data.objects.forEach((o, i) => {
     if (o.id.startsWith('npc:')) return;
+    if (isLot(o)) {
+      lots.push({ x: o.x, y: o.y });
+      return;
+    }
     const s = data.sprites[o.id];
     if (!s) return;
     add({ sprite: o.id, x: o.x, y: o.y, scale: 1, object: i });
-    const w = s.w - 24;
-    if (w >= SOLID_MIN_WIDTH && !NOT_SOLID.has(o.id)) {
-      const depth = Math.min(110, (s.ay - 4) * 0.45);
-      footprints.push({ x1: o.x - w / 2 + 14, x2: o.x + w / 2 - 14, y1: o.y - depth, y2: o.y - 4 });
+    const [left, right] = s.foot ?? [-(s.w - 24) / 2, (s.w - 24) / 2];
+    if (right - left >= SOLID_MIN_BASE && !NOT_SOLID.has(o.id)) {
+      footprints.push({ x1: o.x + left - PET_HALF_WIDTH, x2: o.x + right + PET_HALF_WIDTH, y1: o.y - solidDepth(right - left), y2: o.y - 2 });
     }
   });
 
@@ -180,10 +215,14 @@ export function prepareWorld(data: WorldData) {
 
   const nearBridge = (x: number, y: number) => data.bridges.some(([bx, by]) => (bx - x) ** 2 + (by - y) ** 2 < 120 * 120);
   const half = data.riverWidth / 2 + 6;
+  /** Homes on the lots change with who lives there, so the page sets their footprints. */
+  let homeFootprints: Footprint[] = [];
+  const inBounds = (x: number, y: number) => x >= 20 && y >= 40 && x <= W - 20 && y <= H - 10;
   /** Can a pet stand here? */
   const walkable = (x: number, y: number) => {
-    if (x < 20 || y < 40 || x > W - 20 || y > H - 10) return false;
+    if (!inBounds(x, y)) return false;
     for (const f of footprints) if (x > f.x1 && x < f.x2 && y > f.y1 && y < f.y2) return false;
+    for (const f of homeFootprints) if (x > f.x1 && x < f.x2 && y > f.y1 && y < f.y2) return false;
     for (const poly of data.water) if (inPolygon(x, y, poly)) return false;
     if (!nearBridge(x, y)) for (const line of data.rivers) if (nearLine(x, y, line, half)) return false;
     return true;
@@ -203,8 +242,39 @@ export function prepareWorld(data: WorldData) {
     return best.name;
   };
 
-  return { data, width: W, height: H, visible, walkable, zoneAt, footprints };
+  /** The existing place whose door you're standing at, if any (Pizza Delivery's targets). */
+  const placeObjects = data.objects.flatMap((o) => (PLACES[o.id] && data.sprites[o.id] ? [{ o, placeId: PLACES[o.id]!, w: data.sprites[o.id]!.w - 24 }] : []));
+  const placeDoorAt = (x: number, y: number) => placeObjects.find((p) => nearDoor(p.o, p.w, x, y))?.placeId ?? null;
+  const placeSpot = (placeId: string) => placeObjects.find((p) => p.placeId === placeId)?.o ?? null;
+
+  const wheelObject = data.objects.find((o) => o.id === 'ferris-wheel');
+  const ferris = wheelObject ? { x: wheelObject.x, y: wheelObject.y, hubX: wheelObject.x, hubY: wheelObject.y - FERRIS_HUB_ABOVE, radius: FERRIS_RADIUS } : null;
+
+  return {
+    data,
+    width: W,
+    height: H,
+    visible,
+    walkable,
+    inBounds,
+    zoneAt,
+    footprints,
+    lots,
+    critters,
+    ferris,
+    placeDoorAt,
+    placeSpot,
+    setHomeFootprints: (f: Footprint[]) => (homeFootprints = f),
+  };
 }
+
+/** The Ferris wheel picture's hub is this far above its base, and the seats hang this far out. */
+const FERRIS_HUB_ABOVE = 252;
+const FERRIS_RADIUS = 198;
+
+/** Standing in front of a building's door (w = its width). */
+export const nearDoor = (o: { x: number; y: number }, w: number, x: number, y: number) =>
+  Math.abs(x - o.x) < Math.max(70, w * 0.4) && y - o.y > -12 && y - o.y < 110;
 
 export type PreparedWorld = ReturnType<typeof prepareWorld>;
 

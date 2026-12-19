@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { gamesApi, useCatalogLookup, useGamesProgress } from '../api/hooks.ts';
-import { townMemory } from '../town/memory.ts';
+import { outsidePath, townMemory } from '../town/memory.ts';
 import { useToast } from './Toast.tsx';
 import { Coins, Loading } from './ui.tsx';
 
@@ -23,7 +23,7 @@ export function DeliveryStart() {
     try {
       const round = await gamesApi.start('pizza_delivery');
       townMemory.pendingDelivery = { sessionId: round.sessionId };
-      navigate('/town');
+      navigate(outsidePath());
     } catch (err) {
       toast((err as Error).message, 'error');
       setStarting(false);

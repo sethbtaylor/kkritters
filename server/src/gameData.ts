@@ -5,6 +5,7 @@ import path from 'node:path';
 import { z } from 'zod';
 import {
   challengesSchema,
+  CLOTHING_SLOTS,
   colorSchema,
   gameConfigSchema,
   healthSchema,
@@ -14,6 +15,7 @@ import {
   jobsSchema,
   minigameSchema,
   paintingSchema,
+  fashionSchema,
   roomTypeSchema,
   socialSchema,
   speciesSchema,
@@ -30,6 +32,7 @@ import {
   type JobsConfig,
   type Minigame,
   type PaintingConfig,
+  type FashionConfig,
   type RoomType,
   type SocialConfig,
   type Species,
@@ -56,6 +59,7 @@ export interface GameData {
   homes: Home[];
   jobs: JobsConfig;
   painting: PaintingConfig;
+  fashion: FashionConfig;
   challenges: Challenge[];
   speciesById: Map<string, Species>;
   colorsById: Map<string, Color>;
@@ -111,6 +115,7 @@ export function loadGameData(dir = DATA_DIR): GameData {
   const homes = readJson(dir, 'homes.json', z.array(homeSchema).min(1));
   const jobs = readJson(dir, 'jobs.json', jobsSchema);
   const painting = readJson(dir, 'painting.json', paintingSchema);
+  const fashion = readJson(dir, 'fashion.json', fashionSchema);
   const challenges = readJson(dir, 'challenges.json', challengesSchema);
 
   const problems: string[] = [];
@@ -213,6 +218,29 @@ export function loadGameData(dir = DATA_DIR): GameData {
     }
   }
 
+  // Fashion Show: themes may only list clothes, and need something for every slot.
+  const fashionThemes = new Set<string>();
+  for (const theme of fashion.themes) {
+    if (fashionThemes.has(theme.id)) problems.push(`fashion.json: theme "${theme.id}" is listed twice`);
+    fashionThemes.add(theme.id);
+    const slots = new Set<string>();
+    for (const itemId of theme.itemIds) {
+      const item = itemsById.get(itemId);
+      if (!item || item.category !== 'clothing') problems.push(`fashion.json: "${theme.id}" lists "${itemId}", which isn't clothing`);
+      else slots.add(item.slot);
+    }
+    for (const slot of CLOTHING_SLOTS) if (!slots.has(slot)) problems.push(`fashion.json: "${theme.id}" has nothing for the ${slot} slot`);
+  }
+  for (const model of fashion.npcModels) {
+    const sp = speciesById.get(model.speciesId);
+    if (!sp) problems.push(`fashion.json: model "${model.name}" is an unknown species "${model.speciesId}"`);
+    else if (!colorsById.has(model.colorId) || (sp.colorIds && !sp.colorIds.includes(model.colorId))) {
+      problems.push(`fashion.json: model "${model.name}" can't be the color "${model.colorId}"`);
+    }
+  }
+  if (fashion.npcModels.length < fashion.models - 1) problems.push('fashion.json: needs at least models - 1 npcModels to fill a show');
+  if (fashion.runway.goodMs <= fashion.runway.perfectMs) problems.push('fashion.json: runway.goodMs must be more than perfectMs');
+
   if (problems.length) throw new GameDataError(problems.join('\n'));
   return {
     config,
@@ -230,6 +258,7 @@ export function loadGameData(dir = DATA_DIR): GameData {
     homes,
     jobs,
     painting,
+    fashion,
     challenges,
     colorsById,
     speciesById,

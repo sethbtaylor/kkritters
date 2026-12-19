@@ -1,0 +1,48 @@
+{
+  "maxPlayers": 4,
+  "models": 4,
+  "lobbySeconds": 30,
+  "dressSeconds": 60,
+  "runwaySeconds": 40,
+  "resultsSeconds": 30,
+  "judging": { "onTheme": 10, "offTheme": 2, "fullOutfit": 4, "perfectTheme": 6 },
+  "runway": {
+    "bpm": 96,
+    "leadBeats": 4,
+    "steps": ["L", "R", "L", "R", "L", "R", "L", "R", "P", "T", "L", "R", "L", "R", "L", "R", "L", "R"],
+    "perfectMs": 110,
+    "goodMs": 230,
+    "perfectPoints": 2,
+    "goodPoints": 1,
+    "poseMultiplier": 3,
+    "flawlessBonus": 2,
+    "stumblePenalty": 1
+  },
+  "placeCoins": [60, 40, 25, 15],
+  "dailyCap": 200,
+  "npcModels": [
+    { "name": "Velvet", "speciesId": "fox", "colorId": "silver", "skill": 0.8 },
+    { "name": "Bijou", "speciesId": "dog_poodle", "colorId": "snow", "skill": 0.7 },
+    { "name": "Sprocket", "speciesId": "dog_corgi", "colorId": "golden", "skill": 0.45 },
+    { "name": "Lulu", "speciesId": "bunny", "colorId": "lilac", "skill": 0.6 },
+    { "name": "Marbles", "speciesId": "panda", "colorId": "charcoal", "skill": 0.35 },
+    { "name": "Ripple", "speciesId": "frog", "colorId": "leaf", "skill": 0.55 },
+    { "name": "Duchess", "speciesId": "cat", "colorId": "cream", "skill": 0.75 },
+    { "name": "Pebbles", "speciesId": "penguin", "colorId": "sky", "skill": 0.5 }
+  ],
+  "themes": [
+    { "id": "beach", "name": "Beach Day", "prompt": "Sun, sand and splashing waves! Dress for a day at the beach.", "itemIds": ["clothing.straw_sunhat", "clothing.beach_bucket_hat", "clothing.sailor_shirt", "clothing.tropical_shirt", "clothing.flip_flops"] },
+    { "id": "snow", "name": "Snow Day", "prompt": "Brrr! It's snowing. Bundle up warm and cozy.", "itemIds": ["clothing.cozy_beanie", "clothing.pompom_earmuffs", "clothing.stripy_sweater", "clothing.snowflake_sweater", "clothing.puffy_snow_jacket", "clothing.snow_boots", "clothing.trail_boots"] },
+    { "id": "royal", "name": "Royal Ball", "prompt": "You're invited to the palace! Dress your fanciest.", "itemIds": ["clothing.sparkle_crown", "clothing.fancy_top_hat", "clothing.twirly_tutu", "clothing.tuxedo_jacket", "clothing.sparkle_shoes", "clothing.ballet_slippers"] },
+    { "id": "space", "name": "Space Explorer", "prompt": "3, 2, 1, blast off! Dress for a trip to the stars.", "itemIds": ["clothing.stargazer_hat", "clothing.propeller_beanie", "clothing.space_suit", "clothing.starry_pajamas", "clothing.moon_boots"] },
+    { "id": "garden", "name": "Garden Party", "prompt": "Flowers are blooming! Dress for tea in the garden.", "itemIds": ["clothing.daisy_crown", "clothing.strawberry_beret", "clothing.straw_sunhat", "clothing.garden_overalls", "clothing.ladybug_dress", "clothing.flip_flops", "clothing.froggy_boots"] },
+    { "id": "rainy", "name": "Rainy Day", "prompt": "Pitter-patter! Dress to splash in every puddle.", "itemIds": ["clothing.froggy_cap", "clothing.beach_bucket_hat", "clothing.puddle_raincoat", "clothing.splashy_boots", "clothing.froggy_boots"] },
+    { "id": "pajamas", "name": "Pajama Party", "prompt": "Sleepover time! Dress for pillow forts and bedtime stories.", "itemIds": ["clothing.cozy_beanie", "clothing.stargazer_hat", "clothing.starry_pajamas", "clothing.cloud_slippers", "clothing.bunny_slippers"] },
+    { "id": "ranch", "name": "Ranch Roundup", "prompt": "Yee-haw! Dress for a day of chores on the ranch.", "itemIds": ["clothing.ranch_hat", "clothing.ranch_vest", "clothing.garden_overalls", "clothing.ranch_boots", "clothing.trail_boots"] },
+    { "id": "knights", "name": "Brave Heroes", "prompt": "Save the day! Dress like a brave knight or hero.", "itemIds": ["clothing.knight_helmet", "clothing.pirate_tricorn", "clothing.knight_tunic", "clothing.hero_suit", "clothing.knight_boots"] },
+    { "id": "birthday", "name": "Birthday Bash", "prompt": "Balloons and cake! Dress for the best party ever.", "itemIds": ["clothing.party_cone", "clothing.propeller_beanie", "clothing.rainbow_hoodie", "clothing.candy_stripe_shirt", "clothing.twirly_tutu", "clothing.sparkle_shoes", "clothing.roller_skates"] },
+    { "id": "chef", "name": "Top Chef", "prompt": "Order up! Dress like the best cook in KKritters.", "itemIds": ["clothing.chef_toque", "clothing.soda_paper_cap", "clothing.chef_coat", "clothing.pizza_apron", "clothing.saddle_shoes"] },
+    { "id": "bugs", "name": "Buzzy Bugs", "prompt": "Buzz, flutter, hop! Dress like your favorite little critter.", "itemIds": ["clothing.bee_antennae", "clothing.froggy_cap", "clothing.bee_sweater", "clothing.ladybug_dress", "clothing.bee_booties", "clothing.froggy_boots"] },
+    { "id": "sporty", "name": "Sporty Star", "prompt": "On your marks! Dress for a big day of games and races.", "itemIds": ["clothing.clever_cap", "clothing.acorn_cap", "clothing.rainbow_hoodie", "clothing.hero_suit", "clothing.zoomy_sneakers", "clothing.roller_skates"] }
+  ]
+}

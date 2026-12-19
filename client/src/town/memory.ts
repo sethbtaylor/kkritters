@@ -25,7 +25,7 @@ export const townMemory: {
   pendingDelivery: { sessionId: string } | null;
   /** Set while you're exploring the new world map (/world test page): where you stood, so
    *  leaving a building or game takes you back there instead of the grid town. */
-  world: { x: number; y: number } | null;
+  world: { x: number; y: number; ride?: { x: number; y: number; vehicleId: string }; driving?: boolean } | null;
 } = {
   petId: null,
   rideId: null,

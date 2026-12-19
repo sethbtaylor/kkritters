@@ -30,6 +30,16 @@ describe('town moves', () => {
     expect(readMove('hello')).toBeNull();
   });
 
+  it('uses world pixels on the world map, with rides and Ferris seats like the street', () => {
+    expect(readMove({ area: 'world', petId: 'p1', x: 6144.25, y: 3950, facing: 1, moving: true, rideId: 'acorn-scooter', alt: 1.4 })).toMatchObject({
+      x: 6144.25,
+      y: 3950,
+      rideId: 'acorn-scooter',
+      alt: 1.4,
+    });
+    expect(readMove({ area: 'world', petId: 'p1', x: 99999, y: -3, seat: 2 })).toMatchObject({ x: 12288, y: 0, seat: 2, rideId: null });
+  });
+
   it('keeps the tab that moved last, so closing an old tab does not hide you', () => {
     const p = new TownPresence();
     const pet = { speciesId: 'cat', colorId: 'ginger', outfit: {} };

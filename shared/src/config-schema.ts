@@ -526,3 +526,73 @@ export type Job = z.infer<typeof jobSchema>;
 export type JobsConfig = z.infer<typeof jobsSchema>;
 export type PaintingConfig = z.infer<typeof paintingSchema>;
 export type Challenge = z.infer<typeof challengeSchema>;
+
+/** Runway moves: left foot, right foot, strike a pose, turn around. */
+export const RUNWAY_MOVES = ['L', 'R', 'P', 'T'] as const;
+export type RunwayMove = (typeof RUNWAY_MOVES)[number];
+
+/** The Fashion Show (fashion.json): dress up for a theme, walk the runway, the judges score it. */
+export const fashionSchema = z.strictObject({
+  /** Real players in one show; NPC models fill the rest of the line-up. */
+  maxPlayers: z.number().int().min(1).max(8),
+  /** How many models walk in every show (players + NPCs). */
+  models: z.number().int().min(2).max(8),
+  /** Waiting for more players after the first one walks in (the first player can start sooner). */
+  lobbySeconds: z.number().int().min(5).max(180),
+  dressSeconds: z.number().int().min(15).max(300),
+  runwaySeconds: z.number().int().min(15).max(120),
+  resultsSeconds: z.number().int().min(5).max(90),
+  judging: z.strictObject({
+    /** For each piece that fits the theme. */
+    onTheme: z.number().int().min(0),
+    /** For each piece that doesn't (you still dressed up!). */
+    offTheme: z.number().int().min(0),
+    /** Wearing a hat, a top and shoes. */
+    fullOutfit: z.number().int().min(0),
+    /** All three pieces fit the theme. */
+    perfectTheme: z.number().int().min(0),
+  }),
+  runway: z.strictObject({
+    bpm: z.number().int().min(60).max(160),
+    /** Count-in beats before the first step. */
+    leadBeats: z.number().int().min(1).max(8),
+    /** One move per beat. */
+    steps: z.array(z.enum(RUNWAY_MOVES)).min(4).max(40),
+    perfectMs: z.number().int().min(20).max(300),
+    goodMs: z.number().int().min(40).max(400),
+    perfectPoints: z.number().int().min(0),
+    goodPoints: z.number().int().min(0),
+    /** The pose counts this many times over. */
+    poseMultiplier: z.number().int().min(1).max(5),
+    /** Every beat hit, no slips. */
+    flawlessBonus: z.number().int().min(0),
+    /** Taken off for a key pressed on no beat at all. */
+    stumblePenalty: z.number().int().min(0),
+  }),
+  /** Coins by finishing place (1st, 2nd, ...); places past the end get the last amount. */
+  placeCoins: z.array(z.number().int().min(0)).min(1).max(8),
+  dailyCap: z.number().int().min(0),
+  npcModels: z
+    .array(
+      z.strictObject({
+        name: z.string().min(2).max(24),
+        speciesId: idSchema,
+        colorId: idSchema,
+        /** 0..1: how often they pick pieces that fit the theme, and how well they walk. */
+        skill: z.number().min(0).max(1),
+      }),
+    )
+    .min(1),
+  themes: z
+    .array(
+      z.strictObject({
+        id: idSchema,
+        name: z.string().min(2).max(40),
+        prompt: z.string().min(5).max(160),
+        /** Clothes that fit this theme. Needs at least one hat, top and pair of shoes. */
+        itemIds: z.array(idSchema).min(3),
+      }),
+    )
+    .min(2),
+});
+export type FashionConfig = z.infer<typeof fashionSchema>;
