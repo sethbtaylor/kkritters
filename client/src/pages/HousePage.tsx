@@ -151,7 +151,7 @@ export function HousePage() {
 
   return (
     <>
-      <Link to="/town" className="back-link">
+      <Link to="/world" className="back-link">
         <BackIcon size={18} /> Back outside
       </Link>
       <section className="page-head">

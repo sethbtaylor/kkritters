@@ -43,7 +43,7 @@ export function App() {
         <Route path="/register" element={<RegisterPage />} />
       </Route>
       <Route element={<RequireAuth />}>
-        <Route path="/" element={<Navigate to="/town" replace />} />
+        <Route path="/" element={<Navigate to="/world" replace />} />
         <Route path="/adopt" element={<AdoptPage />} />
         <Route path="/pets/:petId" element={<PetPage />} />
         <Route path="/house" element={<HousePage />} />
@@ -57,7 +57,7 @@ export function App() {
         {/* Everything else (shops, garage, park, post office, arcade, adoption) is a place on the town street. */}
         <Route path="/park" element={<Navigate to="/town/park" replace />} />
         <Route path="/park/:userId" element={<ParkPage />} />
-        <Route path="/stores" element={<Navigate to="/town" replace />} />
+        <Route path="/stores" element={<Navigate to="/world" replace />} />
         <Route path="/shop" element={<ShopRedirect />} />
         <Route path="/garage" element={<Navigate to="/town/ride_shop" replace />} />
         <Route path="/town/garage" element={<Navigate to="/town/ride_shop" replace />} />
@@ -138,7 +138,7 @@ function ShopRedirect() {
   const [params] = useSearchParams();
   const tab = params.get('tab');
   const store = STORES.find((s) => s.id === params.get('store')) ?? STORES.find((s) => (s.categories as string[]).includes(tab ?? ''));
-  return <Navigate to={store ? `/town/${store.id}` : '/town'} replace />;
+  return <Navigate to={store ? `/town/${store.id}` : '/world'} replace />;
 }
 
 function PublicOnly() {

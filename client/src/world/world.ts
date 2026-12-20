@@ -61,10 +61,11 @@ export type WorldAction =
   | { kind: 'friends' }
   | { kind: 'wheel' }
   | { kind: 'farms' }
+  | { kind: 'easel' }
   | { kind: 'soon'; text: string };
 
 /** Buildings that already have insides in the game: object id -> place id (town/places.ts). */
-const PLACES: Record<string, string> = {
+export const PLACES: Record<string, string> = {
   ride: 'ride_shop',
   post: 'post_office',
   treat: 'treats',
@@ -120,7 +121,7 @@ export function actionOf(o: WorldObject): WorldAction | null {
   if (o.id === 'surf-shack') return { kind: 'link', to: '/games/wave_rider', label: 'Surf at the Surf Shack' };
   if (o.id === 'lodge') return { kind: 'link', to: '/games/snowy_slopes', label: 'Hit the slopes at the Ski Lodge' };
   if (o.id === 'sports-arch') return { kind: 'link', to: '/games/pet_soccer', label: 'Play soccer' };
-  if (o.id === 'easel') return { kind: 'link', to: '/town/park', label: 'Paint at the park easel' };
+  if (o.id === 'easel') return { kind: 'easel' };
   if (o.id === 'board') return { kind: 'friends' };
   if (o.id === 'ferris-wheel') return { kind: 'wheel' };
   if (isLot(o)) return null; // the page handles home lots

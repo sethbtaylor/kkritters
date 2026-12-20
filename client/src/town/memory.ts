@@ -36,8 +36,8 @@ export const townMemory: {
   world: null,
 };
 
-/** Where "outside" is: the world test map if that's where you came from, else the town. */
-export const outsidePath = () => (townMemory.world ? '/world' : '/town');
+/** Where "outside" is: the world map (the old grid town is only at /town now). */
+export const outsidePath = () => '/world';
 
 // Places' doors don't depend on the neighborhood, so a map without homes finds them.
 const someMap = () => buildTownMap({ homes: [], meId: null, hasGarage: false });

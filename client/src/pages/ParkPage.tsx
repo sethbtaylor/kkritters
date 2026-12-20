@@ -34,7 +34,7 @@ function VisitPage({ userId }: { userId: string }) {
   if (visit.error || !visit.data) {
     return (
       <>
-        <Link to="/town" className="back-link">
+        <Link to="/world" className="back-link">
           <BackIcon size={18} /> Back to town
         </Link>
         <ErrorBox error={visit.error ?? new Error("That home isn't available.")} />
@@ -65,7 +65,7 @@ function VisitPage({ userId }: { userId: string }) {
 
   return (
     <>
-      <Link to="/town" className="back-link">
+      <Link to="/world" className="back-link">
         <BackIcon size={18} /> Back to town
       </Link>
       <section className="page-head">

@@ -82,16 +82,16 @@ export function PlacePage() {
   const minigames = useMemo(() => catalog?.minigames.filter((g) => g.kind !== 'kitchen' && g.inTown), [catalog]);
   const place = useMemo(() => placeById(placeId, rideIds.length, minigames), [placeId, rideIds.length, minigames]);
 
-  if (!place) return <Navigate to="/town" replace />;
+  if (!place) return <Navigate to="/world" replace />;
   // The park is out on the town map now. Old links (and games' "Back to the Park") land there.
   if (place.id === 'park') {
     if (!townMemory.motion && townMemory.petId) arriveAt('park', townMemory.petId);
-    return <Navigate to="/town" replace />;
+    return <Navigate to="/world" replace />;
   }
   if (!catalog || pets.isLoading || garage.isLoading || (place.id === 'park' && players.isLoading)) return <Loading />;
   const error = pets.error ?? garage.error ?? (place.id === 'park' ? players.error : null);
   if (error) return <ErrorBox error={error} />;
-  if (!pets.data?.length) return <Navigate to="/town" replace />;
+  if (!pets.data?.length) return <Navigate to="/world" replace />;
   const pet = pets.data.find((p) => p.id === townMemory.petId) ?? pets.data[0]!;
 
   return (

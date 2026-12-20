@@ -14,6 +14,8 @@ import { BagContents } from '../components/BagContents.tsx';
 import { ChallengesContents } from '../components/ChallengesContents.tsx';
 import { ChatPanel } from '../components/Chat.tsx';
 import { FarmChooser } from '../components/FarmChooser.tsx';
+import { PaintEasel } from '../components/PaintEasel.tsx';
+import { usePaintStudio } from '../lib/painting.ts';
 import { FriendsPanel, PlayerCard } from '../components/Friends.tsx';
 import { BagIcon, HomeIcon, TownIcon, TrophyIcon } from '../components/Icons.tsx';
 import { Modal } from '../components/Modal.tsx';
@@ -26,7 +28,7 @@ import { leftPlaces, townMemory } from '../town/memory.ts';
 import { NPCS } from '../town/npcs.ts';
 import { placeById } from '../town/places.ts';
 import { makeArtCache, type ArtCache, type PetLook } from '../world/petArt.ts';
-import { actionOf, nearDoor, PET_HALF_WIDTH, prepareWorld, solidDepth, spriteUrl, useWorldData, WORLD_BASE, type PreparedWorld, type WorldAction, type WorldObject } from '../world/world.ts';
+import { actionOf, nearDoor, PET_HALF_WIDTH, PLACES, prepareWorld, solidDepth, spriteUrl, useWorldData, WORLD_BASE, type PreparedWorld, type WorldAction, type WorldObject } from '../world/world.ts';
 
 const WALK_SPEED = 300; // world px per second
 const RUN_FACTOR = 1.3;
@@ -131,7 +133,14 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
   const [near, setNear] = useState<Near | null>(null);
   const [ui, setUi] = useState({ driving: false, nearRide: false, canLand: true, riding: false });
   const [zone, setZone] = useState<{ name: string; at: number } | null>(null);
-  const [open, setOpen] = useState<'bag' | 'challenges' | 'friends' | 'farms' | null>(null);
+  const [open, setOpen] = useState<'bag' | 'challenges' | 'friends' | 'farms' | 'easel' | null>(null);
+  // The park easel: a live painting round with everyone at it (same as the old town's easel).
+  const studio = usePaintStudio(true);
+  const paintPhase = studio.state?.joined ? studio.state.phase : null;
+  const roundKey = paintPhase && paintPhase !== 'lobby' ? `${studio.state?.roundId}:${paintPhase}` : null;
+  useEffect(() => {
+    if (roundKey?.endsWith(':painting')) setOpen('easel');
+  }, [roundKey]);
   const [cardFor, setCardFor] = useState<string | null>(null);
   const cardPlayer = cardFor ? players.data?.find((p) => p.id === cardFor) : undefined;
   const actions = useRef({ teleport: (_x: number, _y: number) => {}, toggleRide: () => {}, getOff: () => {} });
@@ -235,6 +244,8 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
   const live = useRef(liveNow);
   live.current = liveNow;
 
+  // The building you just came out of (read before leftPlaces() clears it), to stand outside it.
+  const [cameFromPlace] = useState(() => townMemory.lastPlaceId);
   useEffect(() => {
     leftPlaces();
   }, []);
@@ -278,7 +289,15 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
 
     // ---- where you (and your ride) are ----
     const saved = townMemory.world;
-    const start = saved && world.walkable(saved.x, saved.y) ? { x: saved.x, y: saved.y } : findWalkable(world, TOWN_SQUARE.x, TOWN_SQUARE.y);
+    // Coming out of a building after a reload (nothing saved): stand outside that building.
+    const placeId = cameFromPlace;
+    const cameFrom = !saved && placeId ? world.data.objects.find((o) => PLACES[o.id] === placeId) : undefined;
+    const start =
+      saved && world.walkable(saved.x, saved.y)
+        ? { x: saved.x, y: saved.y }
+        : cameFrom
+          ? findWalkable(world, cameFrom.x, cameFrom.y + 70)
+          : findWalkable(world, TOWN_SQUARE.x, TOWN_SQUARE.y);
     const me = { ...start, facing: 1 as 1 | -1, moving: false, t: 0 };
     const car = { x: 0, y: 0, facing: 1 as 1 | -1, vx: 0, vy: 0, alt: 0, driving: false, vehicleId: null as string | null };
     const parkBeside = () => {
@@ -369,6 +388,7 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
       if (a.kind === 'place') leaveTo(`/town/${a.placeId}`);
       else if (a.kind === 'link') leaveTo(a.to);
       else if (a.kind === 'friends') setOpen('friends');
+      else if (a.kind === 'easel') setOpen('easel');
       else if (a.kind === 'farms') {
         remember();
         setOpen('farms');
@@ -385,6 +405,7 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
       if (a.kind === 'link') return a.label;
       if (a.kind === 'friends') return 'Look at the friend board';
       if (a.kind === 'farms') return 'Go into the farm fields';
+      if (a.kind === 'easel') return 'Paint at the park easel';
       if (a.kind === 'wheel') return 'Ride the Ferris wheel';
       return a.text;
     };
@@ -935,8 +956,8 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
     <div className="world-page">
       <section className="page-head town__head">
         <div>
-          <h1>The World (test)</h1>
-          <p>A first look at the new map. Your friends still see the old town until it's switched over.</p>
+          <h1>The World</h1>
+          <p>Explore, visit your friends, and find new places to play.</p>
         </div>
         {pets.length > 1 && (
           <div className="town__pets" role="group" aria-label="Who's going out?">
@@ -1044,7 +1065,19 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
       <p className="muted town__keys">
         Arrow keys or WASD to move (hold Shift to run), Space to go in or say hi, E to get in or out of your ride. Or tap where you want to go.
       </p>
+      {roundKey && open !== 'easel' && (
+        <div className="place__bar">
+          <button className="btn btn--sun" onClick={() => setOpen('easel')}>
+            {paintPhase === 'painting' ? 'Back to your painting!' : paintPhase === 'voting' ? 'Time to vote!' : 'See who won the painting round'}
+          </button>
+        </div>
+      )}
       <ChatPanel chat={chat} meId={meId} />
+      {open === 'easel' && (
+        <Modal wide title="The easel" onClose={() => setOpen(null)}>
+          <PaintEasel studio={studio} meId={meId ?? ''} />
+        </Modal>
+      )}
 
       {open === 'bag' && (
         <Modal wide title="Your bag" onClose={() => setOpen(null)}>

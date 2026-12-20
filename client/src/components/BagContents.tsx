@@ -112,7 +112,7 @@ export function BagContents({ onNavigate }: { onNavigate?: () => void }) {
     return (
       <div className="card empty empty--big">
         <p>Your bag is empty. Time for a shopping trip!</p>
-        <Link to="/town" className="btn btn--sun" onClick={onNavigate}>
+        <Link to="/world" className="btn btn--sun" onClick={onNavigate}>
           Head into town
         </Link>
       </div>

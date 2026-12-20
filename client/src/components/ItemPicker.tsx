@@ -33,7 +33,7 @@ export function ItemPicker({ title, filter, emptyMessage, consumable, busy, onPi
       ) : choices.length === 0 ? (
         <div className="empty">
           <p>{emptyMessage}</p>
-          <Link to="/town" className="btn btn--sun">
+          <Link to="/world" className="btn btn--sun">
             Go shopping in town
           </Link>
         </div>
