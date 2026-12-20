@@ -17,7 +17,6 @@ import { LoginPage, RegisterPage } from './pages/AuthPages.tsx';
 import { NotFoundPage } from './pages/NotFoundPage.tsx';
 import { PetPage } from './pages/PetPage.tsx';
 import { ParkPage } from './pages/ParkPage.tsx';
-import { TownPage } from './pages/TownPage.tsx';
 import { PlacePage } from './pages/PlacePage.tsx';
 import { WorldPage } from './pages/WorldPage.tsx';
 import { FashionShowPage } from './pages/FashionShowPage.tsx';
@@ -47,7 +46,7 @@ export function App() {
         <Route path="/adopt" element={<AdoptPage />} />
         <Route path="/pets/:petId" element={<PetPage />} />
         <Route path="/house" element={<HousePage />} />
-        <Route path="/town" element={<TownPage />} />
+        <Route path="/town" element={<Navigate to="/world" replace />} />
         <Route path="/town/:placeId" element={<PlacePage />} />
         {/* The new big world map, a test page until it replaces /town. */}
         <Route path="/world" element={<WorldPage />} />

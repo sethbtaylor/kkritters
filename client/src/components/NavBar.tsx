@@ -34,7 +34,7 @@ export function NavBar({ onOpenGuide }: { onOpenGuide: () => void }) {
         >
           <GuideIcon size={24} />
         </button>
-        <NavLink to="/world" className="navbar__brand" aria-label="Town">
+        <NavLink to="/world" className="navbar__brand" aria-label="The World">
           <Logo />
           {unread > 0 && (
             <span

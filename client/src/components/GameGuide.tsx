@@ -138,6 +138,7 @@ const SECTIONS: Section[] = [
     tips: [
       <><b>Pet Soccer:</b> score goals against the computer, or challenge a friend to a match.</>,
       <><b>Treat Match</b>, <b>Garden Dash</b> and <b>Animal Trivia</b> are quick rounds for coins.</>,
+      <>Surf at the <b>Surf Shack</b> on the beach, or ski and snowboard at the <b>Ski Lodge</b>.</>,
       <>Each game has a daily coin limit, so try them all!</>,
       <>Spin the <b>Daily Spin</b> once a day for a prize.</>,
     ],
@@ -152,7 +153,9 @@ const SECTIONS: Section[] = [
       <>Ride the <b>Ferris wheel</b> in the park.</>,
       <>Paint a picture at the <b>easel</b> in the park.</>,
       <>Walk along the <b>beach</b>, or zoom around on a ride from the Ride Shop.</>,
-      <>Friends' homes are on the <b>neighborhood</b> streets. Walk up to one to visit and look around inside.</>,
+      <>Friends' homes are on the lots in <b>Maple Hollow</b>. Walk up to one to visit and look around inside.</>,
+      <>Go through the <b>Farm Fields</b> gate in Sunny Acres to buy your own farm: plant rows, water them every hour, and build pens and barns for Puffhens.</>,
+      <>Dress up for a theme and walk the runway at the <b>Fashion Show</b>.</>,
     ],
   },
   {
@@ -164,7 +167,7 @@ const SECTIONS: Section[] = [
     tips: [
       <>Find friends on the <b>friend board</b> in the park.</>,
       <>At the <b>Post Office</b>, send notes and gifts, or trade items with a friend.</>,
-      <>A number on the Town button means something new arrived for you.</>,
+      <>A number on the KKritters button means something new arrived for you.</>,
       <>Be kind! Everyone here is playing for fun.</>,
     ],
   },

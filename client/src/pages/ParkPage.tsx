@@ -35,7 +35,7 @@ function VisitPage({ userId }: { userId: string }) {
     return (
       <>
         <Link to="/world" className="back-link">
-          <BackIcon size={18} /> Back to town
+          <BackIcon size={18} /> Back outside
         </Link>
         <ErrorBox error={visit.error ?? new Error("That home isn't available.")} />
       </>
@@ -66,7 +66,7 @@ function VisitPage({ userId }: { userId: string }) {
   return (
     <>
       <Link to="/world" className="back-link">
-        <BackIcon size={18} /> Back to town
+        <BackIcon size={18} /> Back outside
       </Link>
       <section className="page-head">
         <h1>{player.displayName}'s home</h1>
