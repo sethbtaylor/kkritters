@@ -38,6 +38,12 @@ model User {
   birthMonth       Int? // 1-12; month and day only (no year), set once
   birthDay         Int? // 1-31
   birthdayPaidYear Int? // the year the birthday bonus was last paid
+  // Farm field (Sunny Acres): how many row spots the plot has; 0 = no plot yet. Only services/farmField.ts.
+  farmRows         Int     @default(0)
+  farmFieldRows    FarmFieldRow[]
+  farmLand         Int     @default(0) // land size step (farmfield.json land[]); only services/farmField.ts
+  farmBuildings    FarmBuilding[]
+  farmAnimals      FarmAnimal[]
   wheelSpins       WheelSpin[]
   homes            UserHome[]
   friendshipsA     Friendship[] @relation("FriendA")
@@ -358,4 +364,50 @@ model GameSetting {
   key       String   @id
   value     String
   updatedAt DateTime @updatedAt
+}
+
+/// A row in a player's farm field. Made (tilled) by the player, then planted with seeds.
+/// It only grows while watered: each watering keeps it wet for an hour. Only services/farmField.ts.
+model FarmFieldRow {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  slot      Int
+  seedId    String? // null: tilled and empty
+  growthMs  Int       @default(0) // wet time grown, up to settledAt
+  settledAt DateTime? // when growthMs was last brought up to date (the last watering)
+  wetUntil  DateTime? // growing until then; dry (paused) after
+  plantedAt DateTime?
+
+  @@unique([userId, slot])
+}
+
+/// Something built on a player's farm (a pen, a barn, decorations), at a cell of the farm grid.
+/// Only services/farmField.ts.
+model FarmBuilding {
+  id        String       @id @default(cuid())
+  userId    String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  kind      String // farmfield.json buildings[].id
+  x         Int // top-left cell
+  y         Int
+  createdAt DateTime     @default(now())
+  animals   FarmAnimal[]
+
+  @@index([userId])
+}
+
+/// A Puffhen living in a pen or barn on a player's farm. Its next egg is ready layMinutes after
+/// `since`. Only services/farmField.ts.
+model FarmAnimal {
+  id         String       @id @default(cuid())
+  userId     String
+  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  buildingId String
+  building   FarmBuilding @relation(fields: [buildingId], references: [id], onDelete: Cascade)
+  itemId     String // an items.json item with a farmAnimal block
+  since      DateTime     @default(now())
+
+  @@index([userId])
+  @@index([buildingId])
 }

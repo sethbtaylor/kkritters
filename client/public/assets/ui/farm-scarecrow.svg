@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140">
+  <!-- A friendly scarecrow: straw hat, patched shirt, stick arms with straw tufts. Feet at y=134. -->
+  <ellipse cx="50" cy="134" rx="22" ry="5" fill="#2a2350" opacity=".14"/>
+  <g stroke="#3b3450" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M47 60 V133 h6 V60 Z" fill="#A9774F"/>
+    <path d="M8 66 H92 v6 H8 Z" fill="#A9774F"/>
+    <!-- straw at the hands -->
+    <path d="M8 69 l-7 -6 M8 69 l-8 2 M8 69 l-6 8" fill="none" stroke="#E9B949" stroke-width="3.4"/>
+    <path d="M92 69 l7 -6 M92 69 l8 2 M92 69 l6 8" fill="none" stroke="#E9B949" stroke-width="3.4"/>
+    <!-- shirt -->
+    <path d="M28 62 L50 58 L72 62 L76 76 L66 78 L68 104 H32 L34 78 L24 76 Z" fill="#E5484D"/>
+    <path d="M41 80 h12 v10 h-12 Z" fill="#FFD166" stroke-width="2.2"/>
+    <path d="M44 80 v10 M50 80 v10" stroke-width="1.4" opacity=".6"/>
+    <!-- straw at the hem -->
+    <path d="M34 104 l-3 9 M40 104 l-1 10 M46 104 l1 9 M54 104 l-1 10 M60 104 l2 9 M66 104 l3 9" fill="none" stroke="#E9B949" stroke-width="3.2"/>
+    <!-- head -->
+    <circle cx="50" cy="42" r="16" fill="#F2D49B"/>
+    <path d="M44 40 h.1 M56 40 h.1" stroke-width="4.6"/>
+    <path d="M43 48 q7 6 14 0" fill="none" stroke-width="2.4"/>
+    <!-- hat -->
+    <path d="M24 30 Q50 22 76 30 Q50 36 24 30 Z" fill="#E9B949"/>
+    <path d="M36 29 Q37 10 50 9 Q63 10 64 29 Q50 33 36 29 Z" fill="#E9B949"/>
+    <path d="M37 25 Q50 29 63 25" fill="none" stroke="#C65A3A" stroke-width="4"/>
+  </g>
+  <circle cx="44" cy="47" r="3" fill="#FF9EC4" opacity=".7"/><circle cx="56" cy="47" r="3" fill="#FF9EC4" opacity=".7"/>
+</svg>

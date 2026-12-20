@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 96">
+  <!-- Three stacked hay bales with twine. Bottom at y=90. -->
+  <ellipse cx="75" cy="90" rx="66" ry="6" fill="#2a2350" opacity=".14"/>
+  <g stroke="#3b3450" stroke-width="3" stroke-linejoin="round">
+    <rect x="8" y="50" width="66" height="38" rx="6" fill="#F2C94C"/>
+    <rect x="76" y="50" width="66" height="38" rx="6" fill="#F2C94C"/>
+    <rect x="42" y="14" width="66" height="38" rx="6" fill="#F7D774"/>
+  </g>
+  <g stroke="#D9A72E" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M14 60 h18 M40 66 h26 M16 76 h22 M46 80 h20 M82 60 h24 M112 68 h24 M84 78 h18 M110 80 h22"/>
+    <path d="M48 24 h22 M78 30 h24 M50 40 h18 M80 42 h20"/>
+  </g>
+  <g stroke="#B5642E" stroke-width="3">
+    <path d="M28 50 v38 M54 50 v38 M96 50 v38 M122 50 v38 M62 14 v38 M88 14 v38"/>
+  </g>
+</svg>

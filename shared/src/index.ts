@@ -7,3 +7,4 @@ export * from './soccer.ts';
 export * from './kitchen.ts';
 export * from './season.ts';
 export * from './doors.ts';
+export * from './farm.ts';

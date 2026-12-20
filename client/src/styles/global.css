@@ -5396,3 +5396,100 @@ img {
 .runway-pad__btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 .runway-pad__btn--P { background: var(--sun-light); }
 .runway-tally { margin: 0; }
+
+/* ---- Farm field ---- */
+/* ---- the farm level (pages/FarmFieldPage.tsx, farm/FarmArt.tsx) ---- */
+.farmlv { display: grid; gap: 10px; max-width: 1280px; margin: 0 auto; }
+.farmlv__head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.farmlv__head h1 { margin: 0; flex: 1; }
+.farmlv__wrap { position: relative; width: 100%; overflow: hidden; border: var(--outline); border-radius: var(--radius); box-shadow: var(--shadow-pop, 0 6px 0 var(--ink)); background: #8fcf6e; }
+.farmlv__stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; touch-action: none; user-select: none; }
+.farmlv__world { position: absolute; left: 0; top: 0; will-change: transform; }
+.farmlv__world > * { position: absolute; }
+.farmlv__meadow {
+  background-color: #8fcf6e;
+  background-image: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.12) 0 3px, transparent 4px), radial-gradient(circle at 70% 70%, rgba(42, 35, 80, 0.07) 0 3px, transparent 4px);
+  background-size: 48px 48px, 64px 64px;
+}
+.farmlv__land {
+  background-color: #a4dc82;
+  background-image: radial-gradient(circle at 25% 35%, rgba(255, 255, 255, 0.16) 0 3px, transparent 4px), radial-gradient(circle at 75% 80%, rgba(62, 140, 70, 0.16) 0 4px, transparent 5px);
+  background-size: 52px 52px, 72px 72px;
+}
+.farmlv__path { background: #e6c48e; border-radius: 0 40px 40px 0; box-shadow: inset 0 0 0 3px rgba(150, 105, 60, 0.25); }
+.farmlv__garden { border-radius: 22px; background: #c8a06e; border: 4px solid #8b5a44; box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.15); z-index: 1; }
+.farmlv__slot { z-index: 1; border-radius: 26px; display: flex; align-items: center; justify-content: center; }
+.farmlv__slot span { font-weight: 700; font-size: 0.95rem; color: rgba(42, 35, 80, 0.75); }
+.farmlv__slot.is-locked { background: rgba(164, 220, 130, 0.55); border: 3px dashed rgba(42, 35, 80, 0.3); }
+.farmlv__slot.is-empty { background: rgba(255, 255, 255, 0.22); border: 3px dashed rgba(42, 35, 80, 0.45); }
+.farmlv__slot.is-empty.is-near { background: rgba(255, 255, 255, 0.45); }
+.farmlv__slot.is-dirt { background: repeating-linear-gradient(0deg, #8b5a44 0 10px, #7a4e3b 10px 20px); border: 3px solid var(--ink); }
+.farmlv__slot.is-dry { background: repeating-linear-gradient(0deg, #c49a74 0 10px, #b88c66 10px 20px); }
+.farmlv__slot.is-wet { background: repeating-linear-gradient(0deg, #6e4535 0 10px, #5e3a2c 10px 20px); }
+.farmlv__slot.is-ready { box-shadow: 0 0 0 4px var(--sun); }
+.farmlv__plants { display: flex; justify-content: space-around; align-items: flex-end; width: 100%; height: 100%; padding: 0 10px 6px; transform: translateY(-14px); }
+.farmlv__meter { position: absolute; left: 50%; bottom: -12px; width: 110px; height: 10px; transform: translateX(-50%); border: 2px solid var(--ink); border-radius: 999px; background: #fff; overflow: hidden; }
+.farmlv__meter span { display: block; height: 100%; background: var(--mint); }
+.farmlv__thirsty {
+  position: absolute; right: -10px; top: -14px; width: 26px; height: 32px;
+  background: #5ec3f2; border: 2.5px solid var(--ink); border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  clip-path: polygon(50% 0, 100% 55%, 100% 100%, 0 100%, 0 55%);
+  animation: farm-thirsty 1.2s ease-in-out infinite;
+}
+.farmlv__yard {
+  border-radius: 10px;
+  background-color: #e6c48e;
+  background-image: radial-gradient(circle at 30% 40%, rgba(233, 185, 73, 0.55) 0 4px, transparent 5px), radial-gradient(circle at 70% 70%, rgba(139, 90, 68, 0.18) 0 3px, transparent 4px);
+  background-size: 34px 30px, 46px 40px;
+}
+.farmlv__pad { border-radius: 8px; pointer-events: none; }
+.farmlv__pad.is-ok { background: rgba(94, 211, 154, 0.35); outline: 3px dashed #2f9a68; }
+.farmlv__pad.is-bad { background: rgba(229, 72, 77, 0.3); outline: 3px dashed #c22d33; }
+.farmlv__me, .farmlv__walker, .farmlv__hen { width: 78px; height: 78px; }
+.farmlv__hen { width: 58px; height: 58px; transition: left 3.2s linear, top 3.2s linear; }
+.farmlv__walker { transition: left 0.12s linear, top 0.12s linear; }
+.farmlv__me.is-left .pet-avatar, .farmlv__walker.is-left .pet-avatar, .farmlv__hen.is-left .pet-avatar { transform: scaleX(-1); }
+.farmlv__me:not(.is-moving) .pet-avatar__body { animation: none; }
+.farmlv__name { position: absolute; left: 50%; top: -18px; transform: translateX(-50%); white-space: nowrap; padding: 1px 8px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; font-size: 0.8rem; font-weight: 700; }
+.farmlv__egg { position: absolute; right: -14px; bottom: -4px; padding: 0; border: 0; background: none; cursor: pointer; animation: farm-egg 1s ease-in-out infinite; }
+.farmlv__egg:disabled { cursor: default; }
+@keyframes farm-egg { 50% { transform: translateY(-5px); } }
+.farmlv__ring { z-index: 9000; border: 4px dashed var(--sun); border-radius: 18px; pointer-events: none; animation: farm-ring 1.4s ease-in-out infinite; }
+@keyframes farm-ring { 50% { opacity: 0.45; } }
+.farmlv__panel, .farmlv__banner {
+  position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); z-index: 20;
+  display: flex; align-items: center; gap: 16px; max-width: 92%; padding: 12px 16px;
+  border: var(--outline); border-radius: var(--radius); background: #fffdf7; box-shadow: 0 5px 0 var(--ink);
+}
+.farmlv__banner { bottom: auto; top: 14px; font-weight: 600; }
+.farmlv__banner b { color: #c22d33; }
+.farmlv__panel-text { display: grid; gap: 2px; min-width: 180px; }
+.farmlv__panel-text b { font-size: 1.15rem; }
+.farmlv__panel-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.farmlv__panel-btns .btn { white-space: nowrap; }
+.farmlv__hint { position: absolute; left: 12px; bottom: 10px; z-index: 20; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.85); font-size: 0.85rem; }
+.farmlv__shop { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.farmlv__card { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 12px; border: var(--outline); border-radius: var(--radius-sm); background: #fff8ec; text-align: center; }
+.farmlv__card img { height: 90px; max-width: 100%; object-fit: contain; }
+.farmlv__card button { margin-top: auto; }
+.farmlv__land-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; }
+.farmlv__hens { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.farmlv__hen-card { display: grid; justify-items: center; gap: 4px; padding: 10px; border: var(--outline); border-radius: var(--radius-sm); background: #fff8ec; text-align: center; }
+.farm-plant { width: 40px; height: 40px; transform-origin: 50% 100%; transition: transform 0.6s; }
+.farm-row__thirsty { animation: farm-thirsty 1.2s ease-in-out infinite; }
+@keyframes farm-thirsty { 50% { transform: scale(1.08); } }
+.farm-row__splash {
+  position: absolute; inset: -6px; border-radius: 30px; pointer-events: none;
+  background: radial-gradient(circle, rgba(91, 200, 245, 0.75) 0 6px, transparent 7px) 0 0 / 26px 22px;
+  animation: farm-splash 1.2s ease-out forwards;
+}
+@keyframes farm-splash { from { transform: translateY(-30px); opacity: 1; } to { transform: translateY(6px); opacity: 0; } }
+.farm__seed-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.farm__seed-card { display: grid; justify-items: center; gap: 6px; padding: 12px; border: var(--outline); border-radius: var(--radius-sm); background: #fff8ec; text-align: center; }
+.farm-chooser { display: grid; gap: 12px; }
+.farm-chooser__mine { justify-self: center; }
+.farm-chooser h3 { margin: 6px 0 0; }
+.farm-chooser__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.farm-chooser__farm { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border: var(--outline); border-radius: var(--radius-sm); background: #fff8ec; color: inherit; text-decoration: none; }
+.farm-chooser__farm:hover { background: #fff1cc; }
+.farm-chooser__friend { padding: 1px 8px; border-radius: 999px; background: var(--mint); font-size: 0.8rem; font-weight: 700; }

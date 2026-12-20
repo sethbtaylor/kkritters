@@ -596,3 +596,44 @@ export const fashionSchema = z.strictObject({
     .min(2),
 });
 export type FashionConfig = z.infer<typeof fashionSchema>;
+
+/** The farm field (farmfield.json): a plot in Sunny Acres with rows you plant, water and harvest. */
+export const farmFieldSchema = z.strictObject({
+  plotPrice: z.number().int().min(0),
+  /** Row spots that come with the plot. */
+  startRows: z.number().int().min(1).max(20),
+  maxRows: z.number().int().min(1).max(20),
+  /** Price of each extra row spot. */
+  rowPrice: z.number().int().min(0),
+  /** Seeds one row takes (all the same kind). */
+  seedsPerRow: z.number().int().min(1).max(20),
+  /** Crops one row gives at harvest. */
+  harvestPerRow: z.number().int().min(1).max(50),
+  /** Wet minutes a row needs to be ready. */
+  growMinutes: z.number().int().min(1),
+  /** How long one watering keeps a row wet (growing). */
+  wetMinutes: z.number().int().min(1),
+  /** Land sizes in grid cells: the plot starts at land[0] (its price is ignored); each next one is bought. */
+  land: z
+    .array(z.strictObject({ w: z.number().int().min(24).max(60), h: z.number().int().min(18).max(60), price: z.number().int().min(0) }))
+    .min(1)
+    .max(8),
+  /** Things to build: a pen or barn with capacity > 0 is a home for that many Puffhens. */
+  buildings: z
+    .array(
+      z.strictObject({
+        id: z.string().regex(/^[a-z][a-z0-9_]*$/),
+        name: z.string().min(1),
+        description: z.string().min(1),
+        price: z.number().int().min(0),
+        /** Footprint in grid cells. */
+        w: z.number().int().min(1).max(10),
+        h: z.number().int().min(1).max(10),
+        capacity: z.number().int().min(0).max(12),
+        /** How many of these one farm can have. */
+        max: z.number().int().min(1).max(20),
+      }),
+    )
+    .min(1),
+});
+export type FarmFieldConfig = z.infer<typeof farmFieldSchema>;

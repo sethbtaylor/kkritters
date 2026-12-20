@@ -6,6 +6,7 @@ import {
   CLOTHING_SLOTS,
   type ClothingSlot,
   type Color,
+  type FarmFieldConfig,
   type GameConfig,
   type HealthConfig,
   type Home,
@@ -807,3 +808,78 @@ export interface FashionClientEvents {
   'fashion:ready': (reply: (result: FashionResult) => void) => void;
   'fashion:walk': (taps: unknown, reply: (result: FashionResult) => void) => void;
 }
+
+// ---- Farm field (Sunny Acres) ----
+
+export interface FarmRowDTO {
+  slot: number;
+  /** null: tilled and waiting for seeds. */
+  seedId: string | null;
+  /** Wet minutes grown so far (counts up only while wet). */
+  grownMs: number;
+  /** ISO: wet (growing) until then; null or past = dry, paused. */
+  wetUntil: string | null;
+  ready: boolean;
+}
+
+export interface FarmAnimalDTO {
+  id: string;
+  /** An items.json farm animal (a Puffhen). */
+  itemId: string;
+  /** ISO: its next egg is ready then. */
+  eggAt: string;
+}
+
+export interface FarmBuildingDTO {
+  id: string;
+  /** farmfield.json buildings[].id */
+  kind: string;
+  x: number;
+  y: number;
+  animals: FarmAnimalDTO[];
+}
+
+export interface FarmFieldDTO {
+  ownerId: string;
+  ownerName: string;
+  /** Your own farm (you can change it) or someone else's (you can only look around). */
+  mine: boolean;
+  owned: boolean;
+  /** Row spots on the plot (made rows + empty spots). */
+  rowSpots: number;
+  /** Row spots a new plot comes with. */
+  startRows: number;
+  maxRows: number;
+  plotPrice: number;
+  rowPrice: number;
+  seedsPerRow: number;
+  harvestPerRow: number;
+  growMinutes: number;
+  wetMinutes: number;
+  /** Seeds that grow here (food items with growMinutes and produceId). */
+  seedIds: string[];
+  rows: FarmRowDTO[];
+  /** Land size step (an index into landSteps) and its size in cells. */
+  land: number;
+  landSteps: FarmFieldConfig['land'];
+  buildingKinds: FarmFieldConfig['buildings'];
+  buildings: FarmBuildingDTO[];
+  /** Farm animals you can buy for a pen or barn (items.json ids). */
+  animalIds: string[];
+  serverNow: string;
+  /** Your coins (0 on someone else's farm). */
+  coins: number;
+}
+
+/** A farm you can visit. */
+export interface FarmListingDTO {
+  userId: string;
+  displayName: string;
+  friend: boolean;
+}
+
+export const farmPlantSchema = z.object({ seedId: z.string().min(1).max(80) });
+const cell = z.number().int().min(0).max(80);
+export const farmBuildSchema = z.object({ kind: z.string().min(1).max(40), x: cell, y: cell });
+export const farmMoveSchema = z.object({ x: cell, y: cell });
+export const farmAnimalSchema = z.object({ itemId: z.string().min(1).max(80) });

@@ -16,6 +16,9 @@ import {
   minigameSchema,
   paintingSchema,
   fashionSchema,
+  farmFieldSchema,
+  FARM_GATE,
+  gardenRect,
   roomTypeSchema,
   socialSchema,
   speciesSchema,
@@ -33,6 +36,7 @@ import {
   type Minigame,
   type PaintingConfig,
   type FashionConfig,
+  type FarmFieldConfig,
   type RoomType,
   type SocialConfig,
   type Species,
@@ -60,6 +64,7 @@ export interface GameData {
   jobs: JobsConfig;
   painting: PaintingConfig;
   fashion: FashionConfig;
+  farmField: FarmFieldConfig;
   challenges: Challenge[];
   speciesById: Map<string, Species>;
   colorsById: Map<string, Color>;
@@ -116,6 +121,7 @@ export function loadGameData(dir = DATA_DIR): GameData {
   const jobs = readJson(dir, 'jobs.json', jobsSchema);
   const painting = readJson(dir, 'painting.json', paintingSchema);
   const fashion = readJson(dir, 'fashion.json', fashionSchema);
+  const farmField = readJson(dir, 'farmfield.json', farmFieldSchema);
   const challenges = readJson(dir, 'challenges.json', challengesSchema);
 
   const problems: string[] = [];
@@ -239,6 +245,23 @@ export function loadGameData(dir = DATA_DIR): GameData {
     }
   }
   if (fashion.npcModels.length < fashion.models - 1) problems.push('fashion.json: needs at least models - 1 npcModels to fill a show');
+  if (farmField.startRows > farmField.maxRows) problems.push('farmfield.json: startRows must be at most maxRows');
+  {
+    const garden = gardenRect(farmField.maxRows);
+    const first = farmField.land[0]!;
+    if (garden.x + garden.w + 1 > first.w - 1 || garden.y + garden.h + 1 > first.h - 1 || FARM_GATE.y + FARM_GATE.h + 1 > first.h) {
+      problems.push('farmfield.json: the garden and gate must fit on the first land size');
+    }
+    farmField.land.forEach((step, i) => {
+      const prev = farmField.land[i - 1];
+      if (prev && (step.w < prev.w || step.h < prev.h)) problems.push(`farmfield.json: land[${i}] must not be smaller than land[${i - 1}]`);
+    });
+    const kinds = new Set<string>();
+    for (const b of farmField.buildings) {
+      if (kinds.has(b.id)) problems.push(`farmfield.json: duplicate building "${b.id}"`);
+      kinds.add(b.id);
+    }
+  }
   if (fashion.runway.goodMs <= fashion.runway.perfectMs) problems.push('fashion.json: runway.goodMs must be more than perfectMs');
 
   if (problems.length) throw new GameDataError(problems.join('\n'));
@@ -259,6 +282,7 @@ export function loadGameData(dir = DATA_DIR): GameData {
     jobs,
     painting,
     fashion,
+    farmField,
     challenges,
     colorsById,
     speciesById,

@@ -13,6 +13,7 @@ import { PetAvatar } from '../art/PetAvatar.tsx';
 import { BagContents } from '../components/BagContents.tsx';
 import { ChallengesContents } from '../components/ChallengesContents.tsx';
 import { ChatPanel } from '../components/Chat.tsx';
+import { FarmChooser } from '../components/FarmChooser.tsx';
 import { FriendsPanel, PlayerCard } from '../components/Friends.tsx';
 import { BagIcon, HomeIcon, TownIcon, TrophyIcon } from '../components/Icons.tsx';
 import { Modal } from '../components/Modal.tsx';
@@ -130,7 +131,7 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
   const [near, setNear] = useState<Near | null>(null);
   const [ui, setUi] = useState({ driving: false, nearRide: false, canLand: true, riding: false });
   const [zone, setZone] = useState<{ name: string; at: number } | null>(null);
-  const [open, setOpen] = useState<'bag' | 'challenges' | 'friends' | null>(null);
+  const [open, setOpen] = useState<'bag' | 'challenges' | 'friends' | 'farms' | null>(null);
   const [cardFor, setCardFor] = useState<string | null>(null);
   const cardPlayer = cardFor ? players.data?.find((p) => p.id === cardFor) : undefined;
   const actions = useRef({ teleport: (_x: number, _y: number) => {}, toggleRide: () => {}, getOff: () => {} });
@@ -368,6 +369,10 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
       if (a.kind === 'place') leaveTo(`/town/${a.placeId}`);
       else if (a.kind === 'link') leaveTo(a.to);
       else if (a.kind === 'friends') setOpen('friends');
+      else if (a.kind === 'farms') {
+        remember();
+        setOpen('farms');
+      }
       else if (a.kind === 'wheel' && world.ferris) {
         park();
         const now = Date.now();
@@ -379,6 +384,7 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
       if (a.kind === 'place') return `Go inside ${placeById(a.placeId, 0)?.name ?? 'the building'}`;
       if (a.kind === 'link') return a.label;
       if (a.kind === 'friends') return 'Look at the friend board';
+      if (a.kind === 'farms') return 'Go into the farm fields';
       if (a.kind === 'wheel') return 'Ride the Ferris wheel';
       return a.text;
     };
@@ -1053,6 +1059,11 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
       {open === 'friends' && (
         <Modal title="Friend board" onClose={() => setOpen(null)}>
           <FriendsPanel />
+        </Modal>
+      )}
+      {open === 'farms' && (
+        <Modal title="Farm Fields" onClose={() => setOpen(null)}>
+          <FarmChooser />
         </Modal>
       )}
       {cardPlayer && (

@@ -60,6 +60,7 @@ export type WorldAction =
   | { kind: 'link'; to: string; label: string }
   | { kind: 'friends' }
   | { kind: 'wheel' }
+  | { kind: 'farms' }
   | { kind: 'soon'; text: string };
 
 /** Buildings that already have insides in the game: object id -> place id (town/places.ts). */
@@ -114,6 +115,7 @@ const isLot = (o: WorldObject) => o.zone === 'Maple Hollow' && LOT_IDS.has(o.id)
 /** What an object does when you walk up to it, or null for scenery. */
 export function actionOf(o: WorldObject): WorldAction | null {
   if (PLACES[o.id]) return { kind: 'place', placeId: PLACES[o.id]! };
+  if (o.id === 'farm-gate') return { kind: 'farms' };
   if (o.id === 'fashion') return { kind: 'link', to: '/fashion', label: 'Go inside the Fashion Show' };
   if (o.id === 'surf-shack') return { kind: 'link', to: '/games/wave_rider', label: 'Surf at the Surf Shack' };
   if (o.id === 'lodge') return { kind: 'link', to: '/games/snowy_slopes', label: 'Hit the slopes at the Ski Lodge' };
@@ -160,8 +162,12 @@ export interface Drawable {
 /** Buildings the game adds to the imported map (kept here so re-importing the map keeps them). */
 const EXTRA_SPRITES: Record<string, SpriteInfo> = {
   fashion: { w: 280, h: 224, ax: 140, ay: 220, foot: [-128, 128, 214], src: '/assets/ui/world-fashion.svg' },
+  'farm-gate': { w: 310, h: 220, ax: 155, ay: 215, foot: [-145, 145, 194], src: '/assets/ui/world-farm-gate.svg' },
 };
-const EXTRA_OBJECTS: WorldObject[] = [{ id: 'fashion', x: 7760, y: 3582, zone: 'Town Square', name: 'Fashion Show' }];
+const EXTRA_OBJECTS: WorldObject[] = [
+  { id: 'fashion', x: 7760, y: 3582, zone: 'Town Square', name: 'Fashion Show' },
+  { id: 'farm-gate', x: 9640, y: 1128, zone: 'Sunny Acres', name: 'Farm Fields' },
+];
 
 /** The picture for a sprite id. */
 export const spriteUrl = (data: WorldData, id: string) => data.sprites[id]?.src ?? `${WORLD_BASE}/sprites/${id}.webp`;

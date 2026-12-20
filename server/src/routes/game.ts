@@ -2,6 +2,10 @@ import { Router } from 'express';
 import {
   adoptSchema,
   birthdaySchema,
+  farmAnimalSchema,
+  farmBuildSchema,
+  farmMoveSchema,
+  farmPlantSchema,
   buySchema,
   confirmTradeSchema,
   chooseVehicleSchema,
@@ -47,6 +51,21 @@ import { buyVehicle, chooseVehicle, getGarage } from '../services/vehicles.ts';
 import { takeOff, wearItem } from '../services/wardrobe.ts';
 import { getWheel, spinWheel } from '../services/wheel.ts';
 import { claimBonuses, setBirthday } from '../services/bonus.ts';
+import {
+  addFarmAnimal,
+  buildOnFarm,
+  buyFarmLand,
+  buyFarmPlot,
+  buyFarmRow,
+  collectFarmEgg,
+  getFarmField,
+  harvestRow,
+  listFarms,
+  moveFarmBuilding,
+  plantRow,
+  tillRow,
+  waterRow,
+} from '../services/farmField.ts';
 
 export function gameRoutes() {
   const router = Router();
@@ -153,6 +172,55 @@ export function gameRoutes() {
   router.post('/house/rooms/:roomId/plant', async (req, res) => {
     const { x, y, seedId } = parseBody(plantCropSchema, req.body);
     res.status(201).json({ crop: await plantCrop(currentUser(req).id, req.params.roomId, x, y, seedId) });
+  });
+
+  // ---- farm field (Sunny Acres) ----
+  const slotOf = (raw: string) => (/^\d{1,2}$/.test(raw) ? Number(raw) : -1);
+  router.get('/farm', async (req, res) => {
+    res.json(await getFarmField(prisma, currentUser(req).id));
+  });
+  router.post('/farm/buy', async (req, res) => {
+    res.json(await buyFarmPlot(currentUser(req).id));
+  });
+  router.post('/farm/rows/buy', async (req, res) => {
+    res.json(await buyFarmRow(currentUser(req).id));
+  });
+  router.post('/farm/rows/:slot/till', async (req, res) => {
+    res.json(await tillRow(currentUser(req).id, slotOf(req.params.slot)));
+  });
+  router.post('/farm/rows/:slot/plant', async (req, res) => {
+    const { seedId } = parseBody(farmPlantSchema, req.body);
+    res.json(await plantRow(currentUser(req).id, slotOf(req.params.slot), seedId));
+  });
+  router.post('/farm/rows/:slot/water', async (req, res) => {
+    res.json(await waterRow(currentUser(req).id, slotOf(req.params.slot)));
+  });
+  router.post('/farm/rows/:slot/harvest', async (req, res) => {
+    res.json(await harvestRow(currentUser(req).id, slotOf(req.params.slot)));
+  });
+  router.get('/farm/farms', async (req, res) => {
+    res.json(await listFarms(currentUser(req).id));
+  });
+  router.get('/farm/visit/:userId', async (req, res) => {
+    res.json(await getFarmField(prisma, req.params.userId, currentUser(req).id));
+  });
+  router.post('/farm/land/buy', async (req, res) => {
+    res.json(await buyFarmLand(currentUser(req).id));
+  });
+  router.post('/farm/build', async (req, res) => {
+    const { kind, x, y } = parseBody(farmBuildSchema, req.body);
+    res.json(await buildOnFarm(currentUser(req).id, kind, x, y));
+  });
+  router.post('/farm/buildings/:id/move', async (req, res) => {
+    const { x, y } = parseBody(farmMoveSchema, req.body);
+    res.json(await moveFarmBuilding(currentUser(req).id, req.params.id, x, y));
+  });
+  router.post('/farm/buildings/:id/animals', async (req, res) => {
+    const { itemId } = parseBody(farmAnimalSchema, req.body);
+    res.json(await addFarmAnimal(currentUser(req).id, req.params.id, itemId));
+  });
+  router.post('/farm/animals/:id/egg', async (req, res) => {
+    res.json(await collectFarmEgg(currentUser(req).id, req.params.id));
   });
 
   router.post('/house/rooms/:roomId/eggs', async (req, res) => {

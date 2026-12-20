@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 80">
+  <!-- A wooden water trough on little legs. Bottom at y=76. -->
+  <ellipse cx="75" cy="75" rx="66" ry="5" fill="#2a2350" opacity=".14"/>
+  <g stroke="#3b3450" stroke-width="3" stroke-linejoin="round">
+    <path d="M22 54 v20 h10 v-20 Z M118 54 v20 h10 v-20 Z" fill="#8B5A44"/>
+    <path d="M8 22 H142 L132 60 H18 Z" fill="#B57A50"/>
+    <path d="M14 22 H136 Q75 36 14 22 Z" fill="#5EC3F2"/>
+    <path d="M8 22 H142 v-6 H8 Z" fill="#C98A5C"/>
+  </g>
+  <g stroke="#8B5A44" stroke-width="2" stroke-linecap="round">
+    <path d="M14 36 H136 M17 48 H133"/>
+  </g>
+  <path d="M40 25 q10 3 20 0 M82 26 q8 2 16 0" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".8"/>
+</svg>

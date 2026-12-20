@@ -1,0 +1,114 @@
+{
+  "plotPrice": 600,
+  "startRows": 2,
+  "maxRows": 10,
+  "rowPrice": 150,
+  "seedsPerRow": 4,
+  "harvestPerRow": 8,
+  "growMinutes": 180,
+  "wetMinutes": 60,
+  "land": [
+    {
+      "w": 28,
+      "h": 18,
+      "price": 0
+    },
+    {
+      "w": 36,
+      "h": 22,
+      "price": 900
+    },
+    {
+      "w": 44,
+      "h": 26,
+      "price": 1800
+    },
+    {
+      "w": 52,
+      "h": 30,
+      "price": 3000
+    }
+  ],
+  "buildings": [
+    {
+      "id": "pen",
+      "name": "Puffhen Pen",
+      "description": "A fenced yard with a little nest box. Home for 3 Puffhens.",
+      "price": 250,
+      "w": 5,
+      "h": 4,
+      "capacity": 3,
+      "max": 4
+    },
+    {
+      "id": "barn",
+      "name": "Big Red Barn",
+      "description": "A roomy barn with a yard out front. Home for 6 Puffhens.",
+      "price": 900,
+      "w": 7,
+      "h": 6,
+      "capacity": 6,
+      "max": 2
+    },
+    {
+      "id": "scarecrow",
+      "name": "Scarecrow",
+      "description": "A friendly scarecrow to watch over your rows.",
+      "price": 60,
+      "w": 1,
+      "h": 1,
+      "capacity": 0,
+      "max": 6
+    },
+    {
+      "id": "hay_bales",
+      "name": "Hay Bales",
+      "description": "Stacked hay, good for sitting on.",
+      "price": 40,
+      "w": 2,
+      "h": 1,
+      "capacity": 0,
+      "max": 10
+    },
+    {
+      "id": "water_trough",
+      "name": "Water Trough",
+      "description": "A wooden trough full of fresh water.",
+      "price": 80,
+      "w": 2,
+      "h": 1,
+      "capacity": 0,
+      "max": 6
+    },
+    {
+      "id": "windmill",
+      "name": "Windmill",
+      "description": "A tall windmill whose sails turn in the breeze.",
+      "price": 600,
+      "w": 3,
+      "h": 2,
+      "capacity": 0,
+      "max": 1
+    },
+    {
+      "id": "apple_tree",
+      "name": "Apple Tree",
+      "description": "A shady tree with shiny red apples.",
+      "price": 120,
+      "w": 1,
+      "h": 1,
+      "capacity": 0,
+      "max": 10
+    },
+    {
+      "id": "beehives",
+      "name": "Beehives",
+      "description": "Three cheerful beehives in a row.",
+      "price": 150,
+      "w": 2,
+      "h": 1,
+      "capacity": 0,
+      "max": 4
+    }
+  ]
+}

@@ -11,6 +11,8 @@ import type {
   CollectPayResponse,
   Color,
   FinishGameRequest,
+  FarmFieldDTO,
+  FarmListingDTO,
   FinishGameResponse,
   NeighborHomeDTO,
   GamesDTO,
@@ -75,6 +77,7 @@ export const queryKeys = {
   friends: ['friends'] as const,
   gifts: ['gifts'] as const,
   trades: ['trades'] as const,
+  farm: ['farm'] as const,
 };
 
 // ---- session ----
@@ -747,6 +750,71 @@ export function useBuyPack() {
     onSuccess: (res) => {
       setCoins(res.coins);
       void qc.invalidateQueries({ queryKey: queryKeys.inventory });
+    },
+  });
+}
+
+// ---- farm field (Sunny Acres) ----
+
+/** Your own farm, or (with an owner id) someone else's to look around. */
+export function useFarmField(ownerId?: string) {
+  return useQuery({
+    queryKey: [...queryKeys.farm, ownerId ?? 'mine'],
+    queryFn: () => api.get<FarmFieldDTO>(ownerId ? `/api/farm/visit/${encodeURIComponent(ownerId)}` : '/api/farm'),
+  });
+}
+
+/** Other players' farms you can visit. */
+export function useFarmList(enabled = true) {
+  return useQuery({ queryKey: [...queryKeys.farm, 'list'], queryFn: () => api.get<FarmListingDTO[]>('/api/farm/farms'), enabled });
+}
+
+export type FarmAction =
+  | { kind: 'buy' | 'buyRow' | 'buyLand' }
+  | { kind: 'till' | 'water' | 'harvest'; slot: number }
+  | { kind: 'plant'; slot: number; seedId: string }
+  | { kind: 'build'; building: string; x: number; y: number }
+  | { kind: 'move'; id: string; x: number; y: number }
+  | { kind: 'animal'; buildingId: string; itemId: string }
+  | { kind: 'egg'; animalId: string };
+
+type FarmResult = { field: FarmFieldDTO; produceId?: string; quantity?: number; eggId?: string };
+
+/** Every farm action answers with your whole farm; most also change coins or the bag. */
+export function useFarmAction() {
+  const qc = useQueryClient();
+  const setCoins = useSetCoins();
+  return useMutation({
+    mutationFn: async (a: FarmAction): Promise<FarmResult> => {
+      const post = (url: string, body?: unknown) => api.post<FarmFieldDTO>(url, body).then((field) => ({ field }));
+      switch (a.kind) {
+        case 'buy':
+          return post('/api/farm/buy');
+        case 'buyRow':
+          return post('/api/farm/rows/buy');
+        case 'buyLand':
+          return post('/api/farm/land/buy');
+        case 'plant':
+          return post(`/api/farm/rows/${a.slot}/plant`, { seedId: a.seedId });
+        case 'harvest':
+          return api.post<FarmResult>(`/api/farm/rows/${a.slot}/harvest`);
+        case 'till':
+        case 'water':
+          return post(`/api/farm/rows/${a.slot}/${a.kind}`);
+        case 'build':
+          return post('/api/farm/build', { kind: a.building, x: a.x, y: a.y });
+        case 'move':
+          return post(`/api/farm/buildings/${a.id}/move`, { x: a.x, y: a.y });
+        case 'animal':
+          return post(`/api/farm/buildings/${a.buildingId}/animals`, { itemId: a.itemId });
+        case 'egg':
+          return api.post<FarmResult>(`/api/farm/animals/${a.animalId}/egg`);
+      }
+    },
+    onSuccess: ({ field }, a) => {
+      qc.setQueryData([...queryKeys.farm, 'mine'], field);
+      setCoins(field.coins);
+      if (a.kind === 'plant' || a.kind === 'harvest' || a.kind === 'egg') void qc.invalidateQueries({ queryKey: queryKeys.inventory });
     },
   });
 }

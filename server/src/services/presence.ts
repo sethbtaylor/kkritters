@@ -2,7 +2,7 @@
 // In memory only: it's gone when you leave. Positions come from the walker's browser (it's
 // only where a pet is drawn, nothing is won or lost by it), but they are checked and clamped,
 // and the pet's look and the ride always come from the database.
-import { STREET_AREA, WORLD_AREA, WORLD_SIZE, type ChatPersonDTO, type TownSpot, type TownWalkerDTO } from '@kk/shared';
+import { FARM_MAX_PX, isFarmArea, STREET_AREA, WORLD_AREA, WORLD_SIZE, type ChatPersonDTO, type TownSpot, type TownWalkerDTO } from '@kk/shared';
 import { prisma } from '../db.ts';
 
 /** Ignore moves sent faster than this (a browser sends about one every 100ms while walking). */
@@ -34,6 +34,8 @@ export function readMove(input: unknown): TownMove | null {
   if (typeof petId !== 'string' || !petId || petId.length > 40) return null;
   if (typeof area !== 'string' || !ID.test(area)) return null;
   const world = area === WORLD_AREA;
+  // A farm is measured in pixels, like the world, but has no rides.
+  const farm = isFarmArea(area);
   // The street and the world are outdoors: rides and the Ferris wheel only exist there.
   const street = area === STREET_AREA || world;
   const clamp = (n: number, max: number) => Math.round(Math.min(max, Math.max(0, n)) * 100) / 100;
@@ -43,8 +45,8 @@ export function readMove(input: unknown): TownMove | null {
   return {
     area,
     petId,
-    x: clamp(x, world ? WORLD_SIZE.w : street ? MAX_TOWN_COORD : MAX_ROOM_COORD),
-    y: clamp(y, world ? WORLD_SIZE.h : street ? MAX_TOWN_COORD : MAX_ROOM_COORD),
+    x: clamp(x, world ? WORLD_SIZE.w : farm ? FARM_MAX_PX : street ? MAX_TOWN_COORD : MAX_ROOM_COORD),
+    y: clamp(y, world ? WORLD_SIZE.h : farm ? FARM_MAX_PX : street ? MAX_TOWN_COORD : MAX_ROOM_COORD),
     facing: m.facing === -1 ? -1 : 1,
     moving: m.moving === true,
     rideId: seat === null ? rideId : null,
