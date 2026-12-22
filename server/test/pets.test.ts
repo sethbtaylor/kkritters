@@ -45,9 +45,20 @@ describe('adopting', () => {
 
   it('enforces the pet limit', async () => {
     const player = await createPlayer();
+    await prisma.user.update({ where: { id: player.id }, data: { isAdmin: false } });
     const { config, species, colors } = getGameData();
     const req = { name: 'Pal', speciesId: species[0]!.id, colorId: colors[0]!.id };
     for (let i = 0; i < config.maxPetsPerUser; i++) await adoptPet(player.id, req);
+    await expect(adoptPet(player.id, req)).rejects.toMatchObject({ code: 'pet_limit' });
+  });
+
+  it('lets an admin have more pets', async () => {
+    const player = await createPlayer();
+    await prisma.user.update({ where: { id: player.id }, data: { isAdmin: true } });
+    const { config, species, colors } = getGameData();
+    const req = { name: 'Pal', speciesId: species[0]!.id, colorId: colors[0]!.id };
+    expect(config.maxPetsPerAdmin).toBeGreaterThan(config.maxPetsPerUser);
+    for (let i = 0; i < config.maxPetsPerAdmin; i++) await adoptPet(player.id, req);
     await expect(adoptPet(player.id, req)).rejects.toMatchObject({ code: 'pet_limit' });
   });
 

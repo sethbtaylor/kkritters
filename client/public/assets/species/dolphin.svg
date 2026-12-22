@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Dolphin: a smiley dolphin with a rounded beak, a back fin peeking up, flippers and tail flukes. -->
+  <defs>
+    <radialGradient id="fur" cx="40%" cy="28%" r="80%">
+      <stop offset="0" style="stop-color:var(--pet-main, #8FB4D6)"/>
+      <stop offset=".6" style="stop-color:var(--pet-main, #8FB4D6)"/>
+      <stop offset="1" style="stop-color:var(--pet-shade, #6890B4)"/>
+    </radialGradient>
+    <radialGradient id="belly" cx="45%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".7" stop-color="#F6F9FC"/>
+      <stop offset="1" stop-color="#DDE6F0"/>
+    </radialGradient>
+    <radialGradient id="shine">
+      <stop offset="0" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="100" cy="194" rx="54" ry="5" fill="#2a2350" opacity=".12"/>
+  <g class="kk-back"/>
+  <g stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round" fill="url(#fur)">
+    <!-- tail flukes, back fin and flippers (behind the body) -->
+    <path d="M100 174 C 84 177, 62 181, 48 193 C 70 196, 88 192, 100 185 C 112 192, 130 196, 152 193 C 138 181, 116 177, 100 174 Z"/>
+    <path d="M110 40 C 120 22, 136 12, 154 11 C 143 24, 139 38, 139 54 Z"/>
+    <path class="kk-arm-l" d="M48 110 C 30 116, 18 130, 15 148 C 32 148, 47 140, 57 126 Z"/>
+    <path class="kk-arm-r" d="M152 110 C 170 116, 182 130, 185 148 C 168 148, 153 140, 143 126 Z"/>
+  </g>
+  <!-- body -->
+  <path class="kk-torso" d="M100 30 C 142 30, 160 68, 158 114 C 156 158, 134 182, 100 182 C 66 182, 44 158, 42 114 C 40 68, 58 30, 100 30 Z" fill="url(#fur)" stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M100 96 C 126 96, 141 118, 139 146 C 137 168, 122 179, 100 179 C 78 179, 63 168, 61 146 C 59 118, 74 96, 100 96 Z" fill="url(#belly)"/>
+  <ellipse cx="80" cy="46" rx="20" ry="9" fill="url(#shine)"/>
+  <!-- blowhole -->
+  <path d="M93 41 q7 -5 14 0" fill="none" stroke="#2a2350" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>
+  <g class="kk-top"/>
+  <!-- face -->
+  <g class="kk-eyes">
+    <ellipse cx="78" cy="68" rx="8" ry="10" fill="#2a2350"/>
+    <circle cx="81" cy="63.5" r="3.4" fill="#fff"/>
+    <circle cx="76" cy="73" r="1.5" fill="#fff"/>
+    <ellipse cx="122" cy="68" rx="8" ry="10" fill="#2a2350"/>
+    <circle cx="125" cy="63.5" r="3.4" fill="#fff"/>
+    <circle cx="120" cy="73" r="1.5" fill="#fff"/>
+  </g>
+  <g class="kk-eyes-closed" opacity="0" fill="none" stroke="#2a2350" stroke-width="3.4" stroke-linecap="round"><path d="M70 69 q8 6.5 16 0"/><path d="M114 69 q8 6.5 16 0"/></g>
+  <ellipse cx="62" cy="90" rx="7" ry="4.5" fill="#FF7AA8" opacity=".5"/>
+  <ellipse cx="138" cy="90" rx="7" ry="4.5" fill="#FF7AA8" opacity=".5"/>
+  <!-- rounded beak with a smile -->
+  <path d="M78 96 C 78 82, 122 82, 122 96 C 122 109, 111 116, 100 116 C 89 116, 78 109, 78 96 Z" fill="url(#fur)" stroke="#2a2350" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M82 104 C 86 112, 114 112, 118 104 C 114 114, 86 114, 82 104 Z" fill="url(#belly)"/>
+  <path d="M82 102 Q100 114 118 102" fill="none" stroke="#2a2350" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="94" cy="89" rx="8" ry="3" fill="url(#shine)"/>
+</svg>

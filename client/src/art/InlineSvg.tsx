@@ -32,9 +32,11 @@ interface Props {
   style?: CSSProperties;
   /** e.g. "xMidYMax meet" to sit on the bottom edge, "none" to stretch. */
   preserveAspectRatio?: string;
+  /** Changes the SVG text before it's shown (e.g. dressing a pet). Keep it stable: it reruns when it changes. */
+  transform?: (text: string) => string;
 }
 
-export function InlineSvg({ src, className, style, preserveAspectRatio }: Props) {
+export function InlineSvg({ src, className, style, preserveAspectRatio, transform }: Props) {
   const [markup, setMarkup] = useState('');
   const prefix = useMemo(() => `s${++instances}-`, []);
   useEffect(() => {
@@ -42,7 +44,7 @@ export function InlineSvg({ src, className, style, preserveAspectRatio }: Props)
     loadSvgText(src).then(
       (text) => {
         if (!live) return;
-        let scoped = scopeIds(text, prefix);
+        let scoped = scopeIds(transform ? transform(text) : text, prefix);
         if (preserveAspectRatio) scoped = scoped.replace('<svg ', `<svg preserveAspectRatio="${preserveAspectRatio}" `);
         setMarkup(scoped);
       },
@@ -51,6 +53,6 @@ export function InlineSvg({ src, className, style, preserveAspectRatio }: Props)
     return () => {
       live = false;
     };
-  }, [src, prefix, preserveAspectRatio]);
+  }, [src, prefix, preserveAspectRatio, transform]);
   return <span className={className} style={style} aria-hidden dangerouslySetInnerHTML={{ __html: markup }} />;
 }

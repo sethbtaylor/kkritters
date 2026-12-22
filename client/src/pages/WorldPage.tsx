@@ -53,6 +53,8 @@ const BIG_LOT_MAX_W = 560;
 /** Homes that fill two lots on the map. */
 const BIG_HOMES = new Set(['ranch']);
 const CRITTER_SIZE = 70;
+/** How long a sea pet's dive down to its Coral Reef Home takes. */
+const DIVE_SECONDS = 0.9;
 
 export function WorldPage() {
   const world = useWorldData();
@@ -100,6 +102,8 @@ interface Lot {
   /** Sprite-manifest ui key of the house picture, or null for a for-sale sign. */
   art: string | null;
   w: number;
+  /** The owner lives in the Coral Reef Home, under the sea at Shell Bay. */
+  sea?: boolean;
 }
 
 interface Props {
@@ -167,6 +171,10 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
         if (big) while (li < spots.length && !sideBySide(li)) out.push({ ...spots[li++]!, owner: null, art: null, w: 124 });
         if (li >= spots.length) break;
         const owner = { userId: n.userId, name: n.displayName, me: n.userId === meId };
+        if (home?.underwater) {
+          out.push({ ...spots[li++]!, owner, art: null, w: 124, sea: true });
+          continue;
+        }
         const art = home?.art ?? 'town-apartment';
         if (big) {
           const a = spots[li]!;
@@ -236,6 +244,8 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
     rideSpeed: WALK_SPEED * (ride?.speed ?? 3) * RIDE_FACTOR,
     flies: !!ride?.flies,
     lots,
+    marine: !!catalog.speciesById(pet.speciesId)?.marine,
+    homeUnderwater: !!myLot?.sea,
     bubbles: chat.bubbles,
     move: chat.move,
     delivery,
@@ -293,12 +303,14 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
     const placeId = cameFromPlace;
     const cameFrom = !saved && placeId ? world.data.objects.find((o) => PLACES[o.id] === placeId) : undefined;
     const start =
-      saved && world.walkable(saved.x, saved.y)
+      saved && (world.walkable(saved.x, saved.y) || (live.current.marine && world.inSea(saved.x, saved.y)))
         ? { x: saved.x, y: saved.y }
         : cameFrom
           ? findWalkable(world, cameFrom.x, cameFrom.y + 70)
           : findWalkable(world, TOWN_SQUARE.x, TOWN_SQUARE.y);
     const me = { ...start, facing: 1 as 1 | -1, moving: false, t: 0 };
+    /** Land, or the sea for a sea pet. */
+    const canStand = (x: number, y: number) => world.walkable(x, y) || (live.current.marine && world.inSea(x, y));
     const car = { x: 0, y: 0, facing: 1 as 1 | -1, vx: 0, vy: 0, alt: 0, driving: false, vehicleId: null as string | null };
     const parkBeside = () => {
       const spot = findWalkable(world, me.x + 110, me.y);
@@ -325,6 +337,8 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
 
     let target: { x: number; y: number; then?: () => void } | null = null;
     let wheel: { seat: number; until: number } | null = null;
+    /** A sea pet diving down to its Coral Reef Home (when it started). */
+    let dive: { at: number; gone: boolean } | null = null;
     const keys = { up: false, down: false, left: false, right: false, run: false };
     const talk = new Map<string, { line: string; until: number }>();
     let nearKey = '';
@@ -416,6 +430,7 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
     const lotAction = (l: Lot): Near => {
       const key = `lot@${l.x},${l.y}`;
       if (!l.owner) return { key, label: 'An empty lot, waiting for a new neighbor!' };
+      if (l.owner.me && l.sea) return { key, label: 'Your Coral Reef Home is under the sea at Shell Bay. Go inside', act: () => leaveTo('/house') };
       if (l.owner.me) return { key, label: 'Go inside your home', act: () => leaveTo('/house') };
       const owner = l.owner;
       return { key, label: `Visit ${owner.name}'s home`, act: () => leaveTo(`/park/${owner.userId}`) };
@@ -425,8 +440,20 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
       talk.set(n.id, { line: n.lines[Math.floor(Math.random() * n.lines.length)]!, until: clock + TALK_SECONDS });
     };
 
+    const swimming = () => live.current.marine && !car.driving && !wheel && world.inSea(me.x, me.y);
+    const startDive = () => {
+      if (dive || !swimming()) return;
+      dive = { at: clock, gone: false };
+      target = null;
+    };
     const findNear = (): Near | null => {
       if (wheel) return { key: 'wheel', label: 'Hop off the Ferris wheel', act: () => getOff() };
+      if (dive) return null;
+      if (swimming()) {
+        return live.current.homeUnderwater
+          ? { key: 'dive', label: 'Dive down to your Coral Reef Home', act: startDive }
+          : { key: 'dive-no', label: 'Splish splash! Move into the Coral Reef Home (Real Estate Office) to dive down to it.' };
+      }
       if (!car.driving) for (const n of npcs) if (npcNear(n)) return { key: `npc:${n.id}`, label: `Talk to ${n.name}`, act: () => sayHi(n) };
       if (car.driving && car.alt > 4) return null; // flying: land first
       for (const l of live.current.lots) if (nearDoor(l, Math.max(l.w, 124), me.x, me.y)) return lotAction(l);
@@ -466,8 +493,8 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
       toggleRide,
       getOff,
       teleport: (x, y) => {
-        if (wheel) return;
-        const spot = findWalkable(world, x, y);
+        if (wheel || dive) return;
+        const spot = canStand(x, y) ? { x, y } : findWalkable(world, x, y);
         target = null;
         me.x = spot.x;
         me.y = spot.y;
@@ -568,11 +595,23 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
         placeRide();
       }
       if (wheel && Date.now() >= wheel.until) getOff();
+      // Switched to a land pet out in the sea (or a home popped up where you stood): to the nearest land.
+      if (!car.driving && !wheel && !dive && !canStand(me.x, me.y)) {
+        const spot = findWalkable(world, me.x, me.y);
+        me.x = spot.x;
+        me.y = spot.y;
+        target = null;
+      }
+      if (dive && !dive.gone && clock - dive.at >= DIVE_SECONDS) {
+        dive.gone = true;
+        leaveTo('/house');
+      }
 
-      let dx = wheel ? 0 : (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
-      let dy = wheel ? 0 : (keys.down ? 1 : 0) - (keys.up ? 1 : 0);
+      const frozen = !!wheel || !!dive;
+      let dx = frozen ? 0 : (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+      let dy = frozen ? 0 : (keys.down ? 1 : 0) - (keys.up ? 1 : 0);
       const pos = car.driving ? car : me;
-      if (!dx && !dy && target && !wheel) {
+      if (!dx && !dy && target && !frozen) {
         const tx = target.x - pos.x;
         const ty = target.y - pos.y;
         const dist = Math.hypot(tx, ty);
@@ -615,11 +654,11 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
         if (Math.abs(mx) > 0.01) me.facing = mx > 0 ? 1 : -1;
         const bx = me.x;
         const by = me.y;
-        if (world.walkable(me.x + mx, me.y + my)) {
+        if (canStand(me.x + mx, me.y + my)) {
           me.x += mx;
           me.y += my;
-        } else if (world.walkable(me.x + mx, me.y)) me.x += mx;
-        else if (world.walkable(me.x, me.y + my)) me.y += my;
+        } else if (canStand(me.x + mx, me.y)) me.x += mx;
+        else if (canStand(me.x, me.y + my)) me.y += my;
         if (target && me.x === bx && me.y === by) target = null; // stuck: give up
         me.moving = true;
       } else me.moving = false;
@@ -743,7 +782,10 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
               const s = data.sprites['plot-sign'];
               if (im && s) ctx.drawImage(im, l.x - s.ax, l.y - s.ay, s.w, s.h);
             }
-            if (l.owner) nameTag(ctx, l.owner.me ? 'Your home' : l.owner.name, l.x, l.y + 30, l.owner.me);
+            if (l.owner) {
+              const who = l.owner.me ? 'Your home' : l.owner.name;
+              nameTag(ctx, l.sea ? `${who}: under the sea at Shell Bay` : who, l.x, l.y + 30, l.owner.me);
+            }
           },
         });
       }
@@ -801,7 +843,8 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
         }
         if (!inView(sx, sy)) continue;
         const bubbleText = L.bubbles[w.userId];
-        const drawIt = () => drawWalker(ctx, art, w, sx, sy, altPx, clock, bubbleText);
+        const swim = !w.rideId && !!catalog.speciesById(w.pet.speciesId)?.marine && world.inSea(sx, sy);
+        const drawIt = () => drawWalker(ctx, art, w, sx, sy, altPx, clock, bubbleText, swim);
         if (altPx > 4) air.push(drawIt);
         else items.push({ y: sy, draw: drawIt });
         const hw = (w.rideId ? RIDE_W : PET_SIZE) / 2;
@@ -839,6 +882,18 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
       if (wheel && world.ferris) {
         const seatIndex = wheel.seat;
         air.push(() => drawSeat(ctx, art, seatSpot(seatIndex), seatIndex, L.look, null));
+      } else if (!car.driving && L.marine && world.inSea(me.x, me.y)) {
+        // Swimming (and maybe diving down home).
+        const sink = dive ? Math.min(1, (clock - dive.at) / DIVE_SECONDS) : 0;
+        items.push({
+          y: me.y,
+          draw: () => {
+            const im = art.pet({ ...L.look, swim: true });
+            if (im) drawSwimmer(ctx, im, me.x, me.y, PET_SIZE, me.facing, clock, sink);
+            const said = L.bubbles[meId ?? ''];
+            if (said && !sink) bubble(ctx, said, me.x, me.y - PET_SIZE * 0.75);
+          },
+        });
       } else if (!car.driving) {
         items.push({
           y: me.y,
@@ -940,7 +995,13 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
     return () => clearTimeout(id);
   }, [zone]);
 
-  const goHomeQuick = () => (myLot ? actions.current.teleport(myLot.x, myLot.y + 50) : navigate('/house'));
+  const goHomeQuick = () => {
+    if (myLot?.sea) {
+      const spot = catalog.speciesById(pet.speciesId)?.marine ? world.seaSpot : world.beachSpot;
+      actions.current.teleport(spot.x, spot.y);
+    } else if (myLot) actions.current.teleport(myLot.x, myLot.y + 50);
+    else navigate('/house');
+  };
   const showRideButton = !!ride && !ui.riding && (ui.driving ? ui.canLand : ui.nearRide);
   const hint = ui.riding
     ? 'Enjoy the view! You hop off when the wheel comes back around.'
@@ -950,7 +1011,9 @@ function WorldScene({ world, pets, catalog, manifest }: Props) {
         ? 'Drive up to a door to go in.'
         : ride
           ? `Walk to your ${ride.name} to hop in (E), or up to a door to go in.`
-          : 'Walk up to a door to go in, or tap where you want to go.';
+          : catalog.speciesById(pet.speciesId)?.marine
+            ? 'Walk up to a door to go in, or roll down to the sea at Shell Bay for a swim!'
+            : 'Walk up to a door to go in, or tap where you want to go.';
 
   return (
     <div className="world-page">
@@ -1150,7 +1213,7 @@ function findWalkable(world: PreparedWorld, x: number, y: number) {
 }
 
 /** Another player: on foot, or in their ride (lifted `altPx` if it flies). */
-function drawWalker(ctx: CanvasRenderingContext2D, art: ArtCache, w: TownWalkerDTO, x: number, y: number, altPx: number, clock: number, said: string | undefined) {
+function drawWalker(ctx: CanvasRenderingContext2D, art: ArtCache, w: TownWalkerDTO, x: number, y: number, altPx: number, clock: number, said: string | undefined, swim: boolean) {
   if (w.rideId) {
     drawShadow(ctx, x, y, RIDE_W * (altPx > 4 ? 0.7 : 1));
     const im = art.ride(w.rideId, w.pet);
@@ -1163,6 +1226,13 @@ function drawWalker(ctx: CanvasRenderingContext2D, art: ArtCache, w: TownWalkerD
     }
     nameTag(ctx, w.displayName, x, y - altPx - RIDE_H - 4);
     if (said) bubble(ctx, said, x, y - altPx - RIDE_H - 30);
+    return;
+  }
+  if (swim) {
+    const im = art.pet({ ...w.pet, swim: true });
+    if (im) drawSwimmer(ctx, im, x, y, PET_SIZE, w.facing, clock, 0);
+    nameTag(ctx, w.displayName, x, y - PET_SIZE * 0.6);
+    if (said) bubble(ctx, said, x, y - PET_SIZE * 0.6 - 28);
     return;
   }
   drawShadow(ctx, x, y, PET_SIZE);
@@ -1213,6 +1283,50 @@ function drawSeat(ctx: CanvasRenderingContext2D, art: ArtCache, spot: { x: numbe
   ctx.fill();
   ctx.stroke();
   if (name) nameTag(ctx, name, x, y - 8);
+}
+
+/** A sea pet swimming: the top half above the water, the rest faded under it, with ripples.
+ *  `sink` (0..1) takes it down under the water for a dive. */
+function drawSwimmer(ctx: CanvasRenderingContext2D, im: CanvasImageSource, x: number, y: number, size: number, facing: 1 | -1, clock: number, sink: number) {
+  const bob = Math.sin(clock * 2.4 + x * 0.01) * 3 * (1 - sink);
+  const water = y - size * 0.1;
+  const top = water - size * 0.55 + bob + sink * size * 0.9;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x - size, water - size * 2, size * 2, size * 2);
+  ctx.clip();
+  drawFlipped(ctx, im, x, top, size, facing);
+  ctx.restore();
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x - size, water, size * 2, size * 1.5);
+  ctx.clip();
+  ctx.globalAlpha = 0.35 * (1 - sink);
+  drawFlipped(ctx, im, x, top, size, facing);
+  ctx.restore();
+  ctx.save();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = `rgba(255,255,255,${0.85 * (1 - sink * 0.6)})`;
+  const grow = sink * size * 0.5;
+  ctx.beginPath();
+  ctx.ellipse(x, water, size * 0.42 + Math.sin(clock * 3) * 3 + grow, size * 0.1 + grow * 0.25, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.globalAlpha = 0.6;
+  ctx.beginPath();
+  ctx.ellipse(x, water + 4, size * 0.58 + Math.sin(clock * 3 + 1.5) * 4 + grow * 1.4, size * 0.14 + grow * 0.35, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  if (sink > 0) {
+    // A splash of bubbles as it goes under.
+    ctx.globalAlpha = 1 - sink;
+    ctx.fillStyle = '#fff';
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2 + 0.3;
+      ctx.beginPath();
+      ctx.arc(x + Math.cos(a) * size * 0.4 * (0.5 + sink), water - Math.abs(Math.sin(a)) * size * 0.5 * sink - 6, 3 + (i % 3), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
 }
 
 function drawShadow(ctx: CanvasRenderingContext2D, x: number, y: number, size: number) {

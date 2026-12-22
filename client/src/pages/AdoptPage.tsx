@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { petNameSchema, type Species } from '@kk/shared';
-import { useAdopt, useCatalogLookup, usePets } from '../api/hooks.ts';
+import { useAdopt, useCatalogLookup, useMe, usePets } from '../api/hooks.ts';
 import { PetAvatar } from '../art/PetAvatar.tsx';
 import { BackIcon, DiceIcon } from '../components/Icons.tsx';
 import { useToast } from '../components/Toast.tsx';
@@ -11,6 +11,7 @@ import { randomPetName } from '../lib/names.ts';
 export function AdoptPage() {
   const catalog = useCatalogLookup();
   const pets = usePets();
+  const isAdmin = !!useMe().data?.isAdmin;
   const adopt = useAdopt();
   const toast = useToast();
   const navigate = useNavigate();
@@ -22,11 +23,12 @@ export function AdoptPage() {
 
   if (!catalog || pets.isLoading) return <Loading />;
 
-  if ((pets.data?.length ?? 0) >= catalog.game.maxPetsPerUser) {
+  const petLimit = isAdmin ? Math.max(catalog.game.maxPetsPerAdmin, catalog.game.maxPetsPerUser) : catalog.game.maxPetsPerUser;
+  if ((pets.data?.length ?? 0) >= petLimit) {
     return (
       <div className="card empty empty--big">
         <h2>Your home is full!</h2>
-        <p>You can care for up to {catalog.game.maxPetsPerUser} pets at a time.</p>
+        <p>You can care for up to {petLimit} pets at a time.</p>
         <Link to="/house" className="btn btn--sun">
           Back home
         </Link>

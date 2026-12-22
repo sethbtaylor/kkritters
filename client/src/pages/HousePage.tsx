@@ -15,6 +15,7 @@ import {
 } from '@kk/shared';
 import { useCatalogLookup, useHomePets, useHouse, useInventory, useSaveRoom } from '../api/hooks.ts';
 import { ItemIcon } from '../art/ItemIcon.tsx';
+import { UnderwaterContext } from '../art/PetAvatar.tsx';
 import { buildDoors, doorCells, type RoomDoor } from '../house/doors.ts';
 import { blocksDoor, RoomDoors } from '../house/RoomDoors.tsx';
 import { EggBadge, eggReadyAt, EggMenu, farmAnimalsIn, isFarmPetId, type FarmAnimal } from '../house/farm.tsx';
@@ -150,7 +151,8 @@ export function HousePage() {
   };
 
   return (
-    <>
+    <UnderwaterContext.Provider value={!!home?.underwater}>
+    <div className={home?.underwater ? 'underwater-home' : undefined}>
       <Link to="/world" className="back-link">
         <BackIcon size={18} /> Back outside
       </Link>
@@ -209,7 +211,8 @@ export function HousePage() {
       ) : (
         <ErrorBox error={new Error("This home doesn't have any rooms.")} />
       )}
-    </>
+    </div>
+    </UnderwaterContext.Provider>
   );
 }
 

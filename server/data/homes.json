@@ -74,5 +74,21 @@
       { "roomTypeId": "barnyard", "x": 5, "y": 3, "w": 5, "h": 3 },
       { "roomTypeId": "garage", "x": 0, "y": 6, "w": 10, "h": 2 }
     ]
+  },
+  {
+    "id": "reef",
+    "name": "Coral Reef Home",
+    "description": "A bubbly dome home on the sea floor under Shell Bay. Sea pets dive down to it from the beach!",
+    "price": 3000,
+    "art": "town-house-reef",
+    "streetWidth": 375,
+    "underwater": true,
+    "rooms": [
+      { "roomTypeId": "living_room", "x": 0, "y": 0, "w": 4, "h": 3 },
+      { "roomTypeId": "bedroom", "x": 4, "y": 0, "w": 3, "h": 3 },
+      { "roomTypeId": "kitchen", "x": 0, "y": 3, "w": 3, "h": 2 },
+      { "roomTypeId": "playroom", "x": 3, "y": 3, "w": 4, "h": 2 },
+      { "roomTypeId": "garage", "x": 7, "y": 0, "w": 3, "h": 5 }
+    ]
   }
 ]

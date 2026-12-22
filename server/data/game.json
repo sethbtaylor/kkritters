@@ -13,6 +13,7 @@
     { "itemId": "furniture.food_bowl", "quantity": 1 }
   ],
   "maxPetsPerUser": 3,
+  "maxPetsPerAdmin": 10,
   "dailyResetTimezone": "America/Chicago",
   "stats": {
     "max": 100,

@@ -652,8 +652,8 @@
     "id": "clothing.rainbow_hoodie",
     "category": "clothing",
     "slot": "shirt",
-    "name": "Rainbow Hoodie",
-    "description": "A comfy hoodie in every color of the rainbow.",
+    "name": "Rainbow Tee",
+    "description": "A comfy T-shirt with a rainbow of stripes across the front.",
     "price": 190
   },
   {

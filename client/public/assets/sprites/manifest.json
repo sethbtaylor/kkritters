@@ -230,6 +230,74 @@
         }
       }
     },
+    "shark": {
+      "src": "species/shark.svg",
+      "colorMode": "tint",
+      "anchors": {
+        "hat": {
+          "x": 50,
+          "y": 18,
+          "width": 40
+        },
+        "shirt": {
+          "x": 50,
+          "y": 73,
+          "width": 72,
+          "height": 28
+        }
+      }
+    },
+    "dolphin": {
+      "src": "species/dolphin.svg",
+      "colorMode": "tint",
+      "anchors": {
+        "hat": {
+          "x": 50,
+          "y": 16,
+          "width": 40
+        },
+        "shirt": {
+          "x": 50,
+          "y": 74,
+          "width": 70,
+          "height": 27
+        }
+      }
+    },
+    "sea_turtle": {
+      "src": "species/sea_turtle.svg",
+      "colorMode": "tint",
+      "anchors": {
+        "hat": {
+          "x": 50,
+          "y": 9,
+          "width": 34
+        },
+        "shirt": {
+          "x": 50,
+          "y": 71,
+          "width": 68,
+          "height": 27
+        }
+      }
+    },
+    "octopus": {
+      "src": "species/octopus.svg",
+      "colorMode": "tint",
+      "anchors": {
+        "hat": {
+          "x": 50,
+          "y": 10,
+          "width": 46
+        },
+        "shirt": {
+          "x": 50,
+          "y": 79,
+          "width": 60,
+          "height": 16
+        }
+      }
+    },
     "highland_cow": {
       "src": "species/highland_cow.svg",
       "colorMode": "tint",
@@ -315,7 +383,38 @@
     },
     "clothing.puddle_raincoat": {
       "src": "items/clothing.puddle_raincoat.svg",
-      "worn": "items/worn/clothing.puddle_raincoat.svg"
+      "worn": "items/worn/clothing.puddle_raincoat.svg",
+      "top": {
+        "color": "#FFD23F",
+        "trim": "#F2B705",
+        "sleeves": "long",
+        "details": [
+          {
+            "kind": "line",
+            "from": [
+              0,
+              -0.2
+            ],
+            "to": [
+              0,
+              1.2
+            ],
+            "color": "#2a2350",
+            "width": 2.4
+          },
+          {
+            "kind": "buttons",
+            "u": 0.22,
+            "vs": [
+              0.28,
+              0.52,
+              0.76
+            ],
+            "r": 2.4,
+            "color": "#2a2350"
+          }
+        ]
+      }
     },
     "clothing.splashy_boots": {
       "src": "items/clothing.splashy_boots.svg",
@@ -327,7 +426,30 @@
     },
     "clothing.stripy_sweater": {
       "src": "items/clothing.stripy_sweater.svg",
-      "worn": "items/worn/clothing.stripy_sweater.svg"
+      "worn": "items/worn/clothing.stripy_sweater.svg",
+      "top": {
+        "color": "#FF8C42",
+        "trim": "#FFD23F",
+        "sleeves": "long",
+        "pattern": [
+          {
+            "kind": "bands",
+            "bands": [
+              [
+                0.3,
+                0.44,
+                "#FFD23F"
+              ],
+              [
+                0.62,
+                0.76,
+                "#FFD23F"
+              ]
+            ],
+            "sleeves": true
+          }
+        ]
+      }
     },
     "clothing.zoomy_sneakers": {
       "src": "items/clothing.zoomy_sneakers.svg",
@@ -590,19 +712,244 @@
     },
     "clothing.starry_pajamas": {
       "src": "items/worn/clothing.starry_pajamas.svg",
-      "worn": "items/worn/clothing.starry_pajamas.svg"
+      "worn": "items/worn/clothing.starry_pajamas.svg",
+      "top": {
+        "color": "#3B3F8F",
+        "trim": "#9EA6FF",
+        "sleeves": "long",
+        "pattern": [
+          {
+            "kind": "scatter",
+            "shape": "star",
+            "color": "#FFD23F",
+            "spots": [
+              [
+                -0.45,
+                0.3,
+                6
+              ],
+              [
+                0.42,
+                0.62,
+                6
+              ],
+              [
+                -0.1,
+                0.86,
+                4.5
+              ]
+            ]
+          },
+          {
+            "kind": "scatter",
+            "shape": "dot",
+            "color": "#fff",
+            "spots": [
+              [
+                0.35,
+                0.25,
+                1.8
+              ],
+              [
+                -0.55,
+                0.72,
+                1.8
+              ],
+              [
+                0.05,
+                0.5,
+                1.5
+              ],
+              [
+                0.7,
+                0.9,
+                1.5
+              ]
+            ]
+          }
+        ]
+      }
     },
     "clothing.garden_overalls": {
       "src": "items/worn/clothing.garden_overalls.svg",
-      "worn": "items/worn/clothing.garden_overalls.svg"
+      "worn": "items/worn/clothing.garden_overalls.svg",
+      "top": {
+        "color": "#FFF3D6",
+        "trim": "#F2E2B8",
+        "sleeves": "short",
+        "details": [
+          {
+            "kind": "panel",
+            "points": [
+              [
+                -1.6,
+                0.46
+              ],
+              [
+                1.6,
+                0.46
+              ],
+              [
+                1.6,
+                1.4
+              ],
+              [
+                -1.6,
+                1.4
+              ]
+            ],
+            "color": "#4D8FD6"
+          },
+          {
+            "kind": "panel",
+            "points": [
+              [
+                -0.52,
+                0.16
+              ],
+              [
+                0.52,
+                0.16
+              ],
+              [
+                0.52,
+                0.5
+              ],
+              [
+                -0.52,
+                0.5
+              ]
+            ],
+            "color": "#4D8FD6"
+          },
+          {
+            "kind": "line",
+            "from": [
+              -0.62,
+              -0.4
+            ],
+            "to": [
+              -0.44,
+              0.18
+            ],
+            "color": "#4D8FD6",
+            "width": 5
+          },
+          {
+            "kind": "line",
+            "from": [
+              0.62,
+              -0.4
+            ],
+            "to": [
+              0.44,
+              0.18
+            ],
+            "color": "#4D8FD6",
+            "width": 5
+          },
+          {
+            "kind": "pocket",
+            "at": [
+              0,
+              0.34
+            ],
+            "w": 14,
+            "h": 8,
+            "color": "#6BA6E8"
+          },
+          {
+            "kind": "buttons",
+            "u": -0.42,
+            "vs": [
+              0.2
+            ],
+            "r": 2.4,
+            "color": "#FFD23F",
+            "outline": true
+          },
+          {
+            "kind": "buttons",
+            "u": 0.42,
+            "vs": [
+              0.2
+            ],
+            "r": 2.4,
+            "color": "#FFD23F",
+            "outline": true
+          }
+        ]
+      }
     },
     "clothing.rainbow_hoodie": {
       "src": "items/worn/clothing.rainbow_hoodie.svg",
-      "worn": "items/worn/clothing.rainbow_hoodie.svg"
+      "worn": "items/worn/clothing.rainbow_hoodie.svg",
+      "top": {
+        "color": "#F15BB5",
+        "trim": "#C94A94",
+        "sleeves": "short",
+        "pattern": [
+          {
+            "kind": "bands",
+            "bands": [
+              [
+                0.24,
+                0.38,
+                "#FF8C42"
+              ],
+              [
+                0.38,
+                0.52,
+                "#FFD23F"
+              ],
+              [
+                0.52,
+                0.66,
+                "#3DDC97"
+              ],
+              [
+                0.66,
+                0.8,
+                "#5BC8F5"
+              ]
+            ]
+          }
+        ]
+      }
     },
     "clothing.twirly_tutu": {
       "src": "items/worn/clothing.twirly_tutu.svg",
-      "worn": "items/worn/clothing.twirly_tutu.svg"
+      "worn": "items/worn/clothing.twirly_tutu.svg",
+      "top": {
+        "color": "#FFB8E0",
+        "trim": "#FF8FCB",
+        "sleeves": "cap",
+        "details": [
+          {
+            "kind": "band",
+            "v0": 0.4,
+            "v1": 0.52,
+            "color": "#9B5DE5"
+          },
+          {
+            "kind": "buttons",
+            "u": 0,
+            "vs": [
+              0.2
+            ],
+            "r": 2.6,
+            "color": "#fff",
+            "outline": true
+          }
+        ],
+        "skirt": {
+          "from": 0.5,
+          "color": "#FF8FCB",
+          "flare": 16,
+          "drop": 6,
+          "frill": true
+        }
+      }
     },
     "clothing.cloud_slippers": {
       "src": "items/worn/clothing.cloud_slippers.svg",
@@ -650,35 +997,471 @@
     },
     "clothing.sailor_shirt": {
       "src": "items/worn/clothing.sailor_shirt.svg",
-      "worn": "items/worn/clothing.sailor_shirt.svg"
+      "worn": "items/worn/clothing.sailor_shirt.svg",
+      "top": {
+        "color": "#FFFFFF",
+        "trim": "#3B5BA9",
+        "sleeves": "short",
+        "details": [
+          {
+            "kind": "band",
+            "v0": 0.84,
+            "v1": 0.9,
+            "color": "#3B5BA9"
+          },
+          {
+            "kind": "panel",
+            "points": [
+              [
+                -1.5,
+                -0.5
+              ],
+              [
+                -1.2,
+                0.18
+              ],
+              [
+                0,
+                0.46
+              ],
+              [
+                1.2,
+                0.18
+              ],
+              [
+                1.5,
+                -0.5
+              ]
+            ],
+            "color": "#3B5BA9"
+          },
+          {
+            "kind": "line",
+            "from": [
+              -1.05,
+              0.08
+            ],
+            "to": [
+              0,
+              0.34
+            ],
+            "color": "#fff",
+            "width": 2
+          },
+          {
+            "kind": "line",
+            "from": [
+              1.05,
+              0.08
+            ],
+            "to": [
+              0,
+              0.34
+            ],
+            "color": "#fff",
+            "width": 2
+          },
+          {
+            "kind": "bowtie",
+            "at": [
+              0,
+              0.44
+            ],
+            "size": 6,
+            "color": "#F15B5B"
+          }
+        ]
+      }
     },
     "clothing.hero_suit": {
       "src": "items/worn/clothing.hero_suit.svg",
-      "worn": "items/worn/clothing.hero_suit.svg"
+      "worn": "items/worn/clothing.hero_suit.svg",
+      "top": {
+        "color": "#5B7CF5",
+        "trim": "#3F5FD8",
+        "sleeves": "long",
+        "details": [
+          {
+            "kind": "band",
+            "v0": 0.7,
+            "v1": 0.82,
+            "color": "#FFD23F"
+          },
+          {
+            "kind": "star",
+            "at": [
+              0,
+              0.34
+            ],
+            "size": 9,
+            "color": "#FFD23F"
+          }
+        ],
+        "back": {
+          "kind": "cape",
+          "color": "#F15B5B"
+        }
+      }
     },
     "clothing.chef_coat": {
       "src": "items/worn/clothing.chef_coat.svg",
-      "worn": "items/worn/clothing.chef_coat.svg"
+      "worn": "items/worn/clothing.chef_coat.svg",
+      "top": {
+        "color": "#FFFFFF",
+        "trim": "#E3E0EE",
+        "sleeves": "long",
+        "details": [
+          {
+            "kind": "buttons",
+            "u": -0.32,
+            "vs": [
+              0.34,
+              0.56,
+              0.78
+            ],
+            "r": 2.3,
+            "color": "#C9C3DD",
+            "outline": true
+          },
+          {
+            "kind": "buttons",
+            "u": 0.32,
+            "vs": [
+              0.34,
+              0.56,
+              0.78
+            ],
+            "r": 2.3,
+            "color": "#C9C3DD",
+            "outline": true
+          },
+          {
+            "kind": "panel",
+            "points": [
+              [
+                -0.7,
+                -0.3
+              ],
+              [
+                0.7,
+                -0.3
+              ],
+              [
+                0,
+                0.26
+              ]
+            ],
+            "color": "#F15B5B"
+          }
+        ]
+      }
     },
     "clothing.ranch_vest": {
       "src": "items/worn/clothing.ranch_vest.svg",
-      "worn": "items/worn/clothing.ranch_vest.svg"
+      "worn": "items/worn/clothing.ranch_vest.svg",
+      "top": {
+        "color": "#E85D5D",
+        "trim": "#B83B3B",
+        "sleeves": "long",
+        "pattern": [
+          {
+            "kind": "grid",
+            "color": "#B83B3B",
+            "rows": 4,
+            "cols": 5
+          }
+        ],
+        "details": [
+          {
+            "kind": "panel",
+            "points": [
+              [
+                -1.6,
+                -0.6
+              ],
+              [
+                -0.5,
+                -0.6
+              ],
+              [
+                -0.1,
+                0.42
+              ],
+              [
+                -0.1,
+                1.4
+              ],
+              [
+                -1.6,
+                1.4
+              ]
+            ],
+            "color": "#9C6B43"
+          },
+          {
+            "kind": "panel",
+            "points": [
+              [
+                1.6,
+                -0.6
+              ],
+              [
+                0.5,
+                -0.6
+              ],
+              [
+                0.1,
+                0.42
+              ],
+              [
+                0.1,
+                1.4
+              ],
+              [
+                1.6,
+                1.4
+              ]
+            ],
+            "color": "#9C6B43"
+          },
+          {
+            "kind": "star",
+            "at": [
+              -0.5,
+              0.42
+            ],
+            "size": 5.5,
+            "color": "#FFD23F"
+          }
+        ]
+      }
     },
     "clothing.ladybug_dress": {
       "src": "items/worn/clothing.ladybug_dress.svg",
-      "worn": "items/worn/clothing.ladybug_dress.svg"
+      "worn": "items/worn/clothing.ladybug_dress.svg",
+      "top": {
+        "color": "#F15B5B",
+        "trim": "#FFFFFF",
+        "sleeves": "cap",
+        "pattern": [
+          {
+            "kind": "scatter",
+            "shape": "dot",
+            "color": "#2a2350",
+            "spots": [
+              [
+                -0.45,
+                0.24,
+                3.2
+              ],
+              [
+                0.45,
+                0.24,
+                3.2
+              ],
+              [
+                -0.6,
+                0.6,
+                3.6
+              ],
+              [
+                0.6,
+                0.6,
+                3.6
+              ]
+            ]
+          }
+        ],
+        "details": [
+          {
+            "kind": "line",
+            "from": [
+              0,
+              -0.2
+            ],
+            "to": [
+              0,
+              1.2
+            ],
+            "color": "#2a2350",
+            "width": 2.4
+          }
+        ],
+        "skirt": {
+          "from": 0.62,
+          "color": "#F15B5B",
+          "flare": 10,
+          "drop": 6,
+          "dots": "#2a2350"
+        }
+      }
     },
     "clothing.snowflake_sweater": {
       "src": "items/worn/clothing.snowflake_sweater.svg",
-      "worn": "items/worn/clothing.snowflake_sweater.svg"
+      "worn": "items/worn/clothing.snowflake_sweater.svg",
+      "top": {
+        "color": "#3BB8B0",
+        "trim": "#FFFFFF",
+        "sleeves": "long",
+        "pattern": [
+          {
+            "kind": "bands",
+            "bands": [
+              [
+                0.86,
+                1.3,
+                "#FFFFFF"
+              ]
+            ]
+          },
+          {
+            "kind": "scatter",
+            "shape": "snowflake",
+            "color": "#FFFFFF",
+            "spots": [
+              [
+                0,
+                0.42,
+                8
+              ],
+              [
+                -0.62,
+                0.56,
+                4.5
+              ],
+              [
+                0.62,
+                0.56,
+                4.5
+              ]
+            ]
+          }
+        ]
+      }
     },
     "clothing.space_suit": {
       "src": "items/worn/clothing.space_suit.svg",
-      "worn": "items/worn/clothing.space_suit.svg"
+      "worn": "items/worn/clothing.space_suit.svg",
+      "top": {
+        "color": "#F2F0FA",
+        "trim": "#B9B9C9",
+        "sleeves": "long",
+        "sleeveStripe": "#FF8C42",
+        "details": [
+          {
+            "kind": "band",
+            "v0": 0.74,
+            "v1": 0.82,
+            "color": "#9AA3B8"
+          },
+          {
+            "kind": "controls",
+            "at": [
+              0,
+              0.4
+            ]
+          }
+        ]
+      }
     },
     "clothing.tuxedo_jacket": {
       "src": "items/worn/clothing.tuxedo_jacket.svg",
-      "worn": "items/worn/clothing.tuxedo_jacket.svg"
+      "worn": "items/worn/clothing.tuxedo_jacket.svg",
+      "top": {
+        "color": "#3B3350",
+        "trim": "#FFFFFF",
+        "sleeves": "long",
+        "collar": "none",
+        "details": [
+          {
+            "kind": "panel",
+            "points": [
+              [
+                -0.4,
+                -0.6
+              ],
+              [
+                0.4,
+                -0.6
+              ],
+              [
+                0.14,
+                1.3
+              ],
+              [
+                -0.14,
+                1.3
+              ]
+            ],
+            "color": "#FFFFFF",
+            "outline": false
+          },
+          {
+            "kind": "panel",
+            "points": [
+              [
+                -0.42,
+                -0.6
+              ],
+              [
+                -0.08,
+                0.6
+              ],
+              [
+                -0.85,
+                0.2
+              ]
+            ],
+            "color": "#4A4266"
+          },
+          {
+            "kind": "panel",
+            "points": [
+              [
+                0.42,
+                -0.6
+              ],
+              [
+                0.08,
+                0.6
+              ],
+              [
+                0.85,
+                0.2
+              ]
+            ],
+            "color": "#4A4266"
+          },
+          {
+            "kind": "bowtie",
+            "at": [
+              0,
+              0.08
+            ],
+            "size": 6,
+            "color": "#F15B5B"
+          },
+          {
+            "kind": "buttons",
+            "u": 0,
+            "vs": [
+              0.42,
+              0.64
+            ],
+            "r": 1.8,
+            "color": "#2a2350"
+          },
+          {
+            "kind": "flower",
+            "at": [
+              0.62,
+              0.34
+            ],
+            "size": 3,
+            "color": "#FFB3DF"
+          }
+        ]
+      }
     },
     "clothing.ballet_slippers": {
       "src": "items/worn/clothing.ballet_slippers.svg",
@@ -750,27 +1533,312 @@
     },
     "clothing.candy_stripe_shirt": {
       "src": "items/worn/clothing.candy_stripe_shirt.svg",
-      "worn": "items/worn/clothing.candy_stripe_shirt.svg"
+      "worn": "items/worn/clothing.candy_stripe_shirt.svg",
+      "top": {
+        "color": "#FFFFFF",
+        "trim": "#FFFFFF",
+        "sleeves": "short",
+        "pattern": [
+          {
+            "kind": "vstripes",
+            "color": "#FF9EC4",
+            "count": 6,
+            "width": 0.14,
+            "sleeves": true
+          }
+        ],
+        "details": [
+          {
+            "kind": "bowtie",
+            "at": [
+              0,
+              0.1
+            ],
+            "size": 6,
+            "color": "#E5484D"
+          }
+        ]
+      }
     },
     "clothing.bee_sweater": {
       "src": "items/worn/clothing.bee_sweater.svg",
-      "worn": "items/worn/clothing.bee_sweater.svg"
+      "worn": "items/worn/clothing.bee_sweater.svg",
+      "top": {
+        "color": "#FFD23F",
+        "trim": "#3A3450",
+        "sleeves": "long",
+        "pattern": [
+          {
+            "kind": "bands",
+            "bands": [
+              [
+                0.24,
+                0.4,
+                "#3A3450"
+              ],
+              [
+                0.56,
+                0.72,
+                "#3A3450"
+              ],
+              [
+                0.88,
+                1.3,
+                "#3A3450"
+              ]
+            ],
+            "sleeves": true
+          }
+        ],
+        "back": {
+          "kind": "wings",
+          "color": "#E8F6FF"
+        }
+      }
     },
     "clothing.tropical_shirt": {
       "src": "items/worn/clothing.tropical_shirt.svg",
-      "worn": "items/worn/clothing.tropical_shirt.svg"
+      "worn": "items/worn/clothing.tropical_shirt.svg",
+      "top": {
+        "color": "#FF8C42",
+        "trim": "#FFA766",
+        "sleeves": "short",
+        "pattern": [
+          {
+            "kind": "scatter",
+            "shape": "leaf",
+            "color": "#3FA34D",
+            "spots": [
+              [
+                -0.6,
+                0.3,
+                6,
+                -30
+              ],
+              [
+                0.55,
+                0.22,
+                6,
+                40
+              ],
+              [
+                0.3,
+                0.75,
+                6,
+                -20
+              ],
+              [
+                -0.35,
+                0.85,
+                5,
+                30
+              ]
+            ]
+          },
+          {
+            "kind": "scatter",
+            "shape": "flower",
+            "color": "#FFE0F0",
+            "color2": "#FFD23F",
+            "spots": [
+              [
+                -0.2,
+                0.5,
+                4
+              ],
+              [
+                0.65,
+                0.55,
+                4
+              ],
+              [
+                -0.7,
+                0.68,
+                3.5
+              ]
+            ]
+          }
+        ],
+        "details": [
+          {
+            "kind": "buttons",
+            "u": 0,
+            "vs": [
+              0.36,
+              0.62,
+              0.88
+            ],
+            "r": 1.8,
+            "color": "#FFFFFF",
+            "outline": true
+          }
+        ]
+      }
     },
     "clothing.puffy_snow_jacket": {
       "src": "items/worn/clothing.puffy_snow_jacket.svg",
-      "worn": "items/worn/clothing.puffy_snow_jacket.svg"
+      "worn": "items/worn/clothing.puffy_snow_jacket.svg",
+      "top": {
+        "color": "#7FC8F8",
+        "trim": "#4E9FD6",
+        "sleeves": "long",
+        "collar": "puff",
+        "pattern": [
+          {
+            "kind": "waves",
+            "color": "#4E9FD6",
+            "rows": 4
+          }
+        ],
+        "details": [
+          {
+            "kind": "zip",
+            "v0": 0.12,
+            "v1": 1.2,
+            "color": "#C9CEDA"
+          }
+        ]
+      }
     },
     "clothing.knight_tunic": {
       "src": "items/worn/clothing.knight_tunic.svg",
-      "worn": "items/worn/clothing.knight_tunic.svg"
+      "worn": "items/worn/clothing.knight_tunic.svg",
+      "top": {
+        "color": "#B8BDCC",
+        "trim": "#9AA1B5",
+        "sleeves": "long",
+        "pattern": [
+          {
+            "kind": "mail",
+            "color": "#9AA1B5"
+          }
+        ],
+        "details": [
+          {
+            "kind": "panel",
+            "points": [
+              [
+                -0.62,
+                -0.6
+              ],
+              [
+                0.62,
+                -0.6
+              ],
+              [
+                0.62,
+                1.4
+              ],
+              [
+                -0.62,
+                1.4
+              ]
+            ],
+            "color": "#3F6FD8"
+          },
+          {
+            "kind": "band",
+            "v0": 0.72,
+            "v1": 0.82,
+            "color": "#8A5A3B"
+          },
+          {
+            "kind": "buckle",
+            "at": [
+              0,
+              0.77
+            ],
+            "size": 7,
+            "color": "#FFD23F"
+          },
+          {
+            "kind": "star",
+            "at": [
+              0,
+              0.36
+            ],
+            "size": 8,
+            "color": "#FFD23F"
+          }
+        ]
+      }
     },
     "clothing.pizza_apron": {
       "src": "items/worn/clothing.pizza_apron.svg",
-      "worn": "items/worn/clothing.pizza_apron.svg"
+      "worn": "items/worn/clothing.pizza_apron.svg",
+      "top": {
+        "color": "#FFFFFF",
+        "trim": "#E3E0EE",
+        "sleeves": "short",
+        "details": [
+          {
+            "kind": "line",
+            "from": [
+              -0.5,
+              -0.4
+            ],
+            "to": [
+              -0.52,
+              0.24
+            ],
+            "color": "#E5484D",
+            "width": 3
+          },
+          {
+            "kind": "line",
+            "from": [
+              0.5,
+              -0.4
+            ],
+            "to": [
+              0.52,
+              0.24
+            ],
+            "color": "#E5484D",
+            "width": 3
+          },
+          {
+            "kind": "panel",
+            "points": [
+              [
+                -0.62,
+                0.22
+              ],
+              [
+                0.62,
+                0.22
+              ],
+              [
+                0.62,
+                1.4
+              ],
+              [
+                -0.62,
+                1.4
+              ]
+            ],
+            "color": "#E5484D"
+          },
+          {
+            "kind": "pocket",
+            "at": [
+              0,
+              0.62
+            ],
+            "w": 18,
+            "h": 11,
+            "color": "#F27076"
+          },
+          {
+            "kind": "pizza",
+            "at": [
+              0,
+              0.6
+            ],
+            "size": 5
+          }
+        ]
+      }
     },
     "clothing.saddle_shoes": {
       "src": "items/worn/clothing.saddle_shoes.svg",
@@ -1170,6 +2238,9 @@
     },
     "town-house-ranch": {
       "src": "ui/town-house-ranch.svg"
+    },
+    "town-house-reef": {
+      "src": "ui/town-house-reef.svg"
     }
   }
 }

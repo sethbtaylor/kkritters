@@ -36,6 +36,8 @@ export const gameConfigSchema = z.strictObject({
   startingCoins: z.number().int().min(0),
   starterKit: z.array(z.strictObject({ itemId: idSchema, quantity: z.number().int().positive() })),
   maxPetsPerUser: z.number().int().positive(),
+  /** Admin accounts can have this many pets instead. */
+  maxPetsPerAdmin: z.number().int().positive().default(10),
   dailyResetTimezone: timezone,
   stats: z.strictObject({
     max: z.number().positive(),
@@ -82,6 +84,8 @@ export const speciesSchema = z.strictObject({
   colorIds: z.array(idSchema).optional(),
   /** A ranch animal: lives in a Barnyard as furniture, and can't be adopted as a pet. */
   farmAnimal: z.boolean().optional(),
+  /** A sea animal: rolls around in a water ball on land, and swims (and dives home) in the sea. */
+  marine: z.boolean().optional(),
 });
 
 export const CLOTHING_SLOTS = ['hat', 'shirt', 'shoes'] as const;
@@ -310,6 +314,8 @@ export const homeSchema = z
     art: idSchema,
     /** How wide it stands on the town street (street units; the art keeps its shape). Pricier homes are bigger. */
     streetWidth: z.number().int().min(200).max(600).default(300),
+    /** Under the sea at Shell Bay: sea pets dive down to it, and it has no house on a Maple Hollow lot. */
+    underwater: z.boolean().optional(),
     /** The rooms, in the order the house shows them, each placed on the floor plan. Each type once, no overlaps. */
     rooms: z.array(floorPlanRoomSchema).min(1).max(8),
   })

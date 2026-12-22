@@ -97,6 +97,42 @@
     "colorIds": ["leaf", "mint", "golden", "sky", "berry", "lilac", "ginger"]
   },
   {
+    "id": "shark",
+    "family": "Sea Pets",
+    "name": "Shark",
+    "description": "A toothy grin, a tall fin and a big soft heart. On land it rolls around in a water ball.",
+    "funFact": "Sharks lose teeth all the time and grow new ones. Some go through thousands in a lifetime!",
+    "colorIds": ["silver", "charcoal", "sky", "snow", "berry", "lilac", "mint"],
+    "marine": true
+  },
+  {
+    "id": "dolphin",
+    "family": "Sea Pets",
+    "name": "Dolphin",
+    "description": "A smiley, splashy show-off who loves jumping waves. On land it rolls around in a water ball.",
+    "funFact": "Dolphins give each other names: each one has its own special whistle.",
+    "colorIds": ["silver", "sky", "charcoal", "snow", "berry", "lilac", "mint"],
+    "marine": true
+  },
+  {
+    "id": "sea_turtle",
+    "family": "Sea Pets",
+    "name": "Sea Turtle",
+    "description": "A calm, patient paddler with a patterned shell. On land it rolls around in a water ball.",
+    "funFact": "Sea turtles can hold their breath for hours while they rest under water.",
+    "colorIds": ["leaf", "golden", "russet", "chocolate", "mint", "sky", "berry", "lilac"],
+    "marine": true
+  },
+  {
+    "id": "octopus",
+    "family": "Sea Pets",
+    "name": "Octopus",
+    "description": "A clever, curly-armed escape artist. On land it rolls around in a water ball.",
+    "funFact": "An octopus has three hearts and blue blood!",
+    "colorIds": ["berry", "russet", "ginger", "lilac", "sky", "mint", "golden"],
+    "marine": true
+  },
+  {
     "id": "puffhen",
     "name": "Puffhen",
     "description": "A round, fluffy ranch bird with floppy ear-feathers and a pom-pom tail. It hums while it waddles.",

@@ -16,19 +16,21 @@
     </radialGradient>
   </defs>
   <ellipse cx="100" cy="193" rx="54" ry="6" fill="#2a2350" opacity=".12"/>
+  <g class="kk-back"/>
   <!-- body -->
   <g stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
-    <ellipse cx="80" cy="188" rx="17" ry="10" fill="url(#patch)"/>
-    <ellipse cx="120" cy="188" rx="17" ry="10" fill="url(#patch)"/>
-    <path d="M66 188 C 58 160, 72 132, 100 132 C 128 132, 142 160, 134 188 Z" fill="url(#white)"/>
+    <ellipse class="kk-feet" stroke="#2a2350" stroke-width="4.5" cx="80" cy="188" rx="17" ry="10" fill="url(#patch)"/>
+    <ellipse class="kk-feet" stroke="#2a2350" stroke-width="4.5" cx="120" cy="188" rx="17" ry="10" fill="url(#patch)"/>
+    <path class="kk-torso" d="M66 188 C 58 160, 72 132, 100 132 C 128 132, 142 160, 134 188 Z" fill="url(#white)"/>
   </g>
   <path d="M67.5 186 C 64 176, 66 166, 72 160 C 80 170, 90 174, 100 174 C 110 174, 120 170, 128 160 C 134 166, 136 176, 132.5 186 Z" fill="url(#patch)"/>
   <path d="M66 188 C 58 160, 72 132, 100 132 C 128 132, 142 160, 134 188 Z" fill="none" stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round"/>
   <path d="M72 141 C 88 133, 112 133, 128 141 L 132 154 C 112 147, 88 147, 68 154 Z" fill="url(#patch)"/>
-  <path d="M74 184 v5 M81 183 v6 M119 183 v6 M126 184 v5" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+  <path class="kk-feet" d="M74 184 v5 M81 183 v6 M119 183 v6 M126 184 v5" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+  <g class="kk-top"/>
   <g stroke="#2a2350" stroke-width="4" stroke-linejoin="round">
-    <path d="M78 140 C 62 144, 54 156, 56 166 C 58 176, 70 176, 74 166 C 76 158, 80 152, 86 148 Z" fill="url(#patch)"/>
-    <path d="M122 140 C 138 144, 146 156, 144 166 C 142 176, 130 176, 126 166 C 124 158, 120 152, 114 148 Z" fill="url(#patch)"/>
+    <path class="kk-arm-l" d="M78 140 C 62 144, 54 156, 56 166 C 58 176, 70 176, 74 166 C 76 158, 80 152, 86 148 Z" fill="url(#patch)"/>
+    <path class="kk-arm-r" d="M122 140 C 138 144, 146 156, 144 166 C 142 176, 130 176, 126 166 C 124 158, 120 152, 114 148 Z" fill="url(#patch)"/>
   </g>
   <!-- round ears -->
   <g stroke="#2a2350" stroke-width="4.5">
@@ -38,7 +40,7 @@
   <circle cx="60" cy="58" r="8" fill="#fff" opacity=".18"/>
   <circle cx="140" cy="58" r="8" fill="#fff" opacity=".18"/>
   <!-- head -->
-  <path d="M100 44 C 136 44, 158 66, 158 96 C 158 122, 134 136, 100 136 C 66 136, 42 122, 42 96 C 42 66, 64 44, 100 44 Z" fill="url(#white)" stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round"/>
+  <path class="kk-head" d="M100 44 C 136 44, 158 66, 158 96 C 158 122, 134 136, 100 136 C 66 136, 42 122, 42 96 C 42 66, 64 44, 100 44 Z" fill="url(#white)" stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round"/>
   <ellipse cx="82" cy="62" rx="24" ry="12" fill="url(#shine)"/>
   <!-- eye patches -->
   <ellipse cx="77" cy="93" rx="14" ry="18.5" transform="rotate(35 77 93)" fill="url(#patch)"/>

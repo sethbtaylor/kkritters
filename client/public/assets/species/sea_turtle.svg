@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Sea turtle: a round turtle standing up, with a patterned shell, a cream belly plate, flippers and a spotty head. -->
+  <defs>
+    <radialGradient id="fur" cx="40%" cy="28%" r="80%">
+      <stop offset="0" style="stop-color:var(--pet-main, #6DBE6A)"/>
+      <stop offset=".6" style="stop-color:var(--pet-main, #6DBE6A)"/>
+      <stop offset="1" style="stop-color:var(--pet-shade, #4C9A4C)"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="42%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#C6EBB4"/>
+      <stop offset=".65" stop-color="#B2E0A0"/>
+      <stop offset="1" stop-color="#8CC67E"/>
+    </radialGradient>
+    <radialGradient id="plate" cx="45%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#FFF3CC"/>
+      <stop offset=".7" stop-color="#FFE7A6"/>
+      <stop offset="1" stop-color="#F2CF7E"/>
+    </radialGradient>
+    <radialGradient id="shine">
+      <stop offset="0" stop-color="#fff" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="100" cy="194" rx="58" ry="5" fill="#2a2350" opacity=".12"/>
+  <g class="kk-back"/>
+  <g stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round" fill="url(#skin)">
+    <!-- flippers -->
+    <path class="kk-arm-l" d="M44 110 C 24 108, 9 122, 6 138 C 22 144, 40 136, 52 124 Z"/>
+    <path class="kk-arm-r" d="M156 110 C 176 108, 191 122, 194 138 C 178 144, 160 136, 148 124 Z"/>
+    <path class="kk-feet" stroke="#2a2350" stroke-width="4.5" fill="url(#skin)" d="M74 180 C 62 186, 56 194, 64 196 C 76 198, 88 194, 90 184 Z"/>
+    <path class="kk-feet" stroke="#2a2350" stroke-width="4.5" fill="url(#skin)" d="M126 180 C 138 186, 144 194, 136 196 C 124 198, 112 194, 110 184 Z"/>
+  </g>
+  <!-- shell -->
+  <path class="kk-torso" d="M100 72 C 150 72, 172 110, 170 146 C 168 176, 140 189, 100 189 C 60 189, 32 176, 30 146 C 28 110, 50 72, 100 72 Z" fill="url(#fur)" stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M38 128 l10 4 M34 152 l12 0 M42 174 l10 -6 M162 128 l-10 4 M166 152 l-12 0 M158 174 l-10 -6" stroke="#2a2350" stroke-width="2.6" stroke-linecap="round" opacity=".45"/>
+  <!-- belly plate -->
+  <path d="M100 96 C 131 96, 147 122, 145 150 C 143 173, 124 185, 100 185 C 76 185, 57 173, 55 150 C 53 122, 69 96, 100 96 Z" fill="url(#plate)" stroke="#2a2350" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M100 100 V 182 M60 128 Q100 136 140 128 M58 154 Q100 162 142 154" fill="none" stroke="#C9A25A" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
+  <g class="kk-top"/>
+  <!-- head -->
+  <path class="kk-head" d="M100 14 C 131 14, 145 37, 143 61 C 141 85, 123 98, 100 98 C 77 98, 59 85, 57 61 C 55 37, 69 14, 100 14 Z" fill="url(#skin)" stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round"/>
+  <g fill="#7DB86F" opacity=".7">
+    <ellipse cx="82" cy="28" rx="6" ry="4"/>
+    <ellipse cx="116" cy="25" rx="5" ry="3.5"/>
+    <ellipse cx="126" cy="40" rx="4" ry="3"/>
+    <ellipse cx="72" cy="42" rx="3.5" ry="2.5"/>
+  </g>
+  <ellipse cx="86" cy="22" rx="14" ry="6" fill="url(#shine)"/>
+  <!-- face -->
+  <g class="kk-eyes">
+    <ellipse cx="84" cy="56" rx="7.5" ry="9.5" fill="#2a2350"/>
+    <circle cx="87" cy="51.5" r="3.2" fill="#fff"/>
+    <circle cx="82" cy="61" r="1.4" fill="#fff"/>
+    <ellipse cx="116" cy="56" rx="7.5" ry="9.5" fill="#2a2350"/>
+    <circle cx="119" cy="51.5" r="3.2" fill="#fff"/>
+    <circle cx="114" cy="61" r="1.4" fill="#fff"/>
+  </g>
+  <g class="kk-eyes-closed" opacity="0" fill="none" stroke="#2a2350" stroke-width="3.4" stroke-linecap="round"><path d="M76.5 57 q7.5 6 15 0"/><path d="M108.5 57 q7.5 6 15 0"/></g>
+  <ellipse cx="70" cy="74" rx="6.5" ry="4" fill="#FF7AA8" opacity=".5"/>
+  <ellipse cx="130" cy="74" rx="6.5" ry="4" fill="#FF7AA8" opacity=".5"/>
+  <path d="M88 76 Q100 86 112 76" fill="none" stroke="#2a2350" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

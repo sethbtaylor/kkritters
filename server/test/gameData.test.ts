@@ -30,6 +30,17 @@ describe('game data', () => {
     expect(data.items.length).toBeGreaterThanOrEqual(30);
   });
 
+  it('has adoptable sea pets and an underwater home for them to dive to', () => {
+    const data = loadGameData();
+    const sea = data.species.filter((s) => s.marine);
+    expect(sea.map((s) => s.id).sort()).toEqual(['dolphin', 'octopus', 'sea_turtle', 'shark']);
+    expect(sea.every((s) => !s.farmAnimal)).toBe(true);
+    const reef = data.homes.filter((h) => h.underwater);
+    expect(reef).toHaveLength(1);
+    expect(reef[0]!.price).toBeGreaterThan(0);
+    expect(reef[0]!.rooms.some((r) => r.roomTypeId === GARAGE_ROOM)).toBe(true);
+  });
+
   it('rejects a misspelled key', () => {
     const d = withEditedFile('items.json', (items) => {
       items[0].efects = items[0].effects;

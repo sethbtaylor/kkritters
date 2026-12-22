@@ -15,23 +15,25 @@
     </radialGradient>
   </defs>
   <ellipse cx="100" cy="193" rx="54" ry="6" fill="#2a2350" opacity=".12"/>
+  <g class="kk-back"/>
   <!-- curly tail -->
   <path d="M126 162 C 140 150, 158 156, 154 170 C 150 180, 136 174, 141 165" fill="none" stroke="#2a2350" stroke-width="15" stroke-linecap="round"/>
   <path d="M126 162 C 140 150, 158 156, 154 170 C 150 180, 136 174, 141 165" fill="none" style="stroke:var(--pet-main, #F3CB74)" stroke-width="8" stroke-linecap="round"/>
   <!-- chubby body -->
   <g stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
-    <ellipse cx="80" cy="188" rx="16" ry="9" fill="url(#fur)"/>
-    <ellipse cx="120" cy="188" rx="16" ry="9" fill="url(#fur)"/>
-    <path d="M64 188 C 56 158, 70 130, 100 130 C 130 130, 144 158, 136 188 Z" fill="url(#fur)"/>
+    <ellipse class="kk-feet" stroke="#2a2350" stroke-width="4.5" cx="80" cy="188" rx="16" ry="9" fill="url(#fur)"/>
+    <ellipse class="kk-feet" stroke="#2a2350" stroke-width="4.5" cx="120" cy="188" rx="16" ry="9" fill="url(#fur)"/>
+    <path class="kk-torso" d="M64 188 C 56 158, 70 130, 100 130 C 130 130, 144 158, 136 188 Z" fill="url(#fur)"/>
   </g>
   <ellipse cx="100" cy="166" rx="21" ry="20" fill="#fff" opacity=".4"/>
-  <path d="M75 185 v5 M83 184 v6 M117 184 v6 M125 185 v5" stroke="#2a2350" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
+  <path class="kk-feet" d="M75 185 v5 M83 184 v6 M117 184 v6 M125 185 v5" stroke="#2a2350" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>
+  <g class="kk-top"/>
   <g stroke="#2a2350" stroke-width="4" stroke-linejoin="round">
-    <path d="M76 140 C 62 144, 54 156, 56 166 C 58 175, 69 175, 72 166 C 74 158, 78 152, 82 148 Z" fill="url(#fur)"/>
-    <path d="M124 140 C 138 144, 146 156, 144 166 C 142 175, 131 175, 128 166 C 126 158, 122 152, 118 148 Z" fill="url(#fur)"/>
+    <path class="kk-arm-l" d="M76 140 C 62 144, 54 156, 56 166 C 58 175, 69 175, 72 166 C 74 158, 78 152, 82 148 Z" fill="url(#fur)"/>
+    <path class="kk-arm-r" d="M124 140 C 138 144, 146 156, 144 166 C 142 175, 131 175, 128 166 C 126 158, 122 152, 118 148 Z" fill="url(#fur)"/>
   </g>
   <!-- head -->
-  <path d="M100 48 C 134 48, 156 68, 156 96 C 156 120, 132 136, 100 136 C 68 136, 44 120, 44 96 C 44 68, 66 48, 100 48 Z" fill="url(#fur)" stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round"/>
+  <path class="kk-head" d="M100 48 C 134 48, 156 68, 156 96 C 156 120, 132 136, 100 136 C 68 136, 44 120, 44 96 C 44 68, 66 48, 100 48 Z" fill="url(#fur)" stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round"/>
   <ellipse cx="80" cy="64" rx="22" ry="11" fill="url(#shine)"/>
   <!-- folded button ears -->
   <g stroke="#2a2350" stroke-width="4" stroke-linejoin="round">

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210">
+  <!-- Coral Reef Home: a pearly shell dome on the sea floor with round porthole windows, a round door, coral, kelp and bubbles. -->
+  <defs>
+    <radialGradient id="sea" cx="50%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#8FE0F0"/>
+      <stop offset="1" stop-color="#4FB4D8"/>
+    </radialGradient>
+    <radialGradient id="dome" cx="40%" cy="25%" r="85%">
+      <stop offset="0" stop-color="#FFF4F0"/>
+      <stop offset=".55" stop-color="#FFD9D2"/>
+      <stop offset="1" stop-color="#F2AFA8"/>
+    </radialGradient>
+    <radialGradient id="glass" cx="35%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#E6FBFF"/>
+      <stop offset="1" stop-color="#7FCDE6"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="180" cy="120" rx="176" ry="88" fill="url(#sea)" opacity=".85"/>
+  <!-- sand -->
+  <path d="M10 186 C 70 172, 130 180, 180 176 C 236 172, 300 178, 350 188 L 350 206 L 10 206 Z" fill="#FBE3A8" stroke="#2a2350" stroke-width="4" stroke-linejoin="round"/>
+  <!-- kelp -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M40 184 C 30 160, 52 140, 40 116 C 30 96, 46 80, 40 60" stroke="#2a2350" stroke-width="12"/>
+    <path d="M40 184 C 30 160, 52 140, 40 116 C 30 96, 46 80, 40 60" stroke="#58B86A" stroke-width="6"/>
+    <path d="M320 186 C 330 164, 310 146, 322 124 C 332 106, 316 92, 322 74" stroke="#2a2350" stroke-width="12"/>
+    <path d="M320 186 C 330 164, 310 146, 322 124 C 332 106, 316 92, 322 74" stroke="#58B86A" stroke-width="6"/>
+  </g>
+  <!-- the dome, with shell ridges -->
+  <path d="M84 182 C 84 92, 128 40, 180 40 C 232 40, 276 92, 276 182 Z" fill="url(#dome)" stroke="#2a2350" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M180 44 V 180 M180 44 C 150 70, 130 120, 128 180 M180 44 C 210 70, 230 120, 232 180 M180 44 C 130 64, 104 120, 100 180 M180 44 C 230 64, 256 120, 260 180" fill="none" stroke="#E79A92" stroke-width="2.6" opacity=".7"/>
+  <ellipse cx="150" cy="70" rx="26" ry="10" fill="#fff" opacity=".55"/>
+  <!-- portholes -->
+  <g stroke="#2a2350" stroke-width="4">
+    <circle cx="128" cy="120" r="16" fill="url(#glass)"/>
+    <circle cx="232" cy="120" r="16" fill="url(#glass)"/>
+    <circle cx="180" cy="86" r="14" fill="url(#glass)"/>
+  </g>
+  <g fill="none" stroke="#C9A25A" stroke-width="3">
+    <circle cx="128" cy="120" r="20"/>
+    <circle cx="232" cy="120" r="20"/>
+    <circle cx="180" cy="86" r="18"/>
+  </g>
+  <!-- round door -->
+  <path d="M158 182 V 152 C 158 136, 202 136, 202 152 V 182 Z" fill="#5BB7C9" stroke="#2a2350" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="194" cy="164" r="3.4" fill="#FFD166" stroke="#2a2350" stroke-width="2"/>
+  <!-- coral -->
+  <g stroke="#2a2350" stroke-width="4" stroke-linejoin="round">
+    <path d="M92 184 C 88 170, 76 166, 72 152 C 70 146, 78 144, 80 150 C 82 156, 86 160, 90 160 C 88 150, 90 140, 96 136 C 102 134, 104 140, 100 146 C 98 152, 100 160, 104 166 C 108 160, 112 156, 116 158 C 120 162, 112 170, 110 184 Z" fill="#FF8C8C"/>
+    <path d="M268 184 C 264 172, 254 168, 252 156 C 252 150, 260 150, 260 156 C 262 162, 266 164, 270 164 C 270 154, 274 146, 280 146 C 286 148, 284 154, 282 160 C 280 168, 284 174, 288 176 L 290 184 Z" fill="#FFB347"/>
+  </g>
+  <!-- a starfish and a shell -->
+  <path d="M136 194 l4 -8 l4 8 l8 1 l-6 5 l2 8 l-8 -4 l-8 4 l2 -8 l-6 -5 Z" fill="#FF9F5A" stroke="#2a2350" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M226 200 C 226 190, 244 190, 244 200 Z" fill="#FFE1EC" stroke="#2a2350" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- bubbles -->
+  <g fill="#fff" fill-opacity=".35" stroke="#fff" stroke-width="2.4">
+    <circle cx="252" cy="54" r="6"/>
+    <circle cx="268" cy="64" r="4"/>
+    <circle cx="70" cy="72" r="6"/>
+    <circle cx="86" cy="56" r="3.5"/>
+    <circle cx="300" cy="74" r="5"/>
+  </g>
+</svg>

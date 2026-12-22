@@ -1,8 +1,9 @@
-import { useMemo, type CSSProperties } from 'react';
+import { createContext, useCallback, useContext, useMemo, type CSSProperties } from 'react';
 import type { ClothingSlot, Mood } from '@kk/shared';
 import { useCatalogLookup } from '../api/hooks.ts';
 import { InlineSvg } from './InlineSvg.tsx';
-import { assetUrl, useManifest, WORN_ASPECT } from './manifest.ts';
+import { dressPetSvg } from './garments.ts';
+import { assetUrl, useFit, useManifest, WORN_ASPECT } from './manifest.ts';
 
 /** What the pet is doing; drives a CSS animation (and closed eyes for "nap"). */
 export type PetPose = 'idle' | 'walk' | 'nap' | 'sit' | 'watch' | 'scratch' | 'read' | 'play' | 'eat' | 'hop' | 'cuddle' | 'sniff';
@@ -21,15 +22,29 @@ interface Props {
   className?: string;
 }
 
+/** Set to true around pictures that are under water (the Coral Reef Home): sea pets swim free there
+ *  instead of rolling around in their water ball. */
+export const UnderwaterContext = createContext(false);
+
 // Shoes first, hat last, so the hat sits on top.
 const LAYER_ORDER: ClothingSlot[] = ['shoes', 'shirt', 'hat'];
 
 export function PetAvatar({ speciesId, colorId, outfit, mood = 'okay', pose, sick = false, size = 160, bounceKey, className = '' }: Props) {
   const { data: manifest } = useManifest();
+  const { data: fits } = useFit();
   const catalog = useCatalogLookup();
   const art = manifest?.species[speciesId];
+  // A top is built from this pet's own torso and arms, inside its picture (not pasted on top).
+  const topDef = outfit?.shirt ? manifest?.items[outfit.shirt]?.top : undefined;
+  const fit = fits?.[speciesId];
+  const dressed = !!topDef && !!fit && art?.colorMode === 'tint';
+  const dress = useCallback((text: string) => dressPetSvg(text, fit, topDef), [fit, topDef]);
   const color = catalog?.color(colorId);
-  const name = catalog?.speciesById(speciesId)?.name ?? speciesId;
+  const species = catalog?.speciesById(speciesId);
+  const name = species?.name ?? speciesId;
+  // On land a sea pet rides in a ball of water.
+  const underwater = useContext(UnderwaterContext);
+  const inBall = !!species?.marine && !underwater;
   // Each pet blinks on its own rhythm.
   const blinkDelay = useMemo(() => `${(Math.random() * 5).toFixed(2)}s`, []);
 
@@ -43,24 +58,25 @@ export function PetAvatar({ speciesId, colorId, outfit, mood = 'okay', pose, sic
 
   return (
     <div
-      className={`pet-avatar ${pose ? `pose-${pose}` : `mood-${mood}`} ${sick ? 'is-sick' : ''} ${className}`}
+      className={`pet-avatar ${pose ? `pose-${pose}` : `mood-${mood}`} ${sick ? 'is-sick' : ''} ${inBall ? 'is-in-ball' : ''} ${className}`}
       style={style}
       role="img"
       aria-label={name}
     >
+      {inBall && <div className="pet-avatar__ball" aria-hidden="true" />}
       <div className="pet-avatar__body" key={bounceKey}>
         {art ? (
           art.colorMode === 'variants' ? (
             <img src={assetUrl(art.variants?.[colorId] ?? art.src)} alt="" draggable={false} />
           ) : (
-            <InlineSvg src={assetUrl(art.src)} className="pet-avatar__svg" />
+            <InlineSvg src={assetUrl(art.src)} className="pet-avatar__svg" transform={dressed ? dress : undefined} />
           )
         ) : (
           manifest && <span className="pet-avatar__missing">?</span>
         )}
         {art &&
           outfit &&
-          LAYER_ORDER.filter((slot) => outfit[slot]).map((slot) => {
+          LAYER_ORDER.filter((slot) => outfit[slot] && !(slot === 'shirt' && dressed)).map((slot) => {
             const anchor = art.anchors?.[slot];
             const itemArt = manifest?.items[outfit[slot]!];
             const src = itemArt?.worn ?? itemArt?.src;
@@ -84,6 +100,7 @@ export function PetAvatar({ speciesId, colorId, outfit, mood = 'okay', pose, sic
             );
           })}
       </div>
+      {inBall && <div className="pet-avatar__glass" aria-hidden="true" />}
     </div>
   );
 }

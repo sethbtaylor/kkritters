@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { useCatalogLookup, usePets, useVisitHome } from '../api/hooks.ts';
+import { UnderwaterContext } from '../art/PetAvatar.tsx';
 import { RideAvatar } from '../art/RideAvatar.tsx';
 import { buildDoors } from '../house/doors.ts';
 import { RoomDoors } from '../house/RoomDoors.tsx';
@@ -64,7 +65,8 @@ function VisitPage({ userId }: { userId: string }) {
   const placements: DraftPlacement[] = livingPlacements.map((p, i) => ({ ...p, key: `${p.itemId}-${i}` }));
 
   return (
-    <>
+    <UnderwaterContext.Provider value={!!home?.underwater}>
+    <div className={home?.underwater ? 'underwater-home' : undefined}>
       <Link to="/world" className="back-link">
         <BackIcon size={18} /> Back outside
       </Link>
@@ -119,6 +121,7 @@ function VisitPage({ userId }: { userId: string }) {
           <span className="muted">{player.displayName}'s {catalog.vehicle(player.vehicleId)?.name} is parked outside.</span>
         </section>
       )}
-    </>
+    </div>
+    </UnderwaterContext.Provider>
   );
 }

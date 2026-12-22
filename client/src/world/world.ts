@@ -235,6 +235,27 @@ export function prepareWorld(data: WorldData) {
     return true;
   };
 
+  // ---- the sea at Shell Bay (the biggest water): sea pets can swim in it ----
+  const polyArea = (p: [number, number][]) => Math.abs(p.reduce((a, [x, y], i) => a + x * p[(i + 1) % p.length]![1] - p[(i + 1) % p.length]![0] * y, 0)) / 2;
+  const sea = [...data.water].sort((a, b) => polyArea(b) - polyArea(a))[0] ?? [];
+  /** Is this spot out in the sea (and on the map)? */
+  const inSea = (x: number, y: number) => inBounds(x, y) && inPolygon(x, y, sea);
+  /** Where "go home" puts a sea pet: in the water off the surf shack. And the sand beside it. */
+  const shack = data.objects.find((o) => o.id === 'surf-shack') ?? { x: 1330, y: 6080 };
+  const nearest = (ok: (x: number, y: number) => boolean) => {
+    for (let r = 0; r < 1500; r += 20) {
+      for (let a = 0; a < 24; a++) {
+        const x = shack.x + Math.cos((a / 24) * Math.PI * 2) * r;
+        const y = shack.y + 60 + Math.sin((a / 24) * Math.PI * 2) * r;
+        if (ok(x, y)) return { x, y };
+      }
+    }
+    return { x: shack.x, y: shack.y + 60 };
+  };
+  const shore = nearest(inSea);
+  const seaSpot = { x: shore.x, y: shore.y + 90 };
+  const beachSpot = nearest(walkable);
+
   /** The zone you're in: the one whose sign is closest. */
   const zoneAt = (x: number, y: number) => {
     let best = data.zones[0]!;
@@ -264,6 +285,9 @@ export function prepareWorld(data: WorldData) {
     visible,
     walkable,
     inBounds,
+    inSea,
+    seaSpot: inSea(seaSpot.x, seaSpot.y) ? seaSpot : shore,
+    beachSpot,
     zoneAt,
     footprints,
     lots,

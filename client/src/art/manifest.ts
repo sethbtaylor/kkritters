@@ -2,6 +2,7 @@
 // Swapping art = drop a file into public/assets and point the manifest entry at it.
 import { useQuery } from '@tanstack/react-query';
 import type { ClothingSlot } from '@kk/shared';
+import type { PetFit, TopDef } from './garments.ts';
 
 export const ASSET_BASE = '/assets/';
 
@@ -35,8 +36,10 @@ export interface SpeciesArt {
 export interface ItemArt {
   /** Icon (shop, inventory) and, for furniture, how it looks in a room. */
   src: string;
-  /** Clothing: the image drawn on the pet. */
+  /** Clothing: the image drawn on the pet (hats and shoes). */
   worn?: string;
+  /** Tops: how the top is built on each pet's own body (see garments.ts). */
+  top?: TopDef;
   /** Wallpaper/flooring: the repeating tile. */
   tile?: string;
   /**
@@ -82,6 +85,17 @@ export interface SpriteManifest {
 }
 
 export const assetUrl = (src: string) => ASSET_BASE + src;
+
+let fitPromise: Promise<Record<string, PetFit>> | null = null;
+/** Each pet's body measurements (made by scripts/build-fit.mjs), for building clothes to fit. */
+export function loadFit() {
+  fitPromise ??= fetch(assetUrl('sprites/fit.json')).then((r) => (r.ok ? r.json() : {}), () => ({}));
+  return fitPromise;
+}
+
+export function useFit() {
+  return useQuery({ queryKey: ['pet-fit'], queryFn: loadFit, staleTime: Infinity });
+}
 
 export function useManifest() {
   return useQuery({

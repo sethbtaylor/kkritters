@@ -148,8 +148,10 @@ export async function adoptPet(userId: string, req: AdoptRequest) {
 
   return prisma.$transaction(async (tx) => {
     const owned = await tx.pet.count({ where: { ownerId: userId } });
-    if (owned >= config.maxPetsPerUser) {
-      throw badRequest(`You can have up to ${config.maxPetsPerUser} pets.`, 'pet_limit');
+    const user = await tx.user.findUniqueOrThrow({ where: { id: userId }, select: { isAdmin: true } });
+    const limit = user.isAdmin ? Math.max(config.maxPetsPerAdmin, config.maxPetsPerUser) : config.maxPetsPerUser;
+    if (owned >= limit) {
+      throw badRequest(`You can have up to ${limit} pets.`, 'pet_limit');
     }
     const now = clock.now();
     const start = config.stats.startValue;

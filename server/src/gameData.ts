@@ -180,6 +180,7 @@ export function loadGameData(dir = DATA_DIR): GameData {
     for (const colorId of s.colorIds ?? []) {
       if (!colorsById.has(colorId)) problems.push(`species.json: "${s.id}" lists unknown color "${colorId}"`);
     }
+    if (s.marine && s.farmAnimal) problems.push(`species.json: "${s.id}" can't be both a sea pet and a farm animal`);
   }
   for (const { itemId } of config.starterKit) {
     if (!itemsById.has(itemId)) problems.push(`game.json: starterKit has unknown item "${itemId}"`);
